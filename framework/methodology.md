@@ -9,7 +9,7 @@ Start with the outcome you want and the uncertainty that matters now. For an exp
 | Situation | Useful arrangement |
 | --- | --- |
 | The problem is unclear or the scope is drifting | Explore together. Compare plausible problem framings before committing to a solution. |
-| An early suggestion could anchor the decision | Form separate views before exchanging them. Compare assumptions, missing evidence and what each view explains. |
+| An early suggestion could anchor the decision | Form your own view before asking for a recommendation. Compare assumptions, missing evidence and what each view explains. |
 | The task is understood and an empirical question could change the choice | Delegate a small, authorized test with a clear question and stopping point. |
 | The task is understood, reversible and checkable | Delegate execution within agreed bounds. Use existing checks and bring back consequential departures. |
 
@@ -17,7 +17,7 @@ These arrangements can overlap or change as you learn. Choose based on what each
 
 ## Keep the human able to steer
 
-Ask the AI to make alternatives and their assumptions visible, surface inconvenient evidence and explain the practical consequences of a choice. Bring your own observations, challenge the proposed framing and say which trade-offs matter. When a choice is consequential and understanding is uncertain, explain why you prefer it or predict what would happen in a concrete example. Adjust the explanation or pace if the decision is hard to follow. You can delegate specialist choices while understanding their purpose, consequences and limits.
+Ask the AI to explore alternatives and bring back the options, assumptions and evidence that could affect your next contribution or decision. Bring your own observations, challenge the proposed framing and say which trade-offs matter. When a choice is consequential and understanding is uncertain, explain why you prefer it or predict what would happen in a concrete example. Adjust the explanation or pace if the decision is hard to follow. You can delegate specialist choices while understanding their purpose, consequences and limits.
 
 Judge progress by what changed for the project or its users. Consider the quality and usability of the result, what you learned, and the time and rework it took. Preserve decisions, rationale and open questions in an existing record when someone will need them to resume or reconsider. Revisit recurring friction when there is evidence that a small change could help.
 

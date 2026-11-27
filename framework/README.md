@@ -14,6 +14,10 @@ Try this as an opening for an ambiguous assignment:
 
 See the [methodology and worked example](methodology.md) for how to combine human and AI reasoning in practice.
 
+## Adopt or resume in your project
+
+Start with the core and open only the relevant sections of the [selective practices](practices.md). For ongoing work, use an existing project entry point to record the approved framework commit and point to the current intent, decisions and work state. Where supported, use ChatGPT Project instructions or an existing `AGENTS.md` for a VS Code coding agent. Keep essential obligations and project limits in that entry point, with a reference to the approved commit. Verify actual access before consequential work. If the environment has read access only, route proposed updates through the human or an authorized writer.
+
 ## Implementation status
 
-This initial local implementation contains the human methodology, CI1–CI9 standing instructions and SP1. SP2–SP6, versioned adoption and handoff, native integration and platform verification remain pending. Load the relevant files explicitly. The Markdown provides behavioural guidance. Permissions and other enforceable controls depend on the environment.
+This implementation contains the methodology, CI1–CI9 and SP1–SP6. The Markdown provides behavioural guidance. Native configuration, consistent application across environments and any required technical enforcement need checks in the adopting project.
