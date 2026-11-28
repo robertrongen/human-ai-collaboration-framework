@@ -1,5 +1,7 @@
 # Selective practices
 
+When an existing method or tool may improve the work, consult the relevant entry in the [resource register](resources.md). Use the simpler native approach when it suffices.
+
 ## SP1 Exploration and alignment
 
 **Use when** a problem is ambiguous, the team is converging too early, scope has drifted or a consequential choice needs better shared understanding. Bring the intent, relevant approved decisions, constraints, assumptions, uncertainties and what each participant knows or can authorize.
