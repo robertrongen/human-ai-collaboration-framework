@@ -23,6 +23,8 @@ If the AI presents a finished plan too early, ask it to name the next consequent
 
 Judge progress by what changed for the project or its users. Consider the quality and usability of the result, what you learned, and the time and rework it took. Preserve decisions, rationale and open questions in an existing record when someone will need them to resume or reconsider. Revisit recurring friction when there is evidence that a small change could help.
 
+Ask the AI to say briefly how it applied the framework and what it missed. Treat the answer as a prompt for your judgement, not as proof.
+
 ## Worked example
 
 A library wants more residents to attend repair workshops. The organizer suspects people lack time because residents ask for shorter sessions. Given attendance figures and the original goal, the AI independently suggests that prospective attendees may be unsure whether their items qualify or what they need to bring. It draws an analogy to event triage, where a quick check can help people decide whether to attend at all.
