@@ -6,7 +6,7 @@ Bring your goals, experience and judgement. Ask the AI to challenge assumptions,
 
 Paste this prompt into a conversation, project or coding session and add the question or goal you want to work on. Exploratory work can start in the conversation you already have.
 
-> Help me with [my question or goal]. Start with the problem. Retrieve the core guidance from https://github.com/robertrongen/human-ai-collaboration-framework at my approved revision if one is recorded. Briefly say what you actually retrieved and at which revision, or what you could not verify. Preserve existing constraints and keep consequential choices with me. Handle any needed setup within my authorization. If context, authority or guidance is missing, continue bounded exploration and pause affected consequential work.
+> Help me with [my question or goal]. Read `framework/core.md` first from https://github.com/robertrongen/human-ai-collaboration-framework at my approved revision if one is recorded, then start with the problem. Briefly say what you actually retrieved and at which revision, or what you could not verify. Preserve existing constraints and keep consequential choices with me. Handle any needed setup within my authorization. If context, authority or guidance is missing, continue bounded exploration and pause affected consequential work.
 
 - **Explore a concept.** Share what you know from experience. Ask the AI to offer another framing or help clarify the trade-off that matters next.
 - **Develop a solution.** Describe the outcome you want. Ask the AI to challenge the approach, then delegate a bounded prototype or change with a way to check it.
