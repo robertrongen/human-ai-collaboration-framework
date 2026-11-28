@@ -19,6 +19,8 @@ These arrangements can overlap or change as you learn. Choose based on what each
 
 Ask the AI to explore alternatives and bring back the options, assumptions and evidence that could affect your next contribution or decision. Bring your own observations, challenge the proposed framing and say which trade-offs matter. When a choice is consequential and understanding is uncertain, explain why you prefer it or predict what would happen in a concrete example. Adjust the explanation or pace if the decision is hard to follow. You can delegate specialist choices while understanding their purpose, consequences and limits.
 
+If the AI presents a finished plan too early, ask it to name the next consequential choice and give you room to answer. If progress stalls in discussion, ask what existing evidence or small reversible test could settle the question. Before delegating, explain the outcome and what would make the result acceptable.
+
 Judge progress by what changed for the project or its users. Consider the quality and usability of the result, what you learned, and the time and rework it took. Preserve decisions, rationale and open questions in an existing record when someone will need them to resume or reconsider. Revisit recurring friction when there is evidence that a small change could help.
 
 ## Worked example

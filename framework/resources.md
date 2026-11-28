@@ -1,12 +1,6 @@
 # Selective resource register
 
-Start from the relevant [practice](practices.md) and the outcome it needs to support. Use an existing native method when it meets the need. When another method could materially change the outcome, assumptions, cost, disclosure or who decides, recommend it with its expected benefit, limits and a simpler alternative. Obtain human approval for a consequential method choice. Routine, reversible choices within existing delegation can proceed.
-
-This is a first-pass inventory from prior research. **Candidate** means available for consideration. **Evaluated** identifies the stated prior evidence, within its limits. **Deferred** identifies a resource whose adoption awaits a justified need. A listing grants no approval to copy, install or activate anything. The version column identifies evidence reviewed, and may differ from the current release. Unknown licence terms require verification before reuse of source material.
-
-Prefer the original reference and retrieve only the relevant part. When a skill cannot activate natively, use permitted direct retrieval or the stated native fallback. For a local copy, verify integrity, compatibility and licence, obtain applicable authorization, and label the copy with its upstream revision and changes. Use ordinary Agent Skills conventions if native activation adds value. Evaluate material changes against a comparable native/current approach using agreed criteria and, where useful, independent or held-out cases. Check discovery, observed use, outcomes and total cost separately. Retain a versioned path to revert or retire guidance, and protect the evaluator from changes made merely to improve scores.
-
-For resource efficiency, first improve source clarity. Then consider targeted selection, deterministic compression, compact resumption, progressive loading, proportionate model or agent routing, bounded execution and native caching where useful. Compare effort, rework and maintenance at comparable accepted quality. Payload size is one measure of context, and total consumption requires separate evidence.
+Use [the practices](practices.md#choosing-optional-resources) to choose and govern resources. This inventory draws on prior research. **Candidate** means available for consideration. **Deferred** means adoption awaits a justified need. The reviewed version may differ from the current release. Licence and evidence limits are recorded per entry. A listing confers no authorization to copy, install or activate a resource.
 
 ## Candidates by practice
 

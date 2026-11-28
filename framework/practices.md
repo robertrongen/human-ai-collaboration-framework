@@ -1,6 +1,10 @@
 # Selective practices
 
-When an existing method or tool may improve the work, consult the relevant entry in the [resource register](resources.md). Use the simpler native approach when it suffices.
+## Choosing optional resources
+
+Start with the outcome and use the simplest native method that meets the need. If another method could materially affect the outcome, assumptions, cost, disclosure or who decides, explain the expected benefit, limits and a simpler alternative. Apply [CI3](core.md) to consequential method choices. Use the [resource register](resources.md) for relevant candidates and their evidence.
+
+Prefer a link to the original and retrieve only the relevant part. Use permitted direct retrieval or a native fallback when automatic activation fails. Before copying, installing or activating an external resource, verify the source, version, integrity, licence and compatibility as applicable, and confirm authority. Label any permitted copy with its upstream revision and local changes. Use existing Agent Skills conventions when native activation adds value. See [SP6](#sp6-reflection-and-improvement) for evaluating and maintaining adopted guidance.
 
 ## SP1 Exploration and alignment
 
@@ -11,7 +15,7 @@ When an existing method or tool may improve the work, consult the relevant entry
 - **Widen the frame.** Consider plausible needs and causes, who is affected and what a better outcome would look like. Explore distinct framings before going deep. An analogy from another domain can surface an option or assumption worth testing. Share just enough of the broader picture to orient the discussion.
 - **Ask what unlocks the next choice.** When one answer determines the next question, ask it first and wait. Give a brief reason, alternative, challenge or recommendation as useful. Adapt or drop follow-ups in light of the answer. Ask the human about purpose, trade-offs and situated knowledge. Resolve factual questions through available research or analysis, and use a bounded test when evidence is needed.
 - **Get distinct views.** If a recommendation could anchor a consequential choice, invite the human’s own view before sharing yours. Form independent views where useful, then compare assumptions and invite critique of both views.
-- **Synthesize and switch as needed.** Combine what survives scrutiny into a better framing, an option or a testable question. Clarify when people mean different things, investigate when evidence could settle the issue, and delegate when the task is understood, authorized and verifiable.
+- **Synthesize and switch as needed.** Use the human's answer to revisit assumptions and offer a sharper framing, a new option or a testable question. Explain the change when it affects the decision. Clarify when people mean different things, investigate when evidence could settle the issue, and delegate when the task is understood, authorized and verifiable.
 
 **Check before committing.** Surface the evidence, trade-offs and open issues that could change the choice. Stop asking when another answer is unlikely to change the decision or next action. Defer low-value branches, check understanding when useful and seek the appropriate human decision for consequential choices. Keep consequential rationale in the existing project record. See the [worked example](methodology.md#worked-example).
 
@@ -45,7 +49,7 @@ Compare resource use at comparable accepted quality. Track human effort, AI use 
 
 **Use when** context is costly to retrieve, someone needs to resume work, or a handoff crosses environments. Bring the approved framework revision, authoritative project locations, current intent and work state, and access and disclosure limits.
 
-Start at the existing entry point and retrieve what the task needs. Use native search, file ranges or deterministic filtering before adding infrastructure. Consider native caching for repeated context where useful. Preserve exact constraints, material evidence and rationale with source pointers. Mark summaries as derived and expand them when detail could change the work. Improve hard-to-find or duplicated material at its authoritative source when authorized.
+Keep authoritative sources clear and easy to find. Start at the existing entry point and retrieve only what the task needs. Use native search, file ranges or deterministic filtering before adding infrastructure. Load details as needed, resume from a concise record and consider native caching for repeated context. Preserve exact constraints, material evidence and rationale with source pointers. Mark summaries as derived and expand them when detail could change the work. Improve hard-to-find or duplicated material at its authoritative source when authorized.
 
 Distinguish the approved framework version from current project state. Check actual access, revision and unpublished changes, then verify application through behaviour when it matters. Use authority and explicit supersession to resolve contradictions. Pause affected consequential work if the conflict remains. For authorized writes, check the expected revision and read back the result. Reuse Git history or the project’s existing versioned records. Keep local copies tied to the approved revision and obtain approval before switching versions.
 
@@ -55,5 +59,4 @@ Distinguish the approved framework version from current project state. Check act
 
 Reuse evaluation findings and trace the cause before adding guidance. Consider loss of understanding, drift in intent, technical debt and the cost of coordination. Choose the smallest reversible improvement, including simplification or removal. Fix deliverables within existing delegation. Review project-practice changes with the appropriate owner when consequential. Reusable guidance changes require explicit authorization, and foundational changes require explicit human approval.
 
-For a material guidance change, keep evaluation criteria stable. Compare with current or simpler native practice on representative work where useful. Check discovery, application, outcome and cost separately. Adopt guidance when the evidence justifies its upkeep. Version authorized changes, monitor recurrence or regressions, and retire or revert changes that lose their value. Transfer lessons only when the evidence and receiving context support them and disclosure is permitted. Reuse existing retrospectives and Git history. Borrow cause-focused reflection from blameless postmortems when an incident warrants it. [Google SRE on learning from failure](https://sre.google/sre-book/postmortem-culture/)
-
+For a material guidance change, protect the evaluator and keep criteria stable. Compare with current or simpler native practice on representative work, using independent or held-out cases where useful. Check discovery, application, outcome and total cost separately. Adopt guidance when the evidence justifies its upkeep. Version authorized changes, monitor recurrence or regressions, and retire or revert changes that lose their value. Transfer lessons only when the evidence and receiving context support them and disclosure is permitted. Reuse existing retrospectives and Git history. Borrow cause-focused reflection from blameless postmortems when an incident warrants it. [Google SRE on learning from failure](https://sre.google/sre-book/postmortem-culture/)
