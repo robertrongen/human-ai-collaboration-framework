@@ -84,3 +84,13 @@ If only an optional practice or resource is unavailable, use the approved core w
 When resuming or switching environments, check the applicable framework revision separately from current project state and surface relevant unpublished work. Follow [SP5 for handoffs and revision-aware authorized updates](framework/practices.md#sp5-context-engineering-and-continuity).
 
 The framework supplies behavioural guidance. Verify application in the adopting environment and use technical controls where enforcement is required.
+
+## Copyright and license
+
+Copyright © 2026 Robert Rongen.
+
+The original Human–AI Collaboration Framework documentation in this repository is licensed under [Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/). See [LICENSE](LICENSE) for the full terms. Referenced third-party materials remain subject to their own terms.
+
+You may use, share and adapt the framework, including commercially. When sharing it, credit Robert Rongen, link to the [canonical repository](https://github.com/robertrongen/human-ai-collaboration-framework) and the license, and indicate any changes. Share adaptations under CC BY-SA 4.0 or another license permitted by its ShareAlike terms. Independent adaptations do not imply endorsement by the original author.
+
+See [Contributing](CONTRIBUTING.md) to propose improvements.
