@@ -15,6 +15,12 @@ A recorded revision is a framework commit ID saved in your project instructions 
 
 See the [methodology and worked examples](framework/methodology.md) for how to reason together and decide what to delegate.
 
+### Optional question format
+
+Add this preference to your personal or project instructions if you prefer structured interaction.
+
+> Keep reasoning and questions separate. Provide the context I need to answer, then group questions requiring my input after the reasoning. Prefer interactive forms for multiple independent questions or decisions where supported. Otherwise, use a **Questions for you** section with a numbered list. Ask one focused question at a time when my answer determines the next question. Allow partial answers and deferred decisions. Do not treat unanswered questions or default selections as approval.
+
 ### Use a specific commit
 
 If you want to keep the framework on a specific revision, or your project already has an approved pin, use this version of the prompt. Replace “Use `main` as the authoritative published release.” with the following, substituting the full SHA of the approved commit.
