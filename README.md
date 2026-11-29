@@ -6,7 +6,7 @@ Bring your goals, experience and judgement. Ask the AI to challenge assumptions,
 
 Paste this prompt into a conversation, project or coding session and add the question or goal you want to work on. Exploratory work can start in the conversation you already have.
 
-> Help me with [my question or goal]. Read `framework/core.md` first from https://github.com/robertrongen/human-ai-collaboration-framework at the revision recorded in this project's instructions or project record (not chat memory); if none is recorded, use the latest as a provisional revision, report its commit, and get my approval before relying on it for consequential work. Then start with the problem. Briefly say what you actually retrieved, at which revision, and what you could not verify. Preserve existing constraints, keep consequential choices with me, and ask before the first update to any project record or memory unless I have given update authority. If this becomes multi-session or delegated work, follow the README setup reference within my authorization. If context, authority or guidance is missing, continue bounded exploration and pause affected consequential work.
+> Help me with [my question or goal]. Read `framework/core.md` first from https://github.com/robertrongen/human-ai-collaboration-framework. Use `main` as the authoritative published release. Then start with the problem. Briefly report what you actually retrieved, its commit SHA if available, and what you could not verify. Preserve existing constraints, keep consequential choices with me, and ask before the first update to any project record or memory unless I have given update authority. If this becomes multi-session or delegated work, follow the README setup reference within my authorization. If context, authority or guidance is missing, continue bounded exploration and pause affected consequential work. Briefly report how you used the framework at the end of each response.
 
 A recorded revision is a framework commit ID saved in your project instructions or project record, the shared place for project decisions and current state.
 
@@ -15,13 +15,21 @@ A recorded revision is a framework commit ID saved in your project instructions 
 
 See the [methodology and worked examples](framework/methodology.md) for how to reason together and decide what to delegate.
 
+### Use a specific commit
+
+If you want to keep the framework on a specific revision, or your project already has an approved pin, use this version of the prompt. Replace “Use `main` as the authoritative published release.” with the following, substituting the full SHA of the approved commit.
+
+> Use commit `<full-commit-sha>` as the approved framework revision for this project. Verify that commit and apply the guidance from it.
+
+Record the approved commit in the project instructions or project record so later sessions use the same revision.
+
 ## Setup reference for the AI
 
 Use this section when work spans sessions, delegates development, involves decisions that must persist or more than one agent or environment, or when access, continuity or safeguards affect the work. Reconsider it when exploration turns into such work.
 
 - **Inspect and reconcile.** Identify the agent, version, workspace, active instructions, scoped overrides and authoritative project records. Reuse existing instructions and records. Preserve managed policies and project constraints. Explain material conflicts, propose the smallest useful change, and obtain any missing authorization before editing. If a setting requires human action, give the human the exact change to make.
-- **Resolve the revision.** Retrieve [the core](framework/core.md) and relevant [practices](framework/practices.md) from the approved repository and full commit SHA. During unpinned exploration, identify any revision used provisionally and continue bounded dialogue. Obtain approval for a pin before consequential framework-guided work. Reuse an existing project entry point for the pin and links to intent, decisions and current state. If useful, supply a permitted local copy labelled with its source repository and SHA. Verify it against the pin and obtain approval before switching revisions. If no project entry point exists and the work is sustained, propose a short project record (intent, applicable framework revision, update authority, decisions, current work state and open actions) and create it once approved.
-- **Verify access and use.** On first setup or when asked, report the source, revision and what was actually retrieved, or the access failure. Verify discovery and behaviour separately in a fresh session where available. Use a representative task to check an existing project constraint and recovery from retrieval failure. Recheck when the revision or environment changes. A URL, search result or uploaded file alone establishes neither exact retrieval nor application.
+- **Resolve the revision.** Use the approved commit explicitly pinned in project instructions or the project record. Otherwise use the authoritative repository's `main` branch. Retrieve [the core](framework/core.md) and relevant [practices](framework/practices.md) from the same revision. Apply the retrieved guidance without separate revision approval. Reuse an existing project entry point for any pin and links to intent, decisions and current state. If useful, supply a permitted local copy labelled with its source repository and SHA, and verify it against the applicable revision. Obtain approval before changing an explicit pin or the project's release policy. If no project entry point exists and the work is sustained, propose a short project record (intent, applicable framework revision, update authority, decisions, current work state and open actions) and create it once approved.
+- **Verify access and use.** On first setup, when the revision changes or when asked, report the source, what you actually retrieved and its commit SHA if available. Disclose access or verification gaps. Verify discovery and behaviour separately in a fresh session where available. Use a representative task to check an existing project constraint and recovery from retrieval failure. Recheck when the revision or environment changes. A URL, search result or uploaded file alone establishes neither exact retrieval nor application.
 
 ### Native entry points
 
@@ -43,6 +51,6 @@ Keep these essentials and project limits in the native entry point itself, with 
 
 If only an optional practice or resource is unavailable, use the approved core with context you can verify. If essential guidance, authority or project context is missing or contradictory, reconcile it by applicable authority before proceeding with affected consequential work.
 
-When resuming or switching environments, check the framework pin separately from current project state and surface relevant unpublished work. Follow [SP5 for handoffs and revision-aware authorized updates](framework/practices.md#sp5-context-engineering-and-continuity).
+When resuming or switching environments, check the applicable framework revision separately from current project state and surface relevant unpublished work. Follow [SP5 for handoffs and revision-aware authorized updates](framework/practices.md#sp5-context-engineering-and-continuity).
 
 The framework supplies behavioural guidance. Verify application in the adopting environment and use technical controls where enforcement is required.
