@@ -1,5 +1,3 @@
-# Example project instruction
-
 ## Project purpose
 
 Help me prepare *a six-week trial of a neighbourhood tool-lending library*. The trial should show *whether volunteers can handle loans, returns and stock checks during a two-hour weekly session*. Use *mock records* for planning and checks.
