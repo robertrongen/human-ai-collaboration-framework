@@ -1,0 +1,6 @@
+{
+  "agent": "human-ai-collaboration",
+  "permissions": {
+    "defaultMode": "plan"
+  }
+}

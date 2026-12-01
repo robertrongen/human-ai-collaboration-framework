@@ -4,6 +4,8 @@ Bring your goals, experience and judgement. Ask the AI to challenge assumptions,
 
 ## Quick start
 
+For informal exploration outside a project, use the prompt below on its own. For a new project using the framework, follow [Human-AI Collaboration Mode](#human-ai-collaboration-mode) and complete its startup before starting with the problem.
+
 Paste this prompt into a conversation, project or coding session and add the question or goal you want to work on. Exploratory work can start in the conversation you already have.
 
 > ## Purpose and framework
@@ -40,6 +42,23 @@ If you want to keep the framework on a specific revision, or your project alread
 > Use commit `<full-commit-sha>` as the approved framework revision for this project. Verify that commit and apply the guidance from it.
 
 Record the approved commit in the project instructions or project record so later sessions use the same revision. If an individual research experiment or delegated assignment has a separately approved revision, record that pin with the experiment or assignment. It applies only to that work.
+
+## Human-AI Collaboration Mode
+
+Human-AI Collaboration Mode is the standard way to adopt the framework in new projects. Install the [shared procedure and the activation mechanism for your environment](adoption/custom-collaboration-mode/README.md) alongside the project instructions. Keep existing project rules, permissions and record-update authority. Use the approved assignment pin first, then the approved project pin, then published `main`. Existing pinned projects keep their approved revision and adoption setup until the human authorizes migration.
+
+At the start of every fresh human-facing conversation in a project using the mode, read the approved core and essential project context, briefly report what was retrieved, and ask **How would you like to collaborate?** The human chooses **Collaborate** for joint exploration or **Delegate** for bounded independent execution. End the startup turn at the question and wait before drafting, implementing or delegating the requested work. Use an unselected single-choice control where supported, or offer the choices in text where the client permits it. If essential context is unavailable, disclose the gap and restore access before proceeding with the affected work. See the [complete startup procedure](adoption/custom-collaboration-mode/project-instructions.md).
+
+The optional question format and reporting preferences still apply. In the startup turn, use one focused choice and place any optional framework summary before it. After selection, apply the relevant practices and reconsider the arrangement when circumstances change. An authorized worker inherits the choice and its assigned scope. Resuming the same conversation keeps the verified choice. Changing the arrangement requires the human's explicit decision. Choosing Delegate supplies neither new permissions nor standing authority to update records. The [setup reference](#setup-reference-for-the-ai) still applies when work spans sessions, is delegated, or requires persistent records.
+
+| Environment | Activation |
+| --- | --- |
+| Claude Code | On a compatible build, merge the project-default agent and Plan settings as described in the [installation guide](adoption/custom-collaboration-mode/README.md#claude-code). Keep the existing `@AGENTS.md` import where used. An adopting project also imports the shared procedure from `CLAUDE.md`. The human controls any native transition to execution. |
+| VS Code and GitHub Copilot | Select the [included custom agent](adoption/custom-collaboration-mode/README.md#vs-code-and-github-copilot) when opening a chat. Project-wide automatic selection is unverified. |
+| Codex | Add the [bootstrap to the effective project instructions](adoption/custom-collaboration-mode/README.md#codex). Built-in Plan mode can be selected on supported clients. Registration of an additional named native mode is unverified. |
+| ChatGPT Projects and Claude Projects | Add the [shared procedure to project instructions](adoption/custom-collaboration-mode/README.md#chatgpt-projects-and-claude-projects) and make the approved framework accessible. Activation relies on instruction loading and agent behaviour. |
+
+Verify discovery, startup behaviour and runtime permissions separately in the adopting environment. Native agent selection or Plan mode alone does not enforce the human choice in chat.
 
 ## Setup reference for the AI
 
