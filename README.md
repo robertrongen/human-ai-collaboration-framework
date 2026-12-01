@@ -2,6 +2,8 @@
 
 Bring your goals, experience and judgement. Ask the AI to challenge assumptions, connect ideas and develop alternatives with you. Together you can find better ways to frame a problem, test promising ideas and delegate work with clearer intent. You keep consequential decisions.
 
+See the [user guide](userguide.md) for an introduction and the five steps to get started.
+
 ## Quick start
 
 For informal exploration outside a project, use the prompt below on its own. For a new project using the framework, follow [Human-AI Collaboration Mode](#human-ai-collaboration-mode) and complete its startup before starting with the problem.
