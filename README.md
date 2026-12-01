@@ -6,7 +6,13 @@ Bring your goals, experience and judgement. Ask the AI to challenge assumptions,
 
 Paste this prompt into a conversation, project or coding session and add the question or goal you want to work on. Exploratory work can start in the conversation you already have.
 
-> Help me with [my question or goal]. Read `framework/core.md` first from https://github.com/robertrongen/human-ai-collaboration-framework. Use `main` as the authoritative published release. Then start with the problem. Briefly report what you actually retrieved, its commit SHA if available, and what you could not verify. Preserve existing constraints, keep consequential choices with me, and ask before the first update to any project record or memory unless I have given update authority. If this becomes multi-session or delegated work, or decisions or findings need to persist, follow the README setup reference within my authorization. If context, authority or guidance is missing, continue bounded exploration and pause affected consequential work. Briefly report how you used the framework at the end of each response.
+> ## Purpose and framework
+>
+> Help me with [my question or goal].
+>
+> Apply the Human-AI Collaboration Framework from https://github.com/robertrongen/human-ai-collaboration-framework. Use `main` as the authoritative published release. Briefly report what you actually retrieved, its commit SHA if available, and what you could not verify.
+>
+> Read `framework/core.md` first. Then start with the problem. Preserve existing constraints, keep consequential choices with me, and ask before the first update to any project record or memory unless I have given update authority. If this becomes multi-session or delegated work, or decisions or findings need to persist, follow the README setup reference within my authorization. If context, authority or guidance is missing, continue bounded exploration and pause affected consequential work.
 
 A recorded revision is a framework commit ID saved in your project instructions or project record, the shared place for project decisions and current state.
 
@@ -20,6 +26,12 @@ See the [methodology and worked examples](framework/methodology.md) for how to r
 Add this preference to your personal or project instructions if you prefer structured interaction.
 
 > Keep reasoning and questions separate. Provide the context I need to answer, then group questions requiring my input after the reasoning. Prefer interactive forms for multiple independent questions or decisions where supported. Otherwise, use a **Questions for you** section with a numbered list. Ask one focused question at a time when my answer determines the next question. Allow partial answers and deferred decisions. Do not treat unanswered questions or default selections as approval.
+
+### Optional reporting
+
+Add this preference if you want a brief framework summary after each response.
+
+> Briefly report how you used the framework at the end of each response.
 
 ### Use a specific commit
 
