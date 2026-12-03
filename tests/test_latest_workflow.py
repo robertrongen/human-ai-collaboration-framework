@@ -14,7 +14,8 @@ Invalid = latest["Invalid"]
 COMMIT = "a" * 40
 VERSION = "12345678-1234-1234-1234-123456789abc"
 ORIGIN = "https://framework.example.invalid"
-EXPECTED = {"revision.json": (b"{}", "application/json"), "README.md": (b"# Framework", "text/markdown")}
+EXPECTED = {"revision.json": (b"{}", "application/json"), "README.md": (b"# Framework", "text/markdown"),
+            "index.html": (b"<h1>Framework</h1>", "text/html")}
 HEADERS = {"Cache-Control": "public, max-age=0, must-revalidate",
            "Content-Security-Policy": latest["CSP"], "X-Content-Type-Options": "nosniff",
            "Referrer-Policy": "no-referrer"}
@@ -52,12 +53,22 @@ class LatestWorkflowTests(unittest.TestCase):
             with self.subTest(key=key), self.assertRaises(Invalid):
                 latest["dispatch_commit"]({**valid, key: "unexpected"})
 
-    def test_delivery_checks_exact_bytes_headers_and_missing_paths(self):
+    def test_fetch_identifies_the_verifier(self):
+        with patch("urllib.request.OpenerDirector.open") as open_request:
+            latest["fetch"](ORIGIN + "/", 1)
+            request = open_request.call_args.args[0]
+            self.assertEqual(request.get_header("User-agent"), "HACF-Publication-Verifier/1.0")
+
+    def test_delivery_checks_homepage_exact_bytes_headers_and_missing_paths(self):
         requests = []
 
         def reader(url, limit, changed=None):
             path = url.removeprefix(ORIGIN + "/")
             requests.append(path)
+            if not path:
+                status = 404 if changed == "root missing" else 302
+                location = "https://other.example.invalid/index.html" if changed == "wrong redirect" else "/index.html"
+                return status, {"Location": location}, b""
             if path not in EXPECTED:
                 status = 200 if changed == "missing" else 404
                 return status, {}, b""
@@ -69,11 +80,14 @@ class LatestWorkflowTests(unittest.TestCase):
                     body = b"old"
                 if changed == "headers":
                     headers["X-Content-Type-Options"] = ""
+            if path == "index.html" and changed == "wrong homepage":
+                body = b"<h1>Old</h1>"
             return 200, headers, body
 
         latest["verify_delivery"](ORIGIN, EXPECTED, reader)
-        self.assertEqual(requests, ["revision.json", "README.md", "__publication_missing__.html", "_headers", "revision.json"])
-        for changed in ("body", "headers", "missing"):
+        self.assertEqual(requests, ["", "revision.json", "README.md", "index.html",
+                                    "__publication_missing__.html", "_headers", "_redirects", "revision.json"])
+        for changed in ("root missing", "wrong redirect", "wrong homepage", "body", "headers", "missing"):
             with self.subTest(changed=changed), self.assertRaises(Invalid):
                 latest["verify_delivery"](ORIGIN, EXPECTED, lambda url, limit: reader(url, limit, changed))
 

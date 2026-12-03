@@ -11,7 +11,8 @@ implementation remains in Git history.
 The only public payload is README, LICENSE and the four framework documents,
 their five HTML derivatives, index.html and revision.json. The manifest and
 HTML identify the canonical source and its full SHA. After deployment, the job
-checks every public file, MIME/cache/security headers and missing paths. It
+checks the root redirect to `/index.html`, every public file,
+MIME/cache/security headers and missing paths. It
 tries at most three read-only verification passes. A failed or timed-out
 deployment command or an unverified response fails the run and requires owner
 inspection before another dispatch. A successful content check alone does not
