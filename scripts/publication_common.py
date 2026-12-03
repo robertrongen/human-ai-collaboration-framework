@@ -177,3 +177,47 @@ def artifact_specs(paths, sha):
         yield p, f"revisions/{sha}/{p}", "text/markdown" if p.endswith(".md") else "text/plain", "source"
         if p.endswith(".md"):
             yield p, f"revisions/{sha}/{p[:-3]}.html", "text/html", "html"
+
+
+# Latest-only publication is a separate contract; legacy history helpers above
+# remain unchanged. These constants carry no production authorization.
+CURRENT_REPOSITORY = "robertrongen/human-ai-collaboration-framework"
+CURRENT_DOCUMENTS = tuple(sorted(("README.md", "LICENSE", "framework/core.md", "framework/practices.md",
+                                  "framework/methodology.md", "framework/resources.md")))
+CURRENT_RENDERER = "publication-v2+markdown-it-py-4.3.0+mdurl-0.1.2+provenance-v1+latest-v1"
+
+
+def current_artifact_specs(paths=CURRENT_DOCUMENTS):
+    paths = tuple(paths)
+    require(paths == CURRENT_DOCUMENTS, "Latest snapshot requires exactly the fixed six documents")
+    for path in paths:
+        yield path, path, "text/markdown" if path.endswith(".md") else "text/plain", "source"
+        if path.endswith(".md"):
+            yield path, path[:-3]+".html", "text/html", "html"
+
+
+def validate_current_manifest(value):
+    require(isinstance(value, dict) and set(value) == {
+        "schema_version", "publication_type", "source_repository", "source_commit", "builder_commit",
+        "renderer", "documents", "artifacts", "index_sha256"}, "Invalid latest snapshot manifest fields")
+    require(type(value["schema_version"]) is int and value["schema_version"] == 1 and
+            value["publication_type"] == "latest-main" and value["source_repository"] == CURRENT_REPOSITORY,
+            "Invalid latest snapshot identity/version")
+    for key in ("source_commit", "builder_commit"):
+        require(isinstance(value[key], str) and re.fullmatch(r"[0-9a-f]{40}", value[key]),
+                "Latest snapshot requires exact source and builder commits")
+    require(value["renderer"] == CURRENT_RENDERER, "Unexpected latest renderer identity")
+    require(value["documents"] == list(CURRENT_DOCUMENTS), "Latest snapshot scope/order changed")
+    require(isinstance(value["index_sha256"], str) and re.fullmatch(r"[0-9a-f]{64}", value["index_sha256"]),
+            "Invalid latest index digest")
+    specs = list(current_artifact_specs())
+    require(isinstance(value["artifacts"], list) and len(value["artifacts"]) == len(specs),
+            "Invalid latest artifact inventory")
+    for artifact, (document, path, media, kind) in zip(value["artifacts"], specs):
+        require(isinstance(artifact, dict) and set(artifact) == {"document", "path", "media_type", "kind", "sha256"},
+                "Invalid latest artifact fields")
+        require((artifact["document"], artifact["path"], artifact["media_type"], artifact["kind"]) ==
+                (document, path, media, kind), "Latest artifact scope/order changed")
+        require(isinstance(artifact["sha256"], str) and re.fullmatch(r"[0-9a-f]{64}", artifact["sha256"]),
+                "Invalid latest artifact digest")
+    return value
