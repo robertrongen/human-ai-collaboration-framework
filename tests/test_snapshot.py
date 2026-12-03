@@ -65,7 +65,9 @@ class SnapshotTests(unittest.TestCase):
         for forbidden in ("releases", "latest", "checkpoint", "genesis", "timestamp"):
             self.assertNotIn(forbidden, manifest)
         self.assertFalse((self.output/"revisions").exists())
-        self.assertIn(self.source.encode(), (self.output/"index.html").read_bytes())
+        index = (self.output/"index.html").read_text(encoding="utf-8")
+        self.assertIn(f"<p>Source repository {CURRENT_REPOSITORY}</p>", index)
+        self.assertIn(self.source, index)
 
     def test_cold_build_is_deterministic_and_dirty_worktree_is_ignored(self):
         original = (self.fixture.repo/"README.md").read_bytes()

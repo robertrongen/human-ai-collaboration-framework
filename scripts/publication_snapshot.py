@@ -42,7 +42,9 @@ def build_snapshot(repo, source_commit, builder_commit, output):
         blobs[path] = data
         manifest["artifacts"].append({"document": document, "path": path, "media_type": media,
                                      "kind": kind, "sha256": digest(data)})
-    body = ('<h1>Framework current snapshot</h1><p>Source commit: ' + html.escape(source_commit) +
+    body = ('<h1>Framework current snapshot</h1>'
+            '<p>Source repository ' + html.escape(manifest["source_repository"]) + '</p>'
+            '<p>Source commit: ' + html.escape(source_commit) +
             '</p><p>Delivery status is recorded separately.</p>')
     for document in CURRENT_DOCUMENTS:
         path = document[:-3]+".html" if document.endswith(".md") else document
