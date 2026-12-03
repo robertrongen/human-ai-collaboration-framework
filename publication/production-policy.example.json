@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "production_enabled": false,
+  "authoritative_repository": "robertrongen/human-ai-collaboration-framework",
+  "trusted_builder_commit": null,
+  "publication_target": null,
+  "trusted_checkpoint_location": null,
+  "genesis_authorization": null,
+  "documents": [
+    "LICENSE",
+    "README.md",
+    "framework/core.md",
+    "framework/methodology.md",
+    "framework/practices.md",
+    "framework/resources.md"
+  ]
+}
