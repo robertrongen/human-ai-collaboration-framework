@@ -1,0 +1,175 @@
+"""Latest-only scope, immutable Git input and independent verifier checks."""
+import copy
+from pathlib import Path
+import runpy
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+SCRIPTS = Path(__file__).resolve().parents[1]/"scripts"
+sys.path.insert(0, str(SCRIPTS))
+from publication_common import (CURRENT_DOCUMENTS, CURRENT_RENDERER, CURRENT_REPOSITORY, Invalid,
+    current_artifact_specs, digest, encode, inventory, read_json, validate_current_manifest)
+from publication_snapshot import build_snapshot
+from publication_simulation import Fixture
+
+verify_snapshot = runpy.run_path(str(SCRIPTS/"verify-latest.py"))["verify_snapshot"]
+
+
+class SnapshotTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.temp = tempfile.TemporaryDirectory(prefix="latest-snapshot-tests-")
+        cls.root = Path(cls.temp.name)
+        cls.fixture = Fixture(cls.root/"repo")
+        cls.fixture.git("remote", "set-url", "origin", f"https://github.com/{CURRENT_REPOSITORY}.git")
+        for path in CURRENT_DOCUMENTS:
+            destination = cls.fixture.repo/path
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            if path == "LICENSE":
+                destination.write_bytes(b"Synthetic license\n")
+            else:
+                destination.write_text("# Fixture\n\n[README](" + ("../README.md" if path.startswith("framework/") else "README.md") + ")\n", encoding="utf-8")
+        cls.source = cls.fixture.commit("six current source fixtures", "2000-01-04T00:00:00Z")
+        cls.builder = cls.fixture.builder
+        cls.package = cls.root/"reference"
+        cls.manifest = build_snapshot(cls.fixture.repo, cls.source, cls.builder, cls.package)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.temp.cleanup()
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(prefix="latest-snapshot-case-")
+        self.addCleanup(self.tmp.cleanup)
+        self.output = Path(self.tmp.name)/"package"
+        shutil.copytree(self.package, self.output)
+
+    def verify(self):
+        return verify_snapshot(self.fixture.repo, self.output, self.source, self.builder)
+
+    def change_manifest(self, change):
+        manifest = read_json(self.output/"revision.json")
+        change(manifest)
+        (self.output/"revision.json").write_bytes(encode(manifest))
+
+    def test_exact_flat_inventory_and_no_history_contract(self):
+        expected = {"index.html", "revision.json"} | {spec[1] for spec in current_artifact_specs()}
+        self.assertEqual(inventory(self.output), expected)
+        self.assertEqual(len(expected), 13)
+        manifest = self.verify()
+        self.assertEqual(manifest["documents"], list(CURRENT_DOCUMENTS))
+        self.assertEqual(manifest["renderer"], CURRENT_RENDERER)
+        for forbidden in ("releases", "latest", "checkpoint", "genesis", "timestamp"):
+            self.assertNotIn(forbidden, manifest)
+        self.assertFalse((self.output/"revisions").exists())
+        index = (self.output/"index.html").read_text(encoding="utf-8")
+        self.assertIn(f"<p>Source repository {CURRENT_REPOSITORY}</p>", index)
+        self.assertIn(self.source, index)
+
+    def test_cold_build_is_deterministic_and_dirty_worktree_is_ignored(self):
+        original = (self.fixture.repo/"README.md").read_bytes()
+        try:
+            (self.fixture.repo/"README.md").write_bytes(b"# Uncommitted and unauthorized\n")
+            rebuilt = Path(self.tmp.name)/"rebuilt"
+            manifest = build_snapshot(self.fixture.repo, self.source, self.builder, rebuilt)
+            self.assertEqual(manifest, self.manifest)
+            for path in inventory(rebuilt):
+                self.assertEqual((rebuilt/path).read_bytes(), (self.package/path).read_bytes())
+            self.assertEqual((rebuilt/"README.md").read_bytes(), original)
+        finally:
+            (self.fixture.repo/"README.md").write_bytes(original)
+
+    def test_build_and_verify_accept_checkout_origin_without_git_suffix(self):
+        canonical = f"https://github.com/{CURRENT_REPOSITORY}"
+        try:
+            self.fixture.git("remote", "set-url", "origin", canonical)
+            output = self.output.parent / "hosted"
+            self.assertEqual(build_snapshot(self.fixture.repo, self.source, self.builder, output), self.manifest)
+            self.assertEqual(verify_snapshot(self.fixture.repo, output, self.source, self.builder), self.manifest)
+            self.fixture.git("remote", "set-url", "origin", canonical + "-other")
+            with self.assertRaisesRegex(Invalid, "Unexpected source repository remote"):
+                verify_snapshot(self.fixture.repo, output, self.source, self.builder)
+        finally:
+            self.fixture.git("remote", "set-url", "origin", canonical + ".git")
+
+    def test_manifest_source_builder_renderer_scope_and_history_tampering(self):
+        for key, value in (("source_commit", "a"*40), ("builder_commit", "b"*40),
+                           ("renderer", "unreviewed"), ("source_repository", "someone/else"),
+                           ("documents", ["README.md"]), ("schema_version", True), ("releases", [])):
+            with self.subTest(key=key):
+                manifest = copy.deepcopy(self.manifest)
+                manifest[key] = value
+                (self.output/"revision.json").write_bytes(encode(manifest))
+                with self.assertRaises(Invalid):
+                    self.verify()
+
+    def test_changed_source_with_recomputed_hash_still_rejected(self):
+        changed = b"# Not the source commit bytes\n"
+        (self.output/"README.md").write_bytes(changed)
+        self.change_manifest(lambda manifest: next(item for item in manifest["artifacts"]
+            if item["document"] == "README.md" and item["kind"] == "source").update(sha256=digest(changed)))
+        with self.assertRaises(Invalid):
+            self.verify()
+
+    def test_unsafe_html_and_unpinned_provenance_rejected_after_rehash(self):
+        entry = next(item for item in self.manifest["artifacts"] if item["kind"] == "html")
+        for bad in (b'<script>alert(1)</script>', b'<a href="javascript:alert(1)">bad</a>',
+                    b'<a href="../../private.txt">escape</a>',
+                    b'<a href="https://github.com/'+CURRENT_REPOSITORY.encode()+b'/blob/main/README.md" data-reference="github">main</a>'):
+            with self.subTest(bad=bad):
+                (self.output/entry["path"]).write_bytes(bad)
+                manifest = copy.deepcopy(self.manifest)
+                next(item for item in manifest["artifacts"] if item["path"] == entry["path"])["sha256"] = digest(bad)
+                (self.output/"revision.json").write_bytes(encode(manifest))
+                with self.assertRaises(Invalid):
+                    self.verify()
+
+    def test_index_hash_and_safety_checked_independently(self):
+        (self.output/"index.html").write_bytes(b'<p>changed</p>')
+        with self.assertRaisesRegex(Invalid, "index checksum"):
+            self.verify()
+        bad = b'<a href="https://example.com" onclick="bad()">bad</a>'
+        (self.output/"index.html").write_bytes(bad)
+        self.change_manifest(lambda manifest: manifest.update(index_sha256=digest(bad)))
+        with self.assertRaisesRegex(Invalid, "attribute"):
+            self.verify()
+
+    def test_unexpected_files_and_empty_directories_rejected(self):
+        extra = self.output/"private.txt"
+        extra.write_bytes(b"must not enter payload")
+        with self.assertRaisesRegex(Invalid, "files"):
+            self.verify()
+        extra.unlink()
+        (self.output/"revisions").mkdir()
+        with self.assertRaisesRegex(Invalid, "directory"):
+            self.verify()
+
+    def test_output_reuse_and_arbitrary_builder_alias_rejected(self):
+        with self.assertRaisesRegex(Invalid, "already exists"):
+            build_snapshot(self.fixture.repo, self.source, self.builder, self.output)
+        with self.assertRaisesRegex(Invalid, "builder commit SHA"):
+            build_snapshot(self.fixture.repo, self.source, "HEAD", Path(self.tmp.name)/"alias")
+
+    def test_schema_helper_rejects_artifact_path_scope_and_digest_tampering(self):
+        for change in (lambda manifest: manifest["artifacts"][0].update(path="source/private.md"),
+                       lambda manifest: manifest["artifacts"][0].update(sha256="wrong"),
+                       lambda manifest: manifest["artifacts"].reverse()):
+            manifest = copy.deepcopy(self.manifest)
+            change(manifest)
+            with self.assertRaises(Invalid):
+                validate_current_manifest(manifest)
+
+    def test_independent_cli_runs_without_site_packages(self):
+        result = subprocess.run([sys.executable, "-S", "-B", str(SCRIPTS/"verify-latest.py"),
+            "--repo", str(self.fixture.repo), "--package", str(self.output),
+            "--expected-source", self.source, "--expected-builder", self.builder],
+            capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("host authority is not authenticated", result.stdout)
+
+
+if __name__ == "__main__":
+    unittest.main()

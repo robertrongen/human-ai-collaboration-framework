@@ -1,0 +1,11 @@
+{
+  "name": "hacf-framework-publication",
+  "compatibility_date": "2026-12-03",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./latest-snapshot",
+    "html_handling": "none",
+    "not_found_handling": "none"
+  }
+}

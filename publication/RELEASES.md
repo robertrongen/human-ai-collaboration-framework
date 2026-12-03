@@ -1,5 +1,8 @@
 # Controlled publication contracts — WP1-B
 
+> Historical WP1-B research. The current service follows [LATEST.md](LATEST.md).
+> The earlier manual workflow and its activation procedure are retired.
+
 WP1-B is implemented locally. **63 tests passed**: the accepted 36-test regression
 suite, B01–B24, and three additional release-control tests. Both workflow definitions
 passed actionlint 1.7.12. All releases, reviewers, attestations, deployments and HTTP

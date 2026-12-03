@@ -9,6 +9,7 @@ from publication_common import Invalid, require, safe_path
 
 DEPENDENCIES = {"markdown-it-py": "4.3.0", "mdurl": "0.1.2"}
 FORMAT = "publication-v2+markdown-it-py-4.3.0+mdurl-0.1.2"
+PROVENANCE_FORMAT = FORMAT + "+provenance-v1"
 CSP = "default-src 'none'; base-uri 'none'; form-action 'none'"
 
 
@@ -52,10 +53,10 @@ def headings(text):
     return heading_ids(parser().parse(text))
 
 
-def page(body):
+def page(body, title="Local framework retrieval candidate"):
     return ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
             '<meta http-equiv="Content-Security-Policy" content="' + html.escape(CSP, quote=True) +
-            '"><title>Local framework retrieval candidate</title></head><body>' + body + '</body></html>\n').encode()
+            '"><title>' + html.escape(title) + '</title></head><body>' + body + '</body></html>\n').encode()
 
 
 class References:
@@ -121,7 +122,10 @@ class References:
         return href, github
 
 
-def render(raw, path, documents, read_source=None, repository=None, sha=None):
+def render(raw, path, documents, read_source=None, repository=None, sha=None,
+           publication_type="local-candidate"):
+    require(publication_type in ("local-candidate", "synthetic-test", "production-candidate",
+                                 "synthetic-production-candidate"), "Unknown candidate semantics")
     md = parser()
     from markdown_it.token import Token
     tokens = md.parse(raw.decode("utf-8"))
@@ -179,5 +183,20 @@ def render(raw, path, documents, read_source=None, repository=None, sha=None):
             match = re.fullmatch(r"text-align:(left|right|center)", style)
             require(match is not None, "Unexpected parser style attribute")
             token.attrSet("align", match[1])
-    body = '<p>LOCAL CANDIDATE — no public release approval.</p>\n' + md.renderer.render(tokens, md.options, {})
-    return page(body), sorted(refs.issues, key=lambda x: (x["document"], x["target"], x["reason"]))
+    title = "Local framework retrieval candidate"
+    if publication_type == "production-candidate":
+        require(isinstance(repository, str) and
+                re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository) and
+                isinstance(sha, str) and re.fullmatch(r"[0-9a-f]{40}", sha),
+                "Production provenance requires an exact repository/revision")
+        require(all(p not in (".", "..") for p in repository.split("/")), "Unsafe repository")
+        body = ('<p>Framework source: <a data-reference="github" href="https://github.com/' +
+                html.escape(repository, quote=True) + '/blob/' + sha + '/' + quote(path, safe='/') +
+                '">GitHub @ ' + sha + '</a>. Delivery and approval status are external records.</p>\n')
+        title = "Framework retrieval"
+    elif publication_type == "synthetic-production-candidate":
+        body = '<p>SIMULATION ONLY — no production authority or publication.</p>\n'
+    else:
+        body = '<p>LOCAL CANDIDATE — no public release approval.</p>\n'
+    body += md.renderer.render(tokens, md.options, {})
+    return page(body, title), sorted(refs.issues, key=lambda x: (x["document"], x["target"], x["reason"]))

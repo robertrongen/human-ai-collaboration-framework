@@ -1,0 +1,60 @@
+{
+  "name": "Publish current framework",
+  "on": {
+    "workflow_dispatch": {}
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "concurrency": {
+    "group": "framework-latest-publication",
+    "cancel-in-progress": false
+  },
+  "jobs": {
+    "publish": {
+      "if": "${{ github.repository == 'robertrongen/human-ai-collaboration-framework' && github.ref == 'refs/heads/main' && github.actor_id == '37987463' && github.run_attempt == 1 }}",
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 12,
+      "environment": "framework-publication",
+      "steps": [
+        {
+          "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "with": {
+            "ref": "${{ github.sha }}",
+            "persist-credentials": false
+          }
+        },
+        {
+          "uses": "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "with": {
+            "python-version": "3.12.0"
+          }
+        },
+        {
+          "name": "Install hash-pinned renderer and build exact dispatch commit",
+          "run": "python -m pip install --only-binary=:all: --require-hashes -r publication/requirements.txt\npython -B scripts/latest-publication.py build --commit \"$GITHUB_SHA\" --output \"$RUNNER_TEMP/latest-snapshot\""
+        },
+        {
+          "uses": "actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e",
+          "with": {
+            "node-version": "24",
+            "package-manager-cache": false
+          }
+        },
+        {
+          "name": "Install pinned Wrangler",
+          "run": "npm install --prefix \"$RUNNER_TEMP/wp1-wrangler\" --ignore-scripts --no-audit --no-fund --save-exact wrangler@4.170.0"
+        },
+        {
+          "name": "Verify snapshot, recheck main, deploy once and verify public delivery",
+          "env": {
+            "CLOUDFLARE_API_TOKEN": "${{ secrets.CLOUDFLARE_API_TOKEN }}",
+            "CLOUDFLARE_ACCOUNT_ID": "${{ vars.CLOUDFLARE_ACCOUNT_ID }}",
+            "CLOUDFLARE_WORKERS_SUBDOMAIN": "${{ vars.CLOUDFLARE_WORKERS_SUBDOMAIN }}"
+          },
+          "run": "python -B scripts/latest-publication.py publish --package \"$RUNNER_TEMP/latest-snapshot\" --wrangler \"$RUNNER_TEMP/wp1-wrangler/node_modules/wrangler/bin/wrangler.js\""
+        }
+      ]
+    }
+  }
+}

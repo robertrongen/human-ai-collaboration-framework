@@ -1,5 +1,11 @@
 # Local framework retrieval builder — WP1-A.2
 
+The current approved direction is **latest approved main only**. See
+[LATEST.md](LATEST.md) for the owner-dispatched snapshot and delivery
+implementation. Historical publication continuity is no longer required. Earlier
+modules and reports below remain preserved research evidence; they are not
+dependencies of the latest-only publication path. Production remains disabled.
+
 WP1-B adds schema 3 production-candidate contracts, deterministic archives, mock release/deployment state handling and disabled production workflow definitions. See [RELEASES.md](RELEASES.md) for the current release-control commands, boundaries and activation guide. The schema 2 instructions and WP1-A.2 evidence below remain applicable.
 
 This is a local-only builder and verifier for framework retrieval artifacts.
