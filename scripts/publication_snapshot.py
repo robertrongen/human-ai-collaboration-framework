@@ -15,6 +15,11 @@ from publication_render import page, render
 
 verify_snapshot = runpy.run_path(str(Path(__file__).with_name("verify-latest.py")))["verify_snapshot"]
 
+GOOGLE_SITE_VERIFICATION_TAG = (
+    b'<meta name="google-site-verification" '
+    b'content="oe3arXNbhj1pJthUUW5638gJjFNX3-LToJzGbjCo66s" />'
+)
+
 
 def build_snapshot(repo, source_commit, builder_commit, output):
     require(isinstance(builder_commit, str) and re.fullmatch(r"[0-9a-f]{40}", builder_commit),
@@ -48,7 +53,9 @@ def build_snapshot(repo, source_commit, builder_commit, output):
     for document in CURRENT_DOCUMENTS:
         path = document[:-3]+".html" if document.endswith(".md") else document
         body += '<p><a href="'+html.escape(path, quote=True)+'">'+html.escape(document)+'</a></p>'
-    blobs["index.html"] = page(body, "Framework current snapshot")
+    index = page(body, "Framework current snapshot")
+    index = index.replace(b"<head>", b"<head>" + GOOGLE_SITE_VERIFICATION_TAG, 1)
+    blobs["index.html"] = index
     manifest["index_sha256"] = digest(blobs["index.html"])
     blobs["revision.json"] = encode(manifest)
     with tempfile.TemporaryDirectory(prefix="latest-snapshot-stage-") as temporary:

@@ -68,6 +68,13 @@ class SnapshotTests(unittest.TestCase):
         index = (self.output/"index.html").read_text(encoding="utf-8")
         self.assertIn(f"<p>Source repository {CURRENT_REPOSITORY}</p>", index)
         self.assertIn(self.source, index)
+        verification_tag = (
+            '<meta name="google-site-verification" '
+            'content="oe3arXNbhj1pJthUUW5638gJjFNX3-LToJzGbjCo66s" />'
+        )
+        self.assertEqual(index.count(verification_tag), 1)
+        self.assertLess(index.find("<head>"), index.find(verification_tag))
+        self.assertLess(index.find(verification_tag), index.find("</head>"))
 
     def test_cold_build_is_deterministic_and_dirty_worktree_is_ignored(self):
         original = (self.fixture.repo/"README.md").read_bytes()
@@ -131,7 +138,18 @@ class SnapshotTests(unittest.TestCase):
         (self.output/"index.html").write_bytes(b'<p>changed</p>')
         with self.assertRaisesRegex(Invalid, "index checksum"):
             self.verify()
-        bad = b'<a href="https://example.com" onclick="bad()">bad</a>'
+        commented = (b'<!doctype html>\n<html lang="en"><head><!--'
+                     b'<meta name="google-site-verification" '
+                     b'content="oe3arXNbhj1pJthUUW5638gJjFNX3-LToJzGbjCo66s" />'
+                     b'--></head><body></body></html>\n')
+        (self.output/"index.html").write_bytes(commented)
+        self.change_manifest(lambda manifest: manifest.update(index_sha256=digest(commented)))
+        with self.assertRaisesRegex(Invalid, "Google verification tag"):
+            self.verify()
+        bad = (b'<!doctype html>\n<html lang="en"><head>'
+               b'<meta name="google-site-verification" '
+               b'content="oe3arXNbhj1pJthUUW5638gJjFNX3-LToJzGbjCo66s" />'
+               b'</head><body><a href="https://example.com" onclick="bad()">bad</a></body></html>\n')
         (self.output/"index.html").write_bytes(bad)
         self.change_manifest(lambda manifest: manifest.update(index_sha256=digest(bad)))
         with self.assertRaisesRegex(Invalid, "attribute"):

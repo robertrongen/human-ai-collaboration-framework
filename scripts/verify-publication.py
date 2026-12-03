@@ -16,7 +16,7 @@ class SafeHTML(HTMLParser):
         self.repository, self.sha = repository, sha
 
     def handle_starttag(self, tag, attrs):
-        allowed = {"html": {"lang"}, "head": set(), "meta": {"charset", "http-equiv", "content"},
+        allowed = {"html": {"lang"}, "head": set(), "meta": {"charset", "http-equiv", "name", "content"},
                    "title": set(), "body": set(), "p": set(), "pre": set(), "code": set(),
                    "a": {"href", "title", "data-reference"}, "ul": set(), "ol": {"start"}, "li": set(),
                    "blockquote": set(), "table": set(), "thead": set(), "tbody": set(), "tr": set(),

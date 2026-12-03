@@ -12,14 +12,26 @@ from publication_common import (CURRENT_REPOSITORY, current_artifact_specs, dige
 
 SafeHTML = runpy.run_path(str(Path(__file__).with_name("verify-publication.py")))["SafeHTML"]
 
+GOOGLE_SITE_VERIFICATION_NAME = "google-site-verification"
+GOOGLE_SITE_VERIFICATION_CONTENT = "oe3arXNbhj1pJthUUW5638gJjFNX3-LToJzGbjCo66s"
+
 
 class SnapshotHTML(SafeHTML):
     def __init__(self, path, expected, source_commit):
         super().__init__(CURRENT_REPOSITORY, source_commit, convert_charrefs=True)
         self.path, self.expected = path, expected
+        self.in_head = False
+        self.verification_tags = 0
 
     def handle_starttag(self, tag, attrs):
         super().handle_starttag(tag, attrs)
+        if tag == "head":
+            self.in_head = True
+        if tag == "meta" and self.in_head:
+            values = dict(attrs)
+            if (values.get("name") == GOOGLE_SITE_VERIFICATION_NAME and
+                    values.get("content") == GOOGLE_SITE_VERIFICATION_CONTENT):
+                self.verification_tags += 1
         href = dict(attrs).get("href")
         if href is not None:
             parsed = urlsplit(href)
@@ -30,6 +42,10 @@ class SnapshotHTML(SafeHTML):
                 require(destination in self.expected, "HTML link escapes/misses current snapshot inventory")
 
     handle_startendtag = handle_starttag
+
+    def handle_endtag(self, tag):
+        if tag == "head":
+            self.in_head = False
 
 
 def verify_snapshot(repo, package, expected_source, expected_builder):
@@ -59,6 +75,8 @@ def verify_snapshot(repo, package, expected_source, expected_builder):
     checker = SnapshotHTML("index.html", expected, expected_source)
     checker.feed(index.decode("utf-8"))
     checker.close()
+    require(checker.verification_tags == 1,
+            "Latest homepage Google verification tag mismatch")
     return manifest
 
 
