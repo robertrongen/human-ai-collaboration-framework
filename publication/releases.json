@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "publication_type": "local-candidate",
+  "source_repository": "robertrongen/human-ai-collaboration-framework",
+  "latest": "candidate-baseline",
+  "releases": [
+    {
+      "id": "candidate-baseline",
+      "source_commit": "aae5aaf0bccaaeadb48b0a41869aa1e116decbce",
+      "timestamp": "2000-01-01T00:00:00Z",
+      "documents": [
+        "LICENSE",
+        "README.md",
+        "framework/core.md",
+        "framework/methodology.md",
+        "framework/practices.md",
+        "framework/resources.md"
+      ]
+    }
+  ]
+}
