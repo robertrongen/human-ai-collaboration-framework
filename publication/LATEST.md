@@ -36,9 +36,8 @@ event. No separate review time or inferred publication time is recorded.
    with Workers Scripts edit permission. The deployment is verified at
    `https://hacf-framework-publication.<subdomain>.workers.dev`.
 3. After the owner authorizes activation and the controls have been verified,
-   review the change removing the literal `false &&` production guard and
-   retire the disabled workflow name. The owner can then dispatch the workflow
-   on a reviewed `main` commit.
+   the owner merges the activation change and dispatches the workflow on a
+   reviewed `main` commit.
 
 [GitHub environments](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments)
 and [Cloudflare CI credentials](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/)

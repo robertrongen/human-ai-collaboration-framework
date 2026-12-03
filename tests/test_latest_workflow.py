@@ -21,19 +21,23 @@ HEADERS = {"Cache-Control": "public, max-age=0, must-revalidate",
 
 
 class LatestWorkflowTests(unittest.TestCase):
-    def test_only_one_manual_workflow_and_one_disabled_publish_job(self):
+    def test_only_one_manual_workflow_and_one_restricted_publish_job(self):
         workflows = ROOT / ".github" / "workflows"
         manual = [file.name for file in workflows.glob("*.yml")
                   if "workflow_dispatch" in json.loads(file.read_text(encoding="utf-8-sig"))["on"]]
         self.assertEqual(manual, ["publish-latest.yml"])
         workflow = json.loads((workflows / manual[0]).read_text(encoding="utf-8"))
+        self.assertEqual(workflow["name"], "Publish current framework")
         self.assertEqual(workflow["on"], {"workflow_dispatch": {}})
         self.assertEqual(workflow["permissions"], {"contents": "read"})
         self.assertFalse(workflow["concurrency"]["cancel-in-progress"])
         self.assertEqual(list(workflow["jobs"]), ["publish"])
         job = workflow["jobs"]["publish"]
-        for condition in ("false &&", latest["CURRENT_REPOSITORY"], latest["MAIN"], latest["OWNER_ID"], "github.run_attempt == 1"):
-            self.assertIn(condition, job["if"])
+        self.assertEqual(job["if"],
+                         "${{ github.repository == '" + latest["CURRENT_REPOSITORY"] +
+                         "' && github.ref == '" + latest["MAIN"] +
+                         "' && github.actor_id == '" + latest["OWNER_ID"] +
+                         "' && github.run_attempt == 1 }}")
         self.assertEqual(job["environment"], "framework-publication")
         self.assertEqual(job["steps"][0]["with"], {"ref": "${{ github.sha }}", "persist-credentials": False})
         self.assertNotIn("secrets.", json.dumps(job["steps"][:-1]))

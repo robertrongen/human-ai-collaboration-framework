@@ -1,5 +1,5 @@
 {
-  "name": "Publish current framework (disabled until activation)",
+  "name": "Publish current framework",
   "on": {
     "workflow_dispatch": {}
   },
@@ -12,7 +12,7 @@
   },
   "jobs": {
     "publish": {
-      "if": "${{ false && github.repository == 'robertrongen/human-ai-collaboration-framework' && github.ref == 'refs/heads/main' && github.actor_id == '37987463' && github.run_attempt == 1 }}",
+      "if": "${{ github.repository == 'robertrongen/human-ai-collaboration-framework' && github.ref == 'refs/heads/main' && github.actor_id == '37987463' && github.run_attempt == 1 }}",
       "runs-on": "ubuntu-24.04",
       "timeout-minutes": 12,
       "environment": "framework-publication",
