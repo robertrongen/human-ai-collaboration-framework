@@ -113,6 +113,10 @@ GitHub supplies no review timestamp, so `reviewed_at` is unavailable. The
 receipt is retained as a separate workflow artifact. It does not change an
 approved assignment or a project's framework pin.
 
+A consumer-visible publication time is deferred for the initial service by
+human decision. Delivered content keeps the machine-readable source repository,
+full commit SHA and content digests, and is not modified to expose a timestamp.
+
 ## Run permitted checks
 
 Reuse Python 3.12 and the existing hash-pinned renderer dependencies:
