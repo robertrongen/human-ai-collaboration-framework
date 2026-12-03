@@ -49,7 +49,8 @@ class NoRedirect(HTTPRedirectHandler):
 
 
 def fetch(url, limit):
-    request = Request(url, headers={"Accept-Encoding": "identity", "Cache-Control": "no-cache"})
+    request = Request(url, headers={"User-Agent": "HACF-Publication-Verifier/1.0",
+                                    "Accept-Encoding": "identity", "Cache-Control": "no-cache"})
     try:
         with build_opener(ProxyHandler({}), NoRedirect()).open(request, timeout=5) as response:
             return response.status, response.headers, response.read(limit)
@@ -59,7 +60,10 @@ def fetch(url, limit):
 
 
 def verify_delivery(origin, expected, read=fetch):
-    for path in [*expected, "__publication_missing__.html", "_headers", "revision.json"]:
+    status, headers, _ = read(f"{origin}/", 1)
+    require(status == 302 and headers.get("Location") in ("/index.html", f"{origin}/index.html"),
+            "Expected the root to redirect to /index.html")
+    for path in [*expected, "__publication_missing__.html", "_headers", "_redirects", "revision.json"]:
         if path not in expected:
             status, _, _ = read(f"{origin}/{path}", 1)
             require(status == 404, f"Expected HTTP 404 for {path}")
@@ -116,7 +120,7 @@ def deploy_and_verify(commit, package, origin, expected, wrangler, summary):
             try:
                 verify_delivery(origin, expected)
                 verified = True
-                outcome = "Verified all 13 files, headers and missing paths"
+                outcome = "Verified the homepage redirect, all 13 files, headers and missing paths"
                 break
             except (Invalid, OSError, HTTPException) as exc:
                 detail = str(exc) if isinstance(exc, Invalid) else "Public HTTPS check failed"
@@ -152,6 +156,7 @@ def publish(package, wrangler, env):
                      for item in manifest["artifacts"]})
     expected["index.html"] = ((package / "index.html").read_bytes(), "text/html")
     (package / "_headers").write_bytes(CONFIG.with_name("latest-headers").read_bytes())
+    (package / "_redirects").write_bytes(CONFIG.with_name("latest-redirects").read_bytes())
     origin = f"https://{WORKER}.{subdomain}.workers.dev"
     deploy_and_verify(commit, package, origin, expected, wrangler, Path(env["GITHUB_STEP_SUMMARY"]))
 
