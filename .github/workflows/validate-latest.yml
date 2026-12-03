@@ -63,7 +63,7 @@
           "env": {
             "WRANGLER_SEND_METRICS": "false"
           },
-          "run": "set -eu\nsource_sha=\"$(git rev-parse HEAD)\"\nsnapshot=\"$RUNNER_TEMP/latest-snapshot\"\npython -B scripts/latest-publication.py build --commit \"$source_sha\" --output \"$snapshot\"\npython -B scripts/verify-latest.py --repo . --package \"$snapshot\" --expected-source \"$source_sha\" --expected-builder \"$source_sha\"\ncp publication/latest-headers \"$snapshot/_headers\"\ncp publication/latest-redirects \"$snapshot/_redirects\"\nnpm install --prefix \"$RUNNER_TEMP/wp1-wrangler\" --ignore-scripts --no-audit --no-fund --save-exact wrangler@4.170.0\nnode \"$RUNNER_TEMP/wp1-wrangler/node_modules/wrangler/bin/wrangler.js\" deploy --dry-run --config publication/wrangler.json --assets \"$snapshot\" --strict --message \"Framework $source_sha\""
+          "run": "set -eu\nsource_sha=\"$(git rev-parse HEAD)\"\nsnapshot=\"$RUNNER_TEMP/latest-snapshot\"\npython -B scripts/latest-publication.py build --commit \"$source_sha\" --output \"$snapshot\"\npython -B scripts/verify-latest.py --repo . --package \"$snapshot\" --expected-source \"$source_sha\" --expected-builder \"$source_sha\"\ncp publication/latest-headers \"$snapshot/_headers\"\ncp publication/latest-redirects \"$snapshot/_redirects\"\ncp publication/sitemap.xml \"$snapshot/sitemap.xml\"\nnpm install --prefix \"$RUNNER_TEMP/wp1-wrangler\" --ignore-scripts --no-audit --no-fund --save-exact wrangler@4.170.0\nnode \"$RUNNER_TEMP/wp1-wrangler/node_modules/wrangler/bin/wrangler.js\" deploy --dry-run --config publication/wrangler.json --assets \"$snapshot\" --strict --message \"Framework $source_sha\""
         }
       ]
     }

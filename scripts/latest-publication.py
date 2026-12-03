@@ -120,7 +120,7 @@ def deploy_and_verify(commit, package, origin, expected, wrangler, summary):
             try:
                 verify_delivery(origin, expected)
                 verified = True
-                outcome = "Verified the homepage redirect, all 13 files, headers and missing paths"
+                outcome = "Verified the homepage redirect, all 13 snapshot files, sitemap, headers and missing paths"
                 break
             except (Invalid, OSError, HTTPException) as exc:
                 detail = str(exc) if isinstance(exc, Invalid) else "Public HTTPS check failed"
@@ -155,6 +155,9 @@ def publish(package, wrangler, env):
     expected.update({item["path"]: ((package / item["path"]).read_bytes(), item["media_type"])
                      for item in manifest["artifacts"]})
     expected["index.html"] = ((package / "index.html").read_bytes(), "text/html")
+    sitemap = CONFIG.with_name("sitemap.xml").read_bytes()
+    (package / "sitemap.xml").write_bytes(sitemap)
+    expected["sitemap.xml"] = (sitemap, "application/xml")
     (package / "_headers").write_bytes(CONFIG.with_name("latest-headers").read_bytes())
     (package / "_redirects").write_bytes(CONFIG.with_name("latest-redirects").read_bytes())
     origin = f"https://{WORKER}.{subdomain}.workers.dev"

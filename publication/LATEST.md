@@ -8,11 +8,12 @@ with pinned Wrangler. The read-only CI workflow runs tests and a Wrangler dry
 run without deployment credentials. The earlier approval, transfer and provider
 implementation remains in Git history.
 
-The only public payload is README, LICENSE and the four framework documents,
+The 13-file snapshot contains README, LICENSE, the four framework documents,
 their five HTML derivatives, index.html and revision.json. The manifest and
-HTML identify the canonical source and its full SHA. After deployment, the job
-checks the root redirect to `/index.html`, every public file,
-MIME/cache/security headers and missing paths. It
+HTML identify the canonical source and its full SHA. The workflow adds the
+checked-in `sitemap.xml` as a separate support file after verifying the snapshot.
+After deployment, the job checks the root redirect to `/index.html`, every
+public file, MIME/cache/security headers and missing paths. It
 tries at most three read-only verification passes. A failed or timed-out
 deployment command or an unverified response fails the run and requires owner
 inspection before another dispatch. A successful content check alone does not
