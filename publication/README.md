@@ -1,7 +1,7 @@
 # Local framework retrieval builder — WP1-A.2
 
 The current approved direction is **latest approved main only**. See
-[LATEST.md](LATEST.md) for the simplified snapshot, exact approval and delivery
+[LATEST.md](LATEST.md) for the owner-dispatched snapshot and delivery
 implementation. Historical publication continuity is no longer required. Earlier
 modules and reports below remain preserved research evidence; they are not
 dependencies of the latest-only publication path. Production remains disabled.

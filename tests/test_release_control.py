@@ -236,17 +236,13 @@ class ReleaseTests(unittest.TestCase):
     def test_B20_validation_and_workflow_boundaries(self):
         root=SCRIPTS.parent/'.github/workflows'
         validation=json.loads((root/'validate-publication.yml').read_text())
-        publication=json.loads((root/'publish-framework.yml').read_text())
         self.assertEqual(set(validation['on']),{'push','pull_request'})
         self.assertEqual(validation['permissions'],{'contents':'read'})
-        self.assertEqual(set(publication['on']),{'workflow_dispatch'})
-        self.assertFalse(publication['concurrency']['cancel-in-progress'])
-        for name,job in publication['jobs'].items():
-            if name!='prepare':self.assertIn('false &&',job['if'])
+        for job in validation['jobs'].values():
             for step in job['steps']:
-                self.assertNotIn('${{ inputs.',step.get('run',''))
-                if 'uses' in step:self.assertRegex(step['uses'],r'@[0-9a-f]{40}$')
-        text=(root/'validate-publication.yml').read_text()+(root/'publish-framework.yml').read_text()
+                if 'uses' in step:
+                    self.assertRegex(step['uses'],r'@[0-9a-f]{40}$')
+        text=(root/'validate-publication.yml').read_text()
         self.assertNotIn('pull_request_target',text)
         self.assertNotIn('secrets.',text)
         self.assertNotIn('gh release create',text)

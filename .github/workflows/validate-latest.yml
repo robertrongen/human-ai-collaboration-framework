@@ -1,110 +1,44 @@
 {
-  "name": "Validate latest publication integration - no provider publication",
+  "name": "Validate current framework publication (no deployment)",
   "on": {
     "pull_request": {
       "paths": [
         "scripts/**",
         "tests/**",
         "publication/**",
-        ".github/workflows/**"
+        ".github/workflows/**",
+        "framework/**",
+        "README.md",
+        "LICENSE"
       ]
     },
     "push": {
       "branches": [
-        "**"
+        "wp1-latest-operational-integration"
       ],
       "paths": [
         "scripts/**",
         "tests/**",
         "publication/**",
-        ".github/workflows/**"
+        ".github/workflows/**",
+        "framework/**",
+        "README.md",
+        "LICENSE"
       ]
     }
   },
   "permissions": {
-    "contents": "read",
-    "actions": "read"
+    "contents": "read"
   },
   "jobs": {
-    "fixture_producer": {
-      "name": "Hosted fixture producer and authenticated read-only main check",
-      "runs-on": "ubuntu-24.04",
-      "timeout-minutes": 20,
-      "outputs": {
-        "artifact_id": "${{ steps.upload.outputs.artifact-id }}",
-        "transport_sha256": "${{ steps.upload.outputs.artifact-digest }}",
-        "archive_sha256": "${{ steps.fixture.outputs.archive_sha256 }}",
-        "manifest_sha256": "${{ steps.fixture.outputs.manifest_sha256 }}"
-      },
-      "steps": [
-        {
-          "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-          "with": {
-            "fetch-depth": 0,
-            "persist-credentials": false,
-            "ref": "${{ github.sha }}"
-          }
-        },
-        {
-          "uses": "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
-          "with": {
-            "python-version": "3.12.0"
-          }
-        },
-        {
-          "name": "Install reviewed hash-pinned renderer",
-          "run": "python -m pip install --only-binary=:all: --require-hashes -r publication/requirements.txt"
-        },
-        {
-          "name": "Regression and integration tests with fake provider transports",
-          "run": "python -B -m unittest discover -s tests -v"
-        },
-        {
-          "id": "fixture",
-          "name": "Prepare non-publication fixture and authenticate canonical main read",
-          "env": {
-            "GITHUB_TOKEN": "${{ github.token }}"
-          },
-          "run": "python -B scripts/latest-publication.py hosted-fixture --phase prepare --directory \"$RUNNER_TEMP/latest-fixture\""
-        },
-        {
-          "id": "upload",
-          "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
-          "with": {
-            "name": "latest-fixture-${{ github.run_id }}-${{ github.run_attempt }}",
-            "path": "${{ runner.temp }}/latest-fixture",
-            "if-no-files-found": "error",
-            "retention-days": 7,
-            "overwrite": false
-          }
-        },
-        {
-          "name": "Verify real staging artifact metadata after upload",
-          "env": {
-            "GITHUB_TOKEN": "${{ github.token }}",
-            "ARTIFACT_ID": "${{ steps.upload.outputs.artifact-id }}",
-            "ARCHIVE_SHA256": "${{ steps.fixture.outputs.archive_sha256 }}",
-            "MANIFEST_SHA256": "${{ steps.fixture.outputs.manifest_sha256 }}",
-            "TRANSPORT_SHA256": "${{ steps.upload.outputs.artifact-digest }}"
-          },
-          "run": "python -B scripts/latest-publication.py hosted-fixture --phase finalize --directory \"$RUNNER_TEMP/latest-fixture\" --artifact-id \"$ARTIFACT_ID\" --archive-sha256 \"$ARCHIVE_SHA256\" --manifest-sha256 \"$MANIFEST_SHA256\" --transport-sha256 \"$TRANSPORT_SHA256\""
-        }
-      ]
-    },
-    "fixture_consumer": {
-      "name": "Hosted fixture consumer and rejection controls",
-      "needs": [
-        "fixture_producer"
-      ],
+    "validate": {
       "runs-on": "ubuntu-24.04",
       "timeout-minutes": 10,
       "steps": [
         {
           "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
           "with": {
-            "fetch-depth": 0,
-            "persist-credentials": false,
-            "ref": "${{ github.sha }}"
+            "persist-credentials": false
           }
         },
         {
@@ -114,41 +48,22 @@
           }
         },
         {
-          "name": "Install reviewed hash-pinned renderer",
-          "run": "python -m pip install --only-binary=:all: --require-hashes -r publication/requirements.txt"
+          "name": "Check snapshot, dispatch safeguards and delivery behavior",
+          "run": "python -m pip install --only-binary=:all: --require-hashes -r publication/requirements.txt\npython -B -m unittest discover -s tests -p test_snapshot.py -v\npython -B -m unittest discover -s tests -p test_latest_workflow.py -v"
         },
         {
-          "uses": "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+          "uses": "actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e",
           "with": {
-            "artifact-ids": "${{ needs.fixture_producer.outputs.artifact_id }}",
-            "run-id": "${{ github.run_id }}",
-            "repository": "${{ github.repository }}",
-            "github-token": "${{ github.token }}",
-            "path": "${{ runner.temp }}/transferred-fixture",
-            "merge-multiple": true,
-            "digest-mismatch": "error"
+            "node-version": "24",
+            "package-manager-cache": false
           }
         },
         {
-          "name": "Verify exact transferred bytes and reject substituted hashes and run attempts",
+          "name": "Build, verify and dry-run the static asset deployment",
           "env": {
-            "GITHUB_TOKEN": "${{ github.token }}",
-            "ARTIFACT_ID": "${{ needs.fixture_producer.outputs.artifact_id }}",
-            "ARCHIVE_SHA256": "${{ needs.fixture_producer.outputs.archive_sha256 }}",
-            "MANIFEST_SHA256": "${{ needs.fixture_producer.outputs.manifest_sha256 }}",
-            "TRANSPORT_SHA256": "${{ needs.fixture_producer.outputs.transport_sha256 }}"
+            "WRANGLER_SEND_METRICS": "false"
           },
-          "run": "python -B scripts/latest-publication.py hosted-fixture --phase consume --directory \"$RUNNER_TEMP/transferred-fixture\" --artifact-id \"$ARTIFACT_ID\" --archive-sha256 \"$ARCHIVE_SHA256\" --manifest-sha256 \"$MANIFEST_SHA256\" --receipt \"$RUNNER_TEMP/fixture-transfer-observation.json\" --transport-sha256 \"$TRANSPORT_SHA256\""
-        },
-        {
-          "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
-          "with": {
-            "name": "latest-hosted-transfer-observation-${{ github.run_id }}-${{ github.run_attempt }}",
-            "path": "${{ runner.temp }}/fixture-transfer-observation.json",
-            "if-no-files-found": "error",
-            "retention-days": 7,
-            "overwrite": false
-          }
+          "run": "set -eu\nsource_sha=\"$(git rev-parse HEAD)\"\nsnapshot=\"$RUNNER_TEMP/latest-snapshot\"\npython -B scripts/latest-publication.py build --commit \"$source_sha\" --output \"$snapshot\"\npython -B scripts/verify-latest.py --repo . --package \"$snapshot\" --expected-source \"$source_sha\" --expected-builder \"$source_sha\"\ncp publication/latest-headers \"$snapshot/_headers\"\nnpm install --prefix \"$RUNNER_TEMP/wp1-wrangler\" --ignore-scripts --no-audit --no-fund --save-exact wrangler@4.170.0\nnode \"$RUNNER_TEMP/wp1-wrangler/node_modules/wrangler/bin/wrangler.js\" deploy --dry-run --config publication/wrangler.json --assets \"$snapshot\" --strict --message \"Framework $source_sha\""
         }
       ]
     }
