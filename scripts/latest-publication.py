@@ -312,7 +312,7 @@ def fixture_transfer_check(directory, expected_archive_sha256, expected_manifest
 
 def fixture_job(phase, directory, client, context, artifact_id=None, expected=None):
     """Authorized hosted tests: synthetic content and read-only GitHub observations only."""
-    from publication_hosted import authenticated_main
+    from publication_hosted import authenticated_main, uploaded_artifact
     root = Path(directory)
     if phase == "prepare":
         simulate(root)
@@ -323,7 +323,7 @@ def fixture_job(phase, directory, client, context, artifact_id=None, expected=No
         return {"archive_sha256": digest(archive), "manifest_sha256": digest(archive_files(archive)["revision.json"]),
                 "artifact_name": f'latest-fixture-{context["run_id"]}-{context["run_attempt"]}'}
     require(type(artifact_id) is int and artifact_id > 0, "Exact uploaded artifact ID required")
-    metadata = client.get(f"/repos/{CURRENT_REPOSITORY}/actions/artifacts/{artifact_id}")
+    metadata = uploaded_artifact(client, artifact_id)
     require(metadata.get("id") == artifact_id, "Artifact ID substitution")
     observed_run = client.get(f'/repos/{CURRENT_REPOSITORY}/actions/runs/{context["run_id"]}/attempts/{context["run_attempt"]}')
     require(observed_run.get("id") == context["run_id"] and observed_run.get("run_attempt") == context["run_attempt"] and

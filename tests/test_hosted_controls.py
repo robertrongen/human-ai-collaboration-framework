@@ -16,7 +16,8 @@ SCRIPTS = Path(__file__).resolve().parents[1]/'scripts'
 sys.path.insert(0, str(SCRIPTS))
 from publication_common import CURRENT_DOCUMENTS, CURRENT_REPOSITORY, Invalid, digest, encode
 from publication_hosted import (GitHubClient, PREPARE_JOB, PUBLISH_JOB, ROOT, authenticated_main,
-    fetch_source_commit, observe_native_approval, verify_candidate_artifact, verify_hosted_context)
+    fetch_source_commit, observe_native_approval, uploaded_artifact, verify_candidate_artifact, verify_hosted_context)
+from publication_http import HTTPFailure
 from publication_latest import WORKFLOW
 
 
@@ -115,6 +116,28 @@ class HostedControlsTests(unittest.TestCase):
             self.client.get(ROOT+'/%2e%2e/%2e%2e/untrusted')
         with self.assertRaises(Invalid):
             GitHubClient('existing-token', http=type('WrongHost', (), {'host': 'api.cloudflare.com'})())
+
+    def test_uploaded_artifact_retries_only_bounded_not_found(self):
+        class Lagging(FakeHTTP):
+            def __init__(self, responses, failures):
+                super().__init__(responses)
+                self.failures = list(failures)
+            def json_request(self, method, path, headers=None):
+                if self.failures:
+                    self.calls.append((method, path, headers))
+                    raise HTTPFailure(self.failures.pop(0))
+                return super().json_request(method, path, headers)
+        path, sleeps = ROOT+'/actions/artifacts/456', []
+        http = Lagging(self.responses, [404, 404])
+        self.assertEqual(uploaded_artifact(GitHubClient('t', http=http), 456, sleep=sleeps.append), self.artifact)
+        self.assertEqual([call[1] for call in http.calls], [path]*3)
+        self.assertEqual(len(sleeps), 2)
+        for failures in ([404]*6, [403]):
+            http, sleeps = Lagging(self.responses, failures), []
+            with self.assertRaises(HTTPFailure):
+                uploaded_artifact(GitHubClient('t', http=http), 456, sleep=sleeps.append)
+            self.assertEqual(len(http.calls), len(failures))
+            self.assertEqual(len(sleeps), len(failures) - 1)
 
     def test_main_rejects_wrong_owner_ref_commit_type_or_short_sha(self):
         for field in ('owner', 'ref', 'type', 'sha', 'url'):

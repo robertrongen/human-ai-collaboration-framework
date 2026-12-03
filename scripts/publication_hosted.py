@@ -12,11 +12,12 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import time
 from urllib.parse import quote, unquote
 
 from publication_archive import archive_files
 from publication_common import CURRENT_REPOSITORY, digest, git, require
-from publication_http import SafeHTTP
+from publication_http import HTTPFailure, SafeHTTP
 from publication_latest import WORKFLOW, _hex, _time, binding_digest, resolve_main
 
 ROOT = '/repos/' + CURRENT_REPOSITORY
@@ -39,6 +40,22 @@ class GitHubClient:
         return self.http.json_request('GET', path, headers={
             'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + self.token,
             'X-GitHub-Api-Version': '2022-11-28'})
+
+
+def uploaded_artifact(client, artifact_id, attempts=6, delay=2.0, sleep=time.sleep):
+    """Read same-run artifact metadata just after upload.
+
+    Hosted run 47161623091 observed HTTPS 404 within a second of a finalized upload.
+    Only 404 is retried, a bounded number of times; callers still verify identity.
+    """
+    require(type(artifact_id) is int and artifact_id > 0, 'Pinned positive artifact ID required')
+    for attempt in range(attempts):
+        try:
+            return client.get(ROOT + '/actions/artifacts/' + str(artifact_id))
+        except HTTPFailure as exc:
+            if exc.status != 404 or attempt == attempts - 1:
+                raise
+        sleep(delay)
 
 
 def _repository(client):
@@ -178,7 +195,7 @@ def verify_candidate_artifact(client, context, artifact_id, archive_bytes, manif
     _run(client, context)
     require(type(artifact_id) is int and artifact_id > 0 and context.get('artifact_id', artifact_id) == artifact_id,
             'Pinned positive artifact ID required')
-    artifact = client.get(ROOT + '/actions/artifacts/' + str(artifact_id))
+    artifact = uploaded_artifact(client, artifact_id)
     expected_name = 'latest-candidate-' + str(context['run_id']) + '-1'
     require(artifact.get('id') == artifact_id and artifact.get('name') == expected_name and
             artifact.get('expired') is False and
