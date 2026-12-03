@@ -49,6 +49,8 @@ Keep source pointers and distinguish observations from interpretations. Preserve
 
 **Do:** Clarify unresolved meaning or bound it as a research question. Reuse verified work, existing tools and checks. Give any delegated agent the relevant governing constraints and context explicitly. Coordinate dependencies and choose proportionate agent effort. Use [CI3](core.md) for delegated scope and authority. Pause affected work on deviations needing a human decision or repeated verification failures. Set the retry limit and recovery path in the assignment itself.
 
+When effort, complexity or recurring friction becomes disproportionate to the intended outcome, or the human asks for a simpler approach, reconsider the chosen mechanism before investing further in it. Recommend revisiting earlier decisions where a simpler sufficient approach is available; obtain the human decision for consequential changes.
+
 Use native permissions or enforced isolation when the risk warrants them. A branch or worktree can separate parallel changes. A security boundary requires an enforceable control. Verify at the level of the claim, using tests, integration checks or observed runtime behaviour as appropriate. Report what was checked and what remains uncertain. [Git worktrees](https://git-scm.com/docs/git-worktree)
 
 **Consider:** To Spec, Spec Kit, or the native approach; see [*Choosing optional resources*](#choosing-optional-resources).
