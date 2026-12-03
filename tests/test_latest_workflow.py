@@ -6,16 +6,20 @@ import sys
 import tempfile
 import unittest
 from unittest.mock import patch
+from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+from publication_common import current_artifact_specs
+
 latest = runpy.run_path(str(ROOT / "scripts" / "latest-publication.py"))
 Invalid = latest["Invalid"]
 COMMIT = "a" * 40
 VERSION = "12345678-1234-1234-1234-123456789abc"
 ORIGIN = "https://framework.example.invalid"
 EXPECTED = {"revision.json": (b"{}", "application/json"), "README.md": (b"# Framework", "text/markdown"),
-            "index.html": (b"<h1>Framework</h1>", "text/html")}
+            "index.html": (b"<h1>Framework</h1>", "text/html"),
+            "sitemap.xml": ((ROOT / "publication/sitemap.xml").read_bytes(), "application/xml")}
 HEADERS = {"Cache-Control": "public, max-age=0, must-revalidate",
            "Content-Security-Policy": latest["CSP"], "X-Content-Type-Options": "nosniff",
            "Referrer-Policy": "no-referrer"}
@@ -59,6 +63,15 @@ class LatestWorkflowTests(unittest.TestCase):
             request = open_request.call_args.args[0]
             self.assertEqual(request.get_header("User-agent"), "HACF-Publication-Verifier/1.0")
 
+    def test_sitemap_lists_each_public_html_page_once(self):
+        origin = "https://hacf-framework-publication.robert-1a0.workers.dev"
+        paths = ["index.html", *(path for _, path, _, kind in current_artifact_specs() if kind == "html")]
+        namespace = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+        sitemap = ElementTree.fromstring(EXPECTED["sitemap.xml"][0])
+        self.assertEqual(sitemap.tag, namespace + "urlset")
+        urls = [entry.text for entry in sitemap.findall(f"{namespace}url/{namespace}loc")]
+        self.assertCountEqual(urls, [f"{origin}/{path}" for path in paths])
+
     def test_delivery_checks_homepage_exact_bytes_headers_and_missing_paths(self):
         requests = []
 
@@ -82,12 +95,15 @@ class LatestWorkflowTests(unittest.TestCase):
                     headers["X-Content-Type-Options"] = ""
             if path == "index.html" and changed == "wrong homepage":
                 body = b"<h1>Old</h1>"
+            if path == "sitemap.xml" and changed == "wrong sitemap type":
+                headers["Content-Type"] = "text/plain"
             return 200, headers, body
 
         latest["verify_delivery"](ORIGIN, EXPECTED, reader)
-        self.assertEqual(requests, ["", "revision.json", "README.md", "index.html",
+        self.assertEqual(requests, ["", "revision.json", "README.md", "index.html", "sitemap.xml",
                                     "__publication_missing__.html", "_headers", "_redirects", "revision.json"])
-        for changed in ("root missing", "wrong redirect", "wrong homepage", "body", "headers", "missing"):
+        for changed in ("root missing", "wrong redirect", "wrong homepage", "body", "headers", "missing",
+                        "wrong sitemap type"):
             with self.subTest(changed=changed), self.assertRaises(Invalid):
                 latest["verify_delivery"](ORIGIN, EXPECTED, lambda url, limit: reader(url, limit, changed))
 
