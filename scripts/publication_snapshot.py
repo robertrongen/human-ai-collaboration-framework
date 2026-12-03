@@ -10,7 +10,7 @@ import runpy
 import tempfile
 
 from publication_common import (CURRENT_DOCUMENTS, CURRENT_RENDERER, CURRENT_REPOSITORY,
-    current_artifact_specs, digest, encode, git, require, source)
+    current_artifact_specs, digest, encode, git, require, require_current_origin, source)
 from publication_render import page, render
 
 verify_snapshot = runpy.run_path(str(Path(__file__).with_name("verify-latest.py")))["verify_snapshot"]
@@ -24,8 +24,7 @@ def build_snapshot(repo, source_commit, builder_commit, output):
             "Latest snapshot output already exists")
     require(output.parent.is_dir() and all(not p.is_symlink() and not p.is_junction()
             for p in output.parents), "Unsafe latest snapshot output ancestor")
-    require(git(repo, "config", "--get", "remote.origin.url").decode().strip() ==
-            f"https://github.com/{CURRENT_REPOSITORY}.git", "Unexpected source repository remote")
+    require_current_origin(repo)
     require(git(repo, "cat-file", "-t", builder_commit).strip() == b"commit", "Builder identity is not a commit")
     documents = {path: source(repo, source_commit, path) for path in CURRENT_DOCUMENTS}
     manifest = {"schema_version": 1, "publication_type": "latest-main", "source_repository": CURRENT_REPOSITORY,

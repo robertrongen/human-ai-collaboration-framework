@@ -182,9 +182,15 @@ def artifact_specs(paths, sha):
 # Latest-only publication is a separate contract; legacy history helpers above
 # remain unchanged. These constants carry no production authorization.
 CURRENT_REPOSITORY = "robertrongen/human-ai-collaboration-framework"
+CURRENT_ORIGIN = f"https://github.com/{CURRENT_REPOSITORY}"
 CURRENT_DOCUMENTS = tuple(sorted(("README.md", "LICENSE", "framework/core.md", "framework/practices.md",
                                   "framework/methodology.md", "framework/resources.md")))
 CURRENT_RENDERER = "publication-v2+markdown-it-py-4.3.0+mdurl-0.1.2+provenance-v1+latest-v1"
+
+
+def require_current_origin(repo):
+    url = git(repo, "config", "--get", "remote.origin.url").decode().strip()
+    require(url in (CURRENT_ORIGIN, CURRENT_ORIGIN + ".git"), "Unexpected source repository remote")
 
 
 def current_artifact_specs(paths=CURRENT_DOCUMENTS):

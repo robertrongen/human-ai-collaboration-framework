@@ -12,12 +12,11 @@ import time
 from urllib.error import HTTPError
 from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
 
-from publication_common import CURRENT_REPOSITORY, Invalid, git, require
+from publication_common import CURRENT_ORIGIN, CURRENT_REPOSITORY, Invalid, git, require
 from publication_snapshot import build_snapshot, verify_snapshot
 
 OWNER_ID = "37987463"
 MAIN = "refs/heads/main"
-ORIGIN = f"https://github.com/{CURRENT_REPOSITORY}.git"
 WORKER = "hacf-framework-publication"
 CSP = "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 CONFIG = Path(__file__).resolve().parents[1] / "publication" / "wrangler.json"
@@ -36,7 +35,7 @@ def dispatch_commit(env):
 
 def check_current_main(commit):
     result = subprocess.run(
-        ["git", "ls-remote", "--refs", "--exit-code", ORIGIN, MAIN],
+        ["git", "ls-remote", "--refs", "--exit-code", CURRENT_ORIGIN, MAIN],
         capture_output=True, timeout=15, check=True,
         env={k: v for k, v in os.environ.items() if k != "CLOUDFLARE_API_TOKEN"},
     )

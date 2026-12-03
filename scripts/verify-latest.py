@@ -7,7 +7,8 @@ import sys
 from urllib.parse import unquote, urlsplit
 
 from publication_common import (CURRENT_REPOSITORY, current_artifact_specs, digest, git, inventory,
-                                read_json, require, safe_path, source, validate_current_manifest)
+                                read_json, require, require_current_origin, safe_path, source,
+                                validate_current_manifest)
 
 SafeHTML = runpy.run_path(str(Path(__file__).with_name("verify-publication.py")))["SafeHTML"]
 
@@ -37,8 +38,7 @@ def verify_snapshot(repo, package, expected_source, expected_builder):
     manifest = validate_current_manifest(read_json(root/"revision.json"))
     require(manifest["source_commit"] == expected_source and manifest["builder_commit"] == expected_builder,
             "Snapshot source/builder differs from independently expected identity")
-    require(git(repo, "config", "--get", "remote.origin.url").decode().strip() ==
-            f"https://github.com/{CURRENT_REPOSITORY}.git", "Unexpected source repository remote")
+    require_current_origin(repo)
     require(git(repo, "cat-file", "-t", expected_builder).strip() == b"commit", "Builder identity is not a commit")
     expected = {"index.html", "revision.json"} | {spec[1] for spec in current_artifact_specs()}
     require(files == expected, "Unexpected/missing latest snapshot files")

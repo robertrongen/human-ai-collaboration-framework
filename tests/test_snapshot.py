@@ -82,6 +82,19 @@ class SnapshotTests(unittest.TestCase):
         finally:
             (self.fixture.repo/"README.md").write_bytes(original)
 
+    def test_build_and_verify_accept_checkout_origin_without_git_suffix(self):
+        canonical = f"https://github.com/{CURRENT_REPOSITORY}"
+        try:
+            self.fixture.git("remote", "set-url", "origin", canonical)
+            output = self.output.parent / "hosted"
+            self.assertEqual(build_snapshot(self.fixture.repo, self.source, self.builder, output), self.manifest)
+            self.assertEqual(verify_snapshot(self.fixture.repo, output, self.source, self.builder), self.manifest)
+            self.fixture.git("remote", "set-url", "origin", canonical + "-other")
+            with self.assertRaisesRegex(Invalid, "Unexpected source repository remote"):
+                verify_snapshot(self.fixture.repo, output, self.source, self.builder)
+        finally:
+            self.fixture.git("remote", "set-url", "origin", canonical + ".git")
+
     def test_manifest_source_builder_renderer_scope_and_history_tampering(self):
         for key, value in (("source_commit", "a"*40), ("builder_commit", "b"*40),
                            ("renderer", "unreviewed"), ("source_repository", "someone/else"),
