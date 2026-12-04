@@ -1,7 +1,9 @@
 # Publish current framework documentation
 
 The canonical repository owner authorizes publication by manually dispatching
-`publish-latest.yml` on reviewed `main`. Only the first attempt can publish. The
+`publish-latest.yml` on reviewed `main`, or by explicitly permitting the
+implementation agent to dispatch it under [AGENTS.md](../AGENTS.md).
+Only the first attempt can publish. The
 single job builds from the dispatch SHA, verifies the snapshot, and
 checks that the SHA is still current immediately before deploying that directory
 with pinned Wrangler. The read-only CI workflow runs tests and a Wrangler dry
@@ -22,8 +24,9 @@ tries at most three read-only verification passes. A failed or timed-out
 deployment command or an unverified response fails the run and requires owner
 inspection before another dispatch. A successful content check alone does not
 resolve an uncertain deployment command. The run summary records the source,
-available Worker version ID and verification outcome. Dispatch is the approval
-event. No separate review time or inferred publication time is recorded.
+available Worker version ID and verification outcome. The owner's dispatch, or
+the owner's explicit permission for an agent dispatch, is the approval event.
+No separate review time or inferred publication time is recorded.
 
 ## Owner configuration after separate activation approval
 
