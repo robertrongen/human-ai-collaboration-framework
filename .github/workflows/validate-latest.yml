@@ -8,6 +8,7 @@
         "publication/**",
         ".github/workflows/**",
         "framework/**",
+        "project-configuration.md",
         "README.md",
         "LICENSE"
       ]
