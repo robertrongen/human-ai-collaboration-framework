@@ -1,6 +1,8 @@
 # Human–AI Collaboration Framework
 
-The Human–AI Collaboration Framework (HACF) combines human experience and judgement with AI-assisted exploration and execution. It aims to improve problem framing, outcome quality, efficiency and continuity while preserving human understanding and authority over consequential decisions. These are intended benefits to assess in real work.
+The Human–AI Collaboration Framework (HACF) combines human experience and judgement with AI-assisted exploration and execution. Humans bring intent and context. AI brings analysis, options and alternative perspectives. This complementary cognition aims to improve problem framing, outcome quality, efficiency and continuity while preserving human authority over consequential decisions.
+
+![Complementary cognition in HACF. The human provides direction, context and judgement, and the AI contributes analysis, options and execution support. The human retains decision authority.](assets/hacf.png)
 
 ## Quick start
 
@@ -12,22 +14,30 @@ For informal exploration outside a project, start with this prompt and your ques
 
 Choose **Collaborate** when you want to explore a problem, challenge assumptions and establish direction together. Choose **Delegate** when the outcome and constraints are clear enough for the AI to execute and verify bounded work. You can explicitly switch arrangements as the work changes. Your authority over consequential decisions and project records applies in either arrangement. The [methodology](framework/methodology.md) shows how the arrangements work in practice.
 
-The framework defines behaviour and the [Project Information Contract](framework/practices.md#project-information-contract). Project instructions point the AI to the framework and the information it needs for your project. Keep project information in its existing authoritative locations.
-
-![A project setup in which the human sets intent and retains decision authority, and the AI retrieves framework guidance and updates project records only with authorization.](assets/userguide/framework-implementation.png)
+![Collaborate uses dialogue to explore ideas and compare trade-offs. Delegate assigns a defined outcome and lets the AI work independently within agreed boundaries and report the result. Switch arrangements explicitly when needed.](assets/collaboration-arrangements.png)
 
 ## Getting started
 
-1. Choose a real project and use its existing project space or repository where possible.
-2. Complete and install [project-configuration.md](project-configuration.md) using the [setup reference](#setup-reference-for-humans-and-ai).
-3. Make the applicable guidance and authoritative records accessible under the project's permissions.
-4. Open a fresh conversation, [check the setup](#verify-configuration-and-application), and choose how to collaborate.
+![Four steps to get started with HACF: understand the framework, configure the project, apply the configuration in your AI platform, and start collaborating.](assets/getting-started-with-hacf.png)
+
+1. **Understand.** Read the purpose and collaboration arrangements above, then choose a real project.
+2. **Configure.** Complete [project-configuration.md](project-configuration.md) using the [setup reference](#setup-reference-for-humans-and-ai) and the project's existing records.
+3. **Apply.** Install the configuration in the platform and make the applicable framework guidance and project records accessible under the project's permissions.
+4. **Collaborate.** Open a fresh conversation, [check startup readiness](#verify-configuration-and-application), and establish how to work together.
 
 To ask an AI for help with setup, give it this README and ask it to complete the configuration using your existing records, instructions and permissions. Ask it to check access and report any gaps.
+
+## Documentation structure
+
+This README is the general user guide. Use [project-configuration.md](project-configuration.md) for your project instructions, [the core](framework/core.md) and [practices](framework/practices.md) for canonical guidance, and the [platform supplements](#install-in-your-environment) for platform-specific setup. The [Project Information Contract](framework/practices.md#project-information-contract) describes the information to establish progressively using existing authoritative records.
+
+![Documentation structure: the README explains adoption and use, project-configuration.md is the copy-ready configuration, framework contains canonical guidance, and adoption contains platform supplements.](assets/document-structure.png)
 
 ## Setup reference for humans and AI
 
 Start by identifying the client and version, workspace, effective instructions and scoped overrides, authoritative records and native permissions. Preserve managed policies, project rules and explicit pins. Resolve material setup conflicts with the owner. If a setting requires human action, identify the exact change. Revisit setup as work spans sessions or environments, is delegated, or needs persistent information.
+
+![Project configuration connects the AI to published or explicitly pinned framework guidance and existing authoritative project records. The human retains decision authority. The AI updates records only when authorized, and saved consequential decisions are verified.](assets/framework-implementation.png)
 
 ### Complete the configuration
 
