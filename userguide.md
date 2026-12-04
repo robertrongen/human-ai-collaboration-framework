@@ -18,7 +18,7 @@ Project instructions tell the AI where to retrieve the framework and which proje
 
 *Figure 1. Framework implementation structure.* [View full-size structure diagram](assets/userguide/framework-implementation.png)
 
-Choose the collaboration arrangement at startup using the [project instructions](adoption/custom-collaboration-mode/project-instructions.md#start-a-human-facing-conversation).
+Choose the collaboration arrangement at startup using the [project instructions](adoption/custom-collaboration-mode/project-configuration.md#start-a-human-facing-conversation).
 
 - **Collaborate.** Explore the problem, challenge assumptions and establish direction together.
 - **Delegate.** Assign understood work within agreed constraints and permissions. The AI executes and verifies, escalating consequential decisions.
@@ -36,11 +36,11 @@ Select a real project in your preferred AI environment. For the early adopter pr
 Use the [framework revision policy](framework/core.md#framework-revision). The platforms in the chart are examples. Platform-specific addenda are deferred. Use the [setup-help prompt](#4-need-help-with-setup) if needed.
 
 - **Steps 1–2.** Choose a meaningful project and create or select a workspace.
-- **Step 3.** Fill in and install the [project configuration](adoption/custom-collaboration-mode/project-instructions.md) using the [README setup reference](README.md#setup-reference-for-the-ai). Preserve existing project rules. See the [worked example](example_project_instruction.md) for sample project details.
+- **Step 3.** Fill in and install the [project configuration](adoption/custom-collaboration-mode/project-configuration.md) using the [README setup reference](README.md#setup-reference-for-the-ai). Preserve existing project rules. See the [worked example](example_project_instruction.md) for sample project details.
 - **Step 4.** Make the existing authoritative project records accessible. Specify permitted updates and restrictions. Verify access and, where authorized, test writing and reading back a record.
 
   When direct writes are unavailable, an authorized person can save the proposed update, then inspect and confirm the saved authoritative content. If persistence is unavailable, test the collaboration methodology on work that can proceed independently. Record these limitations.
-- **Step 5.** Open a fresh conversation. Check the retrieval report and selection against the [startup instructions](adoption/custom-collaboration-mode/project-instructions.md#start-a-human-facing-conversation). Resolve essential retrieval or startup failures before relying on the framework.
+- **Step 5.** Open a fresh conversation. Check the retrieval report and selection against the [startup instructions](adoption/custom-collaboration-mode/project-configuration.md#start-a-human-facing-conversation). Resolve essential retrieval or startup failures before relying on the framework.
 
 ## 4. Need help with setup?
 

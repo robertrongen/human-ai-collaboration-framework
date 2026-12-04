@@ -14,7 +14,7 @@ See the [methodology and worked examples](framework/methodology.md) for ways to 
 
 ## Human-AI Collaboration Mode
 
-Use the [copy-ready project configuration](adoption/custom-collaboration-mode/project-instructions.md) for project adoption. The framework defines the obligations and the [Project Information Contract](framework/practices.md#project-information-contract). Project instructions provide project-specific information and activate the collaboration procedure. Use the [existing adapter installation notes](adoption/custom-collaboration-mode/README.md) where applicable.
+Use the [copy-ready project configuration](adoption/custom-collaboration-mode/project-configuration.md) for project adoption. The framework defines the obligations and the [Project Information Contract](framework/practices.md#project-information-contract). Project instructions provide project-specific information and activate the collaboration procedure. Use the [existing adapter installation notes](adoption/custom-collaboration-mode/README.md) where applicable.
 
 ## Setup reference for the AI
 
@@ -33,9 +33,7 @@ Add this preference to your personal or project instructions if you prefer struc
 
 ### Optional reporting
 
-Add this preference if you want a brief framework summary after each response.
-
-> Briefly report how you used the framework at the end of each response.
+Include the [optional reporting paragraph](adoption/custom-collaboration-mode/project-configuration.md#reporting-optional) if you want a brief framework summary after each response.
 
 ## Copyright and license
 

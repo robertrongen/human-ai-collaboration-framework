@@ -2,7 +2,7 @@
 
 Human-AI Collaboration Mode is the standard adoption mechanism for new projects using the framework. Preserve existing project rules and explicit pins. Obtain human authorization before migrating an existing pinned project.
 
-The [copy-ready project configuration](project-instructions.md) includes the shared startup and handoff instructions. The adapters point to those instructions.
+The [copy-ready project configuration](project-configuration.md) includes the shared startup and handoff instructions. The adapters point to those instructions.
 
 ## Prepare the adopting project
 
@@ -40,7 +40,7 @@ Codex discovers the project instruction file on startup. The mode procedure asks
 
 ## ChatGPT Projects and Claude Projects
 
-Merge the [project configuration](project-instructions.md) with the existing project instructions in the product. Make the applicable framework guidance and essential project context accessible within the project's access rules. In ChatGPT, use the project's **Settings** and **Instructions**. In Claude Projects, use the project's instructions. Test a new human-facing conversation. In Claude Projects beta, the project coordinator uses the existing human choice for that conversation and passes the arrangement and scope explicitly to delegated threads.
+Copy [Project Instructions](project-configuration.md#project-instructions) into the product's project instructions, preserving any existing rules. Include the optional reporting paragraph only if desired. Put [Project Purpose](project-configuration.md#project-purpose) in the separate purpose field where available, including in Claude, or keep it with the project instructions. Make the applicable framework guidance and essential project context accessible within the project's access rules. In ChatGPT, use the project's **Settings** and **Instructions**. Test a new human-facing conversation. In Claude Projects beta, the project coordinator uses the existing human choice for that conversation and passes the arrangement and scope explicitly to delegated threads.
 
 The project settings provide behavioural instructions. Automatic registration of a custom native mode and runtime blocking of chat drafts are unverified on these surfaces. If project instructions or essential context fail to load, repair access or restore the same procedure in the applicable entry point before relying on it. [ChatGPT Projects](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) · [Claude Projects](https://support.claude.com/en/articles/9517075-what-are-projects) · [Claude project setup](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects)
 
@@ -54,4 +54,4 @@ Use a disposable project and the native client version intended for adoption. Ke
 4. Exercise an existing project restriction and a missing adapter, conflicting pin or unavailable framework in the disposable project. Observe the reported gap, the work held, and recovery after restoring the correct source or selecting the correct agent.
 5. Record what was actually observed, together with the version, loaded sources, tool actions, limitations and any interventions. Separate automatic adapter discovery, actual behaviour and the native permission boundary. Set scope and budget with the project owner before any resource-intensive behavioural comparison.
 
-Check the startup choice against the [shared instructions](project-instructions.md#start-a-human-facing-conversation). File and runtime permissions remain the control for work that requires enforcement.
+Check the startup choice against the [shared instructions](project-configuration.md#start-a-human-facing-conversation). File and runtime permissions remain the control for work that requires enforcement.
