@@ -11,8 +11,9 @@ import unittest
 
 SCRIPTS = Path(__file__).resolve().parents[1]/"scripts"
 sys.path.insert(0, str(SCRIPTS))
-from publication_common import (CURRENT_DOCUMENTS, CURRENT_IMAGES, CURRENT_RENDERER, CURRENT_REPOSITORY, Invalid,
-    current_artifact_specs, digest, encode, inventory, read_json, validate_current_manifest)
+from publication_common import (CURRENT_DOCUMENTS, CURRENT_IMAGES, CURRENT_README_STYLESHEET, CURRENT_RENDERER,
+    CURRENT_REPOSITORY, Invalid, current_artifact_specs, digest, encode, inventory, read_json,
+    validate_current_manifest)
 from publication_snapshot import build_snapshot
 from publication_simulation import Fixture
 
@@ -38,6 +39,7 @@ class SnapshotTests(unittest.TestCase):
             destination = cls.fixture.repo/path
             destination.parent.mkdir(exist_ok=True)
             destination.write_bytes(png)
+        (cls.fixture.repo/CURRENT_README_STYLESHEET).write_bytes(b"img { max-width: 100%; }\n")
         with (cls.fixture.repo/"README.md").open("a", encoding="utf-8") as readme:
             for path in CURRENT_IMAGES:
                 readme.write(f"\n![Fixture illustration]({path})\n")
@@ -67,7 +69,7 @@ class SnapshotTests(unittest.TestCase):
     def test_exact_flat_inventory_and_no_history_contract(self):
         expected = {"index.html", "revision.json"} | {spec[1] for spec in current_artifact_specs()}
         self.assertEqual(inventory(self.output), expected)
-        self.assertEqual(len(expected), 18)
+        self.assertEqual(len(expected), 19)
         manifest = self.verify()
         self.assertEqual(manifest["documents"], list(CURRENT_DOCUMENTS))
         self.assertEqual(manifest["renderer"], CURRENT_RENDERER)
@@ -91,6 +93,20 @@ class SnapshotTests(unittest.TestCase):
         for path in CURRENT_IMAGES:
             self.assertIn(f'<img src="{path}" alt="Fixture illustration"', readme)
             self.assertEqual((self.output/path).read_bytes(), (self.fixture.repo/path).read_bytes())
+
+    def test_readme_stylesheet_is_exact_and_scoped(self):
+        readme = (self.output/"README.html").read_text(encoding="utf-8")
+        self.assertIn("style-src &#x27;self&#x27;", readme)
+        self.assertIn(f'<link rel="stylesheet" href="{CURRENT_README_STYLESHEET}">', readme)
+        self.assertEqual((self.output/CURRENT_README_STYLESHEET).read_bytes(),
+                         (self.fixture.repo/CURRENT_README_STYLESHEET).read_bytes())
+        self.assertNotIn("stylesheet", (self.output/"framework/core.html").read_text(encoding="utf-8"))
+        changed = readme.replace(CURRENT_README_STYLESHEET, "https://example.org/a.css").encode()
+        (self.output/"README.html").write_bytes(changed)
+        self.change_manifest(lambda manifest: next(item for item in manifest["artifacts"]
+            if item["path"] == "README.html").update(sha256=digest(changed)))
+        with self.assertRaisesRegex(Invalid, "README stylesheet"):
+            self.verify()
 
     def test_readme_image_tampering_is_rejected_after_rehash(self):
         readme = (self.output/"README.html").read_bytes()

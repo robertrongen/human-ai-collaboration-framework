@@ -20,6 +20,7 @@ ORIGIN = "https://framework.example.invalid"
 EXPECTED = {"revision.json": (b"{}", "application/json"), "README.md": (b"# Framework", "text/markdown"),
             "index.html": (b"<h1>Framework</h1>", "text/html"),
             "assets/hacf.png": ((ROOT / "assets/hacf.png").read_bytes(), "image/png"),
+            "assets/readme.css": ((ROOT / "assets/readme.css").read_bytes(), "text/css"),
             "sitemap.xml": ((ROOT / "publication/sitemap.xml").read_bytes(), "application/xml")}
 HEADERS = {"Cache-Control": "public, max-age=0, must-revalidate",
            "Content-Security-Policy": latest["CSP"], "X-Content-Type-Options": "nosniff",
@@ -103,7 +104,8 @@ class LatestWorkflowTests(unittest.TestCase):
             return 200, headers, body
 
         latest["verify_delivery"](ORIGIN, EXPECTED, reader)
-        self.assertEqual(requests, ["", "revision.json", "README.md", "index.html", "assets/hacf.png", "sitemap.xml",
+        self.assertEqual(requests, ["", "revision.json", "README.md", "index.html", "assets/hacf.png",
+                                    "assets/readme.css", "sitemap.xml",
                                     "__publication_missing__.html", "_headers", "_redirects", "revision.json"])
         for changed in ("root missing", "wrong redirect", "wrong homepage", "body", "headers", "missing",
                         "wrong sitemap type", "wrong image type"):

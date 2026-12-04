@@ -6,8 +6,8 @@ import runpy
 import sys
 from urllib.parse import unquote, urlsplit
 
-from publication_common import (CURRENT_IMAGES, CURRENT_REPOSITORY, current_artifact_specs, digest, git, inventory,
-                                read_json, require, require_current_origin, safe_path, source,
+from publication_common import (CURRENT_IMAGES, CURRENT_README_STYLESHEET, CURRENT_REPOSITORY, current_artifact_specs,
+                                digest, git, inventory, read_json, require, require_current_origin, safe_path, source,
                                 validate_current_manifest)
 
 SafeHTML = runpy.run_path(str(Path(__file__).with_name("verify-publication.py")))["SafeHTML"]
@@ -23,8 +23,15 @@ class SnapshotHTML(SafeHTML):
         self.in_head = False
         self.verification_tags = 0
         self.images = set()
+        self.stylesheets = 0
 
     def handle_starttag(self, tag, attrs):
+        if tag == "link":
+            require(self.path == "README.html" and self.in_head and len(attrs) == 2 and
+                    dict(attrs) == {"rel": "stylesheet", "href": CURRENT_README_STYLESHEET},
+                    "Unexpected README stylesheet")
+            self.stylesheets += 1
+            return
         if tag == "img":
             values = dict(attrs)
             require(self.path == "README.html" and len(attrs) == 2 and
@@ -83,6 +90,7 @@ def verify_snapshot(repo, package, expected_source, expected_builder):
             checker.close()
             if artifact["path"] == "README.html":
                 require(checker.images == set(CURRENT_IMAGES), "README image inventory mismatch")
+                require(checker.stylesheets == 1, "README stylesheet inventory mismatch")
     index = (root/"index.html").read_bytes()
     require(digest(index) == manifest["index_sha256"], "Latest index checksum mismatch")
     checker = SnapshotHTML("index.html", expected, expected_source)

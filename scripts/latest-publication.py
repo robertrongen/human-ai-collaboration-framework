@@ -18,7 +18,7 @@ from publication_snapshot import build_snapshot, verify_snapshot
 OWNER_ID = "37987463"
 MAIN = "refs/heads/main"
 WORKER = "hacf-framework-publication"
-CSP = "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; img-src 'self'"
+CSP = "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; img-src 'self'; style-src 'self'"
 CONFIG = Path(__file__).resolve().parents[1] / "publication" / "wrangler.json"
 
 

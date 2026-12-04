@@ -1,6 +1,6 @@
 /*
   Cache-Control: public, max-age=0, must-revalidate
-  Content-Security-Policy: default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; img-src 'self'
+  Content-Security-Policy: default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; img-src 'self'; style-src 'self'
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
 
@@ -12,6 +12,9 @@
 
 /assets/*.png
   Content-Type: image/png
+
+/assets/readme.css
+  Content-Type: text/css; charset=utf-8
 
 /LICENSE
   Content-Type: text/plain; charset=utf-8

@@ -9,9 +9,9 @@ run without deployment credentials. The earlier approval, transfer and provider
 implementation remains in Git history.
 
 The snapshot contains README, LICENSE, the four framework documents,
-their five HTML derivatives, the five allowlisted PNG illustrations for the
-README, index.html and revision.json. Inline images load from the publication
-origin and are checked against the exact Git source bytes. The manifest and
+their five HTML derivatives, the README's five allowlisted PNG illustrations
+and stylesheet, index.html and revision.json. The images and stylesheet load
+from the publication origin and are checked against exact Git source bytes. The manifest and
 HTML identify the canonical source and its full SHA. The workflow adds the
 checked-in `sitemap.xml` as a separate support file after verifying the snapshot.
 After deployment, the job checks the root redirect to `/index.html`, every

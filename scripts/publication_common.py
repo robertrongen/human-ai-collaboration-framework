@@ -192,6 +192,7 @@ CURRENT_IMAGES = (
     "assets/getting-started-with-hacf.png",
     "assets/hacf.png",
 )
+CURRENT_README_STYLESHEET = "assets/readme.css"
 CURRENT_RENDERER = "publication-v2+markdown-it-py-4.3.0+mdurl-0.1.2+provenance-v1+latest-v2"
 
 
@@ -209,6 +210,7 @@ def current_artifact_specs(paths=CURRENT_DOCUMENTS):
             yield path, path[:-3]+".html", "text/html", "html"
     for path in CURRENT_IMAGES:
         yield path, path, "image/png", "source"
+    yield CURRENT_README_STYLESHEET, CURRENT_README_STYLESHEET, "text/css", "source"
 
 
 def validate_current_manifest(value):

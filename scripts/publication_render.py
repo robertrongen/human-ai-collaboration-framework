@@ -53,11 +53,18 @@ def headings(text):
     return heading_ids(parser().parse(text))
 
 
-def page(body, title="Local framework retrieval candidate", *, images=False):
-    policy = CSP + ("; img-src 'self'" if images else "")
+def page(body, title="Local framework retrieval candidate", *, images=False, stylesheet=None):
+    policy = CSP
+    head = ""
+    if images:
+        policy += "; img-src 'self'"
+    if stylesheet:
+        policy += "; style-src 'self'"
+        head = ('<meta name="viewport" content="width=device-width, initial-scale=1">'
+                '<link rel="stylesheet" href="' + html.escape(stylesheet, quote=True) + '">')
     return ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
             '<meta http-equiv="Content-Security-Policy" content="' + html.escape(policy, quote=True) +
-            '"><title>' + html.escape(title) + '</title></head><body>' + body + '</body></html>\n').encode()
+            '">' + head + '<title>' + html.escape(title) + '</title></head><body>' + body + '</body></html>\n').encode()
 
 
 class References:
@@ -124,7 +131,7 @@ class References:
 
 
 def render(raw, path, documents, read_source=None, repository=None, sha=None,
-           publication_type="local-candidate", *, inline_images=()):
+           publication_type="local-candidate", *, inline_images=(), stylesheet=None):
     require(publication_type in ("local-candidate", "synthetic-test", "production-candidate",
                                  "synthetic-production-candidate"), "Unknown candidate semantics")
     md = parser()
@@ -205,5 +212,5 @@ def render(raw, path, documents, read_source=None, repository=None, sha=None,
     else:
         body = '<p>LOCAL CANDIDATE — no public release approval.</p>\n'
     body += md.renderer.render(tokens, md.options, {})
-    return page(body, title, images=bool(inline_images)), sorted(
+    return page(body, title, images=bool(inline_images), stylesheet=stylesheet), sorted(
         refs.issues, key=lambda x: (x["document"], x["target"], x["reason"]))
