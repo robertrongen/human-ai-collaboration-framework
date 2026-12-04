@@ -6,7 +6,7 @@ import runpy
 import sys
 from urllib.parse import unquote, urlsplit
 
-from publication_common import (CURRENT_REPOSITORY, current_artifact_specs, digest, git, inventory,
+from publication_common import (CURRENT_IMAGES, CURRENT_REPOSITORY, current_artifact_specs, digest, git, inventory,
                                 read_json, require, require_current_origin, safe_path, source,
                                 validate_current_manifest)
 
@@ -22,8 +22,16 @@ class SnapshotHTML(SafeHTML):
         self.path, self.expected = path, expected
         self.in_head = False
         self.verification_tags = 0
+        self.images = set()
 
     def handle_starttag(self, tag, attrs):
+        if tag == "img":
+            values = dict(attrs)
+            require(self.path == "README.html" and len(attrs) == 2 and
+                    set(values) == {"src", "alt"} and values["src"] in CURRENT_IMAGES and
+                    bool(values["alt"] and values["alt"].strip()), "Unexpected README image")
+            self.images.add(values["src"])
+            return
         super().handle_starttag(tag, attrs)
         if tag == "head":
             self.in_head = True
@@ -60,16 +68,21 @@ def verify_snapshot(repo, package, expected_source, expected_builder):
     require(files == expected, "Unexpected/missing latest snapshot files")
     for path in root.rglob("*"):
         if path.is_dir():
-            require(path.relative_to(root).as_posix() == "framework", "Unexpected latest snapshot directory")
+            require(path.relative_to(root).as_posix() in ("framework", "assets"),
+                    "Unexpected latest snapshot directory")
     for artifact in manifest["artifacts"]:
         data = (root/artifact["path"]).read_bytes()
         require(digest(data) == artifact["sha256"], "Latest artifact checksum mismatch")
         if artifact["kind"] == "source":
             require(data == source(repo, expected_source, artifact["document"]), "Latest Git source byte mismatch")
+            if artifact["media_type"] == "image/png":
+                require(data.startswith(b"\x89PNG\r\n\x1a\n"), "Latest image is not a PNG")
         else:
             checker = SnapshotHTML(artifact["path"], expected, expected_source)
             checker.feed(data.decode("utf-8"))
             checker.close()
+            if artifact["path"] == "README.html":
+                require(checker.images == set(CURRENT_IMAGES), "README image inventory mismatch")
     index = (root/"index.html").read_bytes()
     require(digest(index) == manifest["index_sha256"], "Latest index checksum mismatch")
     checker = SnapshotHTML("index.html", expected, expected_source)

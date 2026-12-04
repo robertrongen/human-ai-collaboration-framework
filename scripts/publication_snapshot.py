@@ -1,4 +1,4 @@
-"""Build a fixed six-document current snapshot from supplied exact Git objects.
+"""Build the current documentation snapshot from supplied exact Git objects.
 
 This low-level function is not a source-selection CLI or production permission.
 The trusted caller selects authoritative main. No history or registry is consumed.
@@ -9,7 +9,7 @@ import re
 import runpy
 import tempfile
 
-from publication_common import (CURRENT_DOCUMENTS, CURRENT_RENDERER, CURRENT_REPOSITORY,
+from publication_common import (CURRENT_DOCUMENTS, CURRENT_IMAGES, CURRENT_RENDERER, CURRENT_REPOSITORY,
     current_artifact_specs, digest, encode, git, require, require_current_origin, source)
 from publication_render import page, render
 
@@ -38,11 +38,12 @@ def build_snapshot(repo, source_commit, builder_commit, output):
     blobs = {}
     for document, path, media, kind in current_artifact_specs():
         if kind == "source":
-            data = documents[document]
+            data = documents[document] if document in documents else source(repo, source_commit, document)
         else:
             data, _issues = render(documents[document], document, documents,
                 lambda p: source(repo, source_commit, p), CURRENT_REPOSITORY, source_commit,
-                publication_type="production-candidate")
+                publication_type="production-candidate",
+                inline_images=CURRENT_IMAGES if document == "README.md" else ())
         blobs[path] = data
         manifest["artifacts"].append({"document": document, "path": path, "media_type": media,
                                      "kind": kind, "sha256": digest(data)})

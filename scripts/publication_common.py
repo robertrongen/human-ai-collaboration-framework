@@ -185,7 +185,14 @@ CURRENT_REPOSITORY = "robertrongen/human-ai-collaboration-framework"
 CURRENT_ORIGIN = f"https://github.com/{CURRENT_REPOSITORY}"
 CURRENT_DOCUMENTS = tuple(sorted(("README.md", "LICENSE", "framework/core.md", "framework/practices.md",
                                   "framework/methodology.md", "framework/resources.md")))
-CURRENT_RENDERER = "publication-v2+markdown-it-py-4.3.0+mdurl-0.1.2+provenance-v1+latest-v1"
+CURRENT_IMAGES = (
+    "assets/collaboration-arrangements.png",
+    "assets/document-structure.png",
+    "assets/framework-implementation.png",
+    "assets/getting-started-with-hacf.png",
+    "assets/hacf.png",
+)
+CURRENT_RENDERER = "publication-v2+markdown-it-py-4.3.0+mdurl-0.1.2+provenance-v1+latest-v2"
 
 
 def require_current_origin(repo):
@@ -200,6 +207,8 @@ def current_artifact_specs(paths=CURRENT_DOCUMENTS):
         yield path, path, "text/markdown" if path.endswith(".md") else "text/plain", "source"
         if path.endswith(".md"):
             yield path, path[:-3]+".html", "text/html", "html"
+    for path in CURRENT_IMAGES:
+        yield path, path, "image/png", "source"
 
 
 def validate_current_manifest(value):

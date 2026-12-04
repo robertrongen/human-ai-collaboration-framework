@@ -18,7 +18,7 @@ from publication_snapshot import build_snapshot, verify_snapshot
 OWNER_ID = "37987463"
 MAIN = "refs/heads/main"
 WORKER = "hacf-framework-publication"
-CSP = "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+CSP = "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; img-src 'self'"
 CONFIG = Path(__file__).resolve().parents[1] / "publication" / "wrangler.json"
 
 
@@ -120,7 +120,7 @@ def deploy_and_verify(commit, package, origin, expected, wrangler, summary):
             try:
                 verify_delivery(origin, expected)
                 verified = True
-                outcome = "Verified the homepage redirect, all 13 snapshot files, sitemap, headers and missing paths"
+                outcome = "Verified the homepage redirect, all snapshot files, sitemap, headers and missing paths"
                 break
             except (Invalid, OSError, HTTPException) as exc:
                 detail = str(exc) if isinstance(exc, Invalid) else "Public HTTPS check failed"

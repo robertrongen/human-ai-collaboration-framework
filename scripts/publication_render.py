@@ -53,9 +53,10 @@ def headings(text):
     return heading_ids(parser().parse(text))
 
 
-def page(body, title="Local framework retrieval candidate"):
+def page(body, title="Local framework retrieval candidate", *, images=False):
+    policy = CSP + ("; img-src 'self'" if images else "")
     return ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
-            '<meta http-equiv="Content-Security-Policy" content="' + html.escape(CSP, quote=True) +
+            '<meta http-equiv="Content-Security-Policy" content="' + html.escape(policy, quote=True) +
             '"><title>' + html.escape(title) + '</title></head><body>' + body + '</body></html>\n').encode()
 
 
@@ -123,7 +124,7 @@ class References:
 
 
 def render(raw, path, documents, read_source=None, repository=None, sha=None,
-           publication_type="local-candidate"):
+           publication_type="local-candidate", *, inline_images=()):
     require(publication_type in ("local-candidate", "synthetic-test", "production-candidate",
                                  "synthetic-production-candidate"), "Unknown candidate semantics")
     md = parser()
@@ -156,9 +157,14 @@ def render(raw, path, documents, read_source=None, repository=None, sha=None,
                         result.append(text_token(f" [GitHub @ {sha[:12]}]"))
                     result.append(token)
             elif token.type == "image":
-                # Preserve image description and reference without fetching any asset.
+                src = token.attrGet("src")
+                if src in inline_images:
+                    token.attrs = {"src": src, "alt": ""}
+                    result.append(token)
+                    continue
+                # Preserve other image descriptions and references as links.
                 label = "Image: " + plain(token.children or [])
-                href, github = refs.resolve(token.attrGet("src"))
+                href, github = refs.resolve(src)
                 if href:
                     opening = Token("link_open", "a", 1)
                     opening.attrSet("href", href)
@@ -199,4 +205,5 @@ def render(raw, path, documents, read_source=None, repository=None, sha=None,
     else:
         body = '<p>LOCAL CANDIDATE — no public release approval.</p>\n'
     body += md.renderer.render(tokens, md.options, {})
-    return page(body, title), sorted(refs.issues, key=lambda x: (x["document"], x["target"], x["reason"]))
+    return page(body, title, images=bool(inline_images)), sorted(
+        refs.issues, key=lambda x: (x["document"], x["target"], x["reason"]))

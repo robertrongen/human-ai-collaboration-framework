@@ -1,5 +1,6 @@
 """Latest-only scope, immutable Git input and independent verifier checks."""
 import copy
+from base64 import b64decode
 from pathlib import Path
 import runpy
 import shutil
@@ -10,7 +11,7 @@ import unittest
 
 SCRIPTS = Path(__file__).resolve().parents[1]/"scripts"
 sys.path.insert(0, str(SCRIPTS))
-from publication_common import (CURRENT_DOCUMENTS, CURRENT_RENDERER, CURRENT_REPOSITORY, Invalid,
+from publication_common import (CURRENT_DOCUMENTS, CURRENT_IMAGES, CURRENT_RENDERER, CURRENT_REPOSITORY, Invalid,
     current_artifact_specs, digest, encode, inventory, read_json, validate_current_manifest)
 from publication_snapshot import build_snapshot
 from publication_simulation import Fixture
@@ -32,7 +33,15 @@ class SnapshotTests(unittest.TestCase):
                 destination.write_bytes(b"Synthetic license\n")
             else:
                 destination.write_text("# Fixture\n\n[README](" + ("../README.md" if path.startswith("framework/") else "README.md") + ")\n", encoding="utf-8")
-        cls.source = cls.fixture.commit("six current source fixtures", "2000-01-04T00:00:00Z")
+        png = b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a0AAAAABJRU5ErkJggg==")
+        for path in CURRENT_IMAGES:
+            destination = cls.fixture.repo/path
+            destination.parent.mkdir(exist_ok=True)
+            destination.write_bytes(png)
+        with (cls.fixture.repo/"README.md").open("a", encoding="utf-8") as readme:
+            for path in CURRENT_IMAGES:
+                readme.write(f"\n![Fixture illustration]({path})\n")
+        cls.source = cls.fixture.commit("current source and image fixtures", "2000-01-04T00:00:00Z")
         cls.builder = cls.fixture.builder
         cls.package = cls.root/"reference"
         cls.manifest = build_snapshot(cls.fixture.repo, cls.source, cls.builder, cls.package)
@@ -58,7 +67,7 @@ class SnapshotTests(unittest.TestCase):
     def test_exact_flat_inventory_and_no_history_contract(self):
         expected = {"index.html", "revision.json"} | {spec[1] for spec in current_artifact_specs()}
         self.assertEqual(inventory(self.output), expected)
-        self.assertEqual(len(expected), 13)
+        self.assertEqual(len(expected), 18)
         manifest = self.verify()
         self.assertEqual(manifest["documents"], list(CURRENT_DOCUMENTS))
         self.assertEqual(manifest["renderer"], CURRENT_RENDERER)
@@ -75,6 +84,25 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(index.count(verification_tag), 1)
         self.assertLess(index.find("<head>"), index.find(verification_tag))
         self.assertLess(index.find(verification_tag), index.find("</head>"))
+
+    def test_readme_images_are_inline_and_exact(self):
+        readme = (self.output/"README.html").read_text(encoding="utf-8")
+        self.assertIn("img-src &#x27;self&#x27;", readme)
+        for path in CURRENT_IMAGES:
+            self.assertIn(f'<img src="{path}" alt="Fixture illustration"', readme)
+            self.assertEqual((self.output/path).read_bytes(), (self.fixture.repo/path).read_bytes())
+
+    def test_readme_image_tampering_is_rejected_after_rehash(self):
+        readme = (self.output/"README.html").read_bytes()
+        path = CURRENT_IMAGES[0]
+        for replacement in (b"https://example.org/a.png", b"assets/private.png", b""):
+            with self.subTest(replacement=replacement):
+                changed = readme.replace(path.encode(), replacement)
+                (self.output/"README.html").write_bytes(changed)
+                self.change_manifest(lambda manifest: next(item for item in manifest["artifacts"]
+                    if item["path"] == "README.html").update(sha256=digest(changed)))
+                with self.assertRaisesRegex(Invalid, "README image"):
+                    self.verify()
 
     def test_cold_build_is_deterministic_and_dirty_worktree_is_ignored(self):
         original = (self.fixture.repo/"README.md").read_bytes()
