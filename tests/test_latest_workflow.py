@@ -10,7 +10,7 @@ from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from publication_common import current_artifact_specs
+from publication_common import CURRENT_PUBLIC_ORIGIN, current_artifact_specs
 
 latest = runpy.run_path(str(ROOT / "scripts" / "latest-publication.py"))
 Invalid = latest["Invalid"]
@@ -66,13 +66,12 @@ class LatestWorkflowTests(unittest.TestCase):
             self.assertEqual(request.get_header("User-agent"), "HACF-Publication-Verifier/1.0")
 
     def test_sitemap_lists_each_public_html_page_once(self):
-        origin = "https://hacf-framework-publication.robert-1a0.workers.dev"
         paths = ["index.html", *(path for _, path, _, kind in current_artifact_specs() if kind == "html")]
         namespace = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
         sitemap = ElementTree.fromstring(EXPECTED["sitemap.xml"][0])
         self.assertEqual(sitemap.tag, namespace + "urlset")
         urls = [entry.text for entry in sitemap.findall(f"{namespace}url/{namespace}loc")]
-        self.assertCountEqual(urls, [f"{origin}/{path}" for path in paths])
+        self.assertCountEqual(urls, [f"{CURRENT_PUBLIC_ORIGIN}/{path}" for path in paths])
 
     def test_delivery_checks_homepage_exact_bytes_headers_and_missing_paths(self):
         requests = []

@@ -9,8 +9,9 @@ import re
 import runpy
 import tempfile
 
-from publication_common import (CURRENT_DOCUMENTS, CURRENT_IMAGES, CURRENT_README_STYLESHEET, CURRENT_RENDERER,
-    CURRENT_REPOSITORY, current_artifact_specs, digest, encode, git, require, require_current_origin, source)
+from publication_common import (CURRENT_DOCUMENTS, CURRENT_IMAGES, CURRENT_PUBLIC_ORIGIN, CURRENT_README_STYLESHEET,
+    CURRENT_RENDERER, CURRENT_REPOSITORY, current_artifact_specs, digest, encode, git, require,
+    require_current_origin, source)
 from publication_render import page, render
 
 verify_snapshot = runpy.run_path(str(Path(__file__).with_name("verify-latest.py")))["verify_snapshot"]
@@ -19,6 +20,35 @@ GOOGLE_SITE_VERIFICATION_TAG = (
     b'<meta name="google-site-verification" '
     b'content="oe3arXNbhj1pJthUUW5638gJjFNX3-LToJzGbjCo66s" />'
 )
+
+SEARCH_DESCRIPTIONS = {
+    "index.html": ("Published documents",
+                   "Browse the current Human-AI Collaboration Framework publication, including the user guide, "
+                   "project configuration, core instructions, practices, methodology and resources."),
+    "README.html": ("User guide and setup",
+                    "Learn how to collaborate with AI using HACF and set up a project in your AI environment "
+                    "while preserving human decision authority."),
+    "project-configuration.html": ("Project configuration template",
+                                   "Copy the HACF project template to define project purpose, authoritative "
+                                   "information, authority, constraints and how collaboration starts."),
+    "framework/core.html": ("Core instructions",
+                            "Read the nine HACF obligations for human-AI collaboration, including decision "
+                            "authority, revision selection, information governance and assurance."),
+    "framework/methodology.html": ("Collaboration methodology",
+                                   "Learn when to explore together or delegate bounded work, with examples of "
+                                   "human-AI reasoning and decisions in practice."),
+    "framework/practices.html": ("Selective practices",
+                                 "Use HACF practices for exploration, experimentation, delegation, evaluation, "
+                                 "project continuity and continuous improvement."),
+    "framework/resources.html": ("Resource register",
+                                 "Find optional methods and resources for HACF practices, with selection cues, "
+                                 "fallbacks and evidence limits."),
+}
+
+
+def search_metadata(path):
+    title, description = SEARCH_DESCRIPTIONS[path]
+    return f"{title} | Human-AI Collaboration Framework (HACF)", description, f"{CURRENT_PUBLIC_ORIGIN}/{path}"
 
 
 def build_snapshot(repo, source_commit, builder_commit, output):
@@ -44,7 +74,8 @@ def build_snapshot(repo, source_commit, builder_commit, output):
                 lambda p: source(repo, source_commit, p), CURRENT_REPOSITORY, source_commit,
                 publication_type="production-candidate",
                 inline_images=CURRENT_IMAGES if document == "README.md" else (),
-                stylesheet=CURRENT_README_STYLESHEET if document == "README.md" else None)
+                stylesheet=CURRENT_README_STYLESHEET if document == "README.md" else None,
+                search_metadata=search_metadata(path))
         blobs[path] = data
         manifest["artifacts"].append({"document": document, "path": path, "media_type": media,
                                      "kind": kind, "sha256": digest(data)})
@@ -55,7 +86,7 @@ def build_snapshot(repo, source_commit, builder_commit, output):
     for document in CURRENT_DOCUMENTS:
         path = document[:-3]+".html" if document.endswith(".md") else document
         body += '<p><a href="'+html.escape(path, quote=True)+'">'+html.escape(document)+'</a></p>'
-    index = page(body, "Framework current snapshot")
+    index = page(body, search_metadata=search_metadata("index.html"))
     index = index.replace(b"<head>", b"<head>" + GOOGLE_SITE_VERIFICATION_TAG, 1)
     blobs["index.html"] = index
     manifest["index_sha256"] = digest(blobs["index.html"])

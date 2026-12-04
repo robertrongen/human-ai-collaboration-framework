@@ -2,6 +2,7 @@
 import copy
 from base64 import b64decode
 from pathlib import Path
+import re
 import runpy
 import shutil
 import subprocess
@@ -11,8 +12,8 @@ import unittest
 
 SCRIPTS = Path(__file__).resolve().parents[1]/"scripts"
 sys.path.insert(0, str(SCRIPTS))
-from publication_common import (CURRENT_DOCUMENTS, CURRENT_IMAGES, CURRENT_README_STYLESHEET, CURRENT_RENDERER,
-    CURRENT_REPOSITORY, Invalid, current_artifact_specs, digest, encode, inventory, read_json,
+from publication_common import (CURRENT_DOCUMENTS, CURRENT_IMAGES, CURRENT_PUBLIC_ORIGIN, CURRENT_README_STYLESHEET,
+    CURRENT_RENDERER, CURRENT_REPOSITORY, Invalid, current_artifact_specs, digest, encode, inventory, read_json,
     validate_current_manifest)
 from publication_snapshot import build_snapshot
 from publication_simulation import Fixture
@@ -69,7 +70,9 @@ class SnapshotTests(unittest.TestCase):
     def test_exact_flat_inventory_and_no_history_contract(self):
         expected = {"index.html", "revision.json"} | {spec[1] for spec in current_artifact_specs()}
         self.assertEqual(inventory(self.output), expected)
-        self.assertEqual(len(expected), 19)
+        self.assertEqual(len(expected), 21)
+        self.assertIn("project-configuration.md", expected)
+        self.assertIn("project-configuration.html", expected)
         manifest = self.verify()
         self.assertEqual(manifest["documents"], list(CURRENT_DOCUMENTS))
         self.assertEqual(manifest["renderer"], CURRENT_RENDERER)
@@ -86,6 +89,21 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(index.count(verification_tag), 1)
         self.assertLess(index.find("<head>"), index.find(verification_tag))
         self.assertLess(index.find(verification_tag), index.find("</head>"))
+
+    def test_public_html_has_distinct_search_metadata(self):
+        pages = ["index.html", *(path for _, path, _, kind in current_artifact_specs() if kind == "html")]
+        titles, descriptions = set(), set()
+        for path in pages:
+            with self.subTest(path=path):
+                page = (self.output/path).read_text(encoding="utf-8")
+                title, = re.findall(r"<title>([^<]+)</title>", page)
+                description, = re.findall(r'<meta name="description" content="([^"]+)">', page)
+                canonical, = re.findall(r'<link rel="canonical" href="([^"]+)">', page)
+                self.assertEqual(canonical, f"{CURRENT_PUBLIC_ORIGIN}/{path}")
+                titles.add(title)
+                descriptions.add(description)
+        self.assertEqual(len(titles), len(pages))
+        self.assertEqual(len(descriptions), len(pages))
 
     def test_readme_images_are_inline_and_exact(self):
         readme = (self.output/"README.html").read_text(encoding="utf-8")

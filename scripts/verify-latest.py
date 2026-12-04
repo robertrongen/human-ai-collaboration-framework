@@ -6,9 +6,9 @@ import runpy
 import sys
 from urllib.parse import unquote, urlsplit
 
-from publication_common import (CURRENT_IMAGES, CURRENT_README_STYLESHEET, CURRENT_REPOSITORY, current_artifact_specs,
-                                digest, git, inventory, read_json, require, require_current_origin, safe_path, source,
-                                validate_current_manifest)
+from publication_common import (CURRENT_IMAGES, CURRENT_PUBLIC_ORIGIN, CURRENT_README_STYLESHEET, CURRENT_REPOSITORY,
+                                current_artifact_specs, digest, git, inventory, read_json, require,
+                                require_current_origin, safe_path, source, validate_current_manifest)
 
 SafeHTML = runpy.run_path(str(Path(__file__).with_name("verify-publication.py")))["SafeHTML"]
 
@@ -24,11 +24,20 @@ class SnapshotHTML(SafeHTML):
         self.verification_tags = 0
         self.images = set()
         self.stylesheets = 0
+        self.canonicals = 0
+        self.descriptions = 0
 
     def handle_starttag(self, tag, attrs):
         if tag == "link":
+            values = dict(attrs)
+            if values.get("rel") == "canonical":
+                require(self.in_head and len(attrs) == 2 and
+                        values.get("href") == f"{CURRENT_PUBLIC_ORIGIN}/{self.path}",
+                        "Unexpected canonical URL")
+                self.canonicals += 1
+                return
             require(self.path == "README.html" and self.in_head and len(attrs) == 2 and
-                    dict(attrs) == {"rel": "stylesheet", "href": CURRENT_README_STYLESHEET},
+                    values == {"rel": "stylesheet", "href": CURRENT_README_STYLESHEET},
                     "Unexpected README stylesheet")
             self.stylesheets += 1
             return
@@ -47,6 +56,10 @@ class SnapshotHTML(SafeHTML):
             if (values.get("name") == GOOGLE_SITE_VERIFICATION_NAME and
                     values.get("content") == GOOGLE_SITE_VERIFICATION_CONTENT):
                 self.verification_tags += 1
+            if values.get("name") == "description":
+                require(set(values) == {"name", "content"} and
+                        bool((values["content"] or "").strip()), "Empty or invalid description")
+                self.descriptions += 1
         href = dict(attrs).get("href")
         if href is not None:
             parsed = urlsplit(href)
@@ -61,6 +74,9 @@ class SnapshotHTML(SafeHTML):
     def handle_endtag(self, tag):
         if tag == "head":
             self.in_head = False
+
+    def check_search_metadata(self):
+        require(self.canonicals == 1 and self.descriptions == 1, "Missing or duplicate HTML search metadata")
 
 
 def verify_snapshot(repo, package, expected_source, expected_builder):
@@ -88,6 +104,7 @@ def verify_snapshot(repo, package, expected_source, expected_builder):
             checker = SnapshotHTML(artifact["path"], expected, expected_source)
             checker.feed(data.decode("utf-8"))
             checker.close()
+            checker.check_search_metadata()
             if artifact["path"] == "README.html":
                 require(checker.images == set(CURRENT_IMAGES), "README image inventory mismatch")
                 require(checker.stylesheets == 1, "README stylesheet inventory mismatch")
@@ -98,6 +115,7 @@ def verify_snapshot(repo, package, expected_source, expected_builder):
     checker.close()
     require(checker.verification_tags == 1,
             "Latest homepage Google verification tag mismatch")
+    checker.check_search_metadata()
     return manifest
 
 
