@@ -1,128 +1,101 @@
 # Human–AI Collaboration Framework
 
-Bring your goals, experience and judgement. Ask the AI to challenge assumptions, connect ideas and develop alternatives with you. Together you can find better ways to frame a problem, test promising ideas and delegate work with clearer intent. You keep consequential decisions.
+The Human–AI Collaboration Framework (HACF) combines human experience and judgement with AI-assisted exploration and execution. Humans bring intent and context. AI brings analysis, options and alternative perspectives. This complementary cognition aims to improve problem framing, outcome quality, efficiency and continuity while preserving human authority over consequential decisions.
 
-See the [user guide](userguide.md) for an introduction and the five steps to get started.
+![Complementary cognition in HACF. The human provides direction, context and judgement, and the AI contributes analysis, options and execution support. The human retains decision authority.](assets/hacf.png)
 
 ## Quick start
 
-For informal exploration outside a project, use the prompt below on its own. For a new project using the framework, follow [Human-AI Collaboration Mode](#human-ai-collaboration-mode) and complete its startup before starting with the problem.
+Paste this prompt into your AI environment to set up a project.
 
-Paste this prompt into a conversation, project or coding session and add the question or goal you want to work on. Exploratory work can start in the conversation you already have.
-
-> ## Purpose and framework
+> Help me establish a project using the Human-AI Collaboration Framework (HACF).
 >
-> Help me with [my question or goal].
+> Start with the published core at <https://hacf-framework-publication.robert-1a0.workers.dev/framework/core.md>.
 >
-> Apply the Human-AI Collaboration Framework from https://github.com/robertrongen/human-ai-collaboration-framework. Use `main` as the authoritative published release. Briefly report what you actually retrieved, its commit SHA if available, and what you could not verify.
+> Retrieve the [framework README](https://hacf-framework-publication.robert-1a0.workers.dev/README.html) and follow its project initialization procedure.
 >
-> Read `framework/core.md` first. Then start with the problem. Preserve existing constraints, keep consequential choices with me, and ask before the first update to any project record or memory unless I have given update authority. If this becomes multi-session or delegated work, or decisions or findings need to persist, follow the README setup reference within my authorization. If context, authority or guidance is missing, continue bounded exploration and pause affected consequential work.
+> Help me configure the project using the native capabilities of my AI environment before starting substantive project work.
 
-A recorded revision is a framework commit ID saved in your project instructions or project record, the shared place for project decisions and current state.
+If web access is restricted, provide the applicable core, this README and [project-configuration.md](project-configuration.md) through an authorized existing source or as supplied files.
 
-- **Explore a concept.** Share what you know from experience. Ask the AI to offer another framing or help clarify the trade-off that matters next.
-- **Develop a solution.** Describe the outcome you want. Ask the AI to challenge the approach, then delegate a bounded prototype or change with a way to check it.
+## How to collaborate
 
-See the [methodology and worked examples](framework/methodology.md) for how to reason together and decide what to delegate.
+Choose **Collaborate** when you want to explore a problem, challenge assumptions and establish direction together. Choose **Delegate** when the outcome and constraints are clear enough for the AI to execute and verify bounded work. You can explicitly switch arrangements as the work changes. Your authority over consequential decisions and project records applies in either arrangement. The [methodology](framework/methodology.md) shows how the arrangements work in practice.
 
-### Optional question format
+![Collaborate uses dialogue to explore ideas and compare trade-offs. Delegate assigns a defined outcome and lets the AI work independently within agreed boundaries and report the result. Switch arrangements explicitly when needed.](assets/collaboration-arrangements.png)
 
-Add this preference to your personal or project instructions if you prefer structured interaction.
+## Getting started
 
-> Keep reasoning and questions separate. Provide the context I need to answer, then group questions requiring my input after the reasoning. Prefer interactive forms for multiple independent questions or decisions where supported. Otherwise, use a **Questions for you** section with a numbered list. Ask one focused question at a time when my answer determines the next question. Allow partial answers and deferred decisions. Do not treat unanswered questions or default selections as approval.
+![Four steps to get started with HACF: understand the framework, configure the project, apply the configuration in your AI platform, and start collaborating.](assets/getting-started-with-hacf.png)
 
-### Optional reporting
+1. **Understand.** Read the purpose and collaboration arrangements above, then choose a real project.
+2. **Configure.** Complete [project-configuration.md](project-configuration.md) using the [setup reference](#setup-reference-for-humans-and-ai) and the project's existing records.
+3. **Apply.** Install the configuration in the platform and make the applicable framework guidance and project records accessible under the project's permissions.
+4. **Collaborate.** Open a fresh conversation, [check startup readiness](#verify-configuration-and-application), and establish how to work together.
 
-Add this preference if you want a brief framework summary after each response.
+Use [Quick start](#quick-start) for AI-assisted setup.
 
-> Briefly report how you used the framework at the end of each response.
+## Documentation structure
 
-### Use a specific commit
+This README is the general user guide. Use [project-configuration.md](project-configuration.md) for your project instructions, [the core](framework/core.md) and [practices](framework/practices.md) for canonical guidance, and the [platform supplements](#install-in-your-environment) for platform-specific setup. The [Project Information Contract](framework/practices.md#project-information-contract) describes the information to establish progressively using existing authoritative records.
 
-If you want to keep the framework on a specific revision, or your project already has an approved pin, use this version of the prompt. Replace “Use `main` as the authoritative published release.” with the following, substituting the full SHA of the approved commit.
+![Documentation structure: the README explains adoption and use, project-configuration.md is the copy-ready configuration, framework contains canonical guidance, and adoption contains platform supplements.](assets/document-structure.png)
 
-> Use commit `<full-commit-sha>` as the approved framework revision for this project. Verify that commit and apply the guidance from it.
+## Setup reference for humans and AI
 
-Record the approved commit in the project instructions or project record so later sessions use the same revision. If an individual research experiment or delegated assignment has a separately approved revision, record that pin with the experiment or assignment. It applies only to that work.
+Start by identifying the client and version, workspace, effective instructions and scoped overrides, authoritative records and native permissions. Preserve managed policies, project rules and explicit pins. Resolve material setup conflicts with the owner. If a setting requires human action, identify the exact change. Revisit setup as work spans sessions or environments, is delegated, or needs persistent information.
 
-## Human-AI Collaboration Mode
+![Project configuration connects the AI to published or explicitly pinned framework guidance and existing authoritative project records. The human retains decision authority. The AI updates records only when authorized, and saved consequential decisions are verified.](assets/framework-implementation.png)
 
-Human-AI Collaboration Mode is the standard way to adopt the framework in new projects. Install the [shared procedure and the activation mechanism for your environment](adoption/custom-collaboration-mode/README.md) alongside the project instructions. Keep existing project rules, permissions and record-update authority. Use the approved assignment pin first, then the approved project pin, then published `main`. Existing pinned projects keep their approved revision and adoption setup until the human authorizes migration.
+### AI-assisted project initialization
 
-At the start of every fresh human-facing conversation in a project using the mode, read the approved core and essential project context, briefly report what was retrieved, and ask **How would you like to collaborate?** The human chooses **Collaborate** for joint exploration or **Delegate** for bounded independent execution. End the startup turn at the question and wait before drafting, implementing or delegating the requested work. Use an unselected single-choice control where supported, or offer the choices in text where the client permits it. If essential context is unavailable, disclose the gap and restore access before proceeding with the affected work. See the [complete startup procedure](adoption/custom-collaboration-mode/project-instructions.md).
+When asked to establish a project using HACF:
 
-The optional question format and reporting preferences still apply. In the startup turn, use one focused choice and place any optional framework summary before it. After selection, apply the relevant practices and reconsider the arrangement when circumstances change. An authorized worker inherits the choice and its assigned scope. Resuming the same conversation keeps the verified choice. Changing the arrangement requires the human's explicit decision. Choosing Delegate supplies neither new permissions nor standing authority to update records. The [setup reference](#setup-reference-for-the-ai) still applies when work spans sessions, is delegated, or requires persistent records.
+1. **Retrieve the setup material.** Get the applicable core, this README and [project-configuration.md](project-configuration.md). Follow the [revision policy](framework/core.md#framework-revision) and identify the environment and its available native configuration features. If web retrieval is unavailable, use an authorized existing source, such as a synchronized workspace copy, or ask for the necessary files. Report the retrieved source, known revision and any gaps briefly.
+2. **Collect the setup inputs.** Reuse known information and gather the remaining inputs in one compact interactive form where supported, or one short set of questions otherwise.
 
-| Environment | Activation |
+   - Project name and a short description of its purpose.
+   - Preferred location for authoritative project records and an existing workspace reference, if applicable.
+   - Whether to include optional framework reporting.
+   - Standard or customized interaction preferences.
+
+   Leave optional inputs blank when unspecified. Defer detailed requirements, scope, arrangement selection and update permissions unless essential to setup. A storage preference grants no authority to create or update records.
+3. **Prepare the configuration.** Produce ready-to-copy content from [project-configuration.md](project-configuration.md). Preserve its governing instructions, adapt the project-specific and optional sections, and map the output to the [native fields](#install-in-your-environment). Make the purpose available to the AI through instructions or accessible project knowledge when a native description is outside its context.
+4. **Guide installation.** Give concise steps for creating or reusing the project, installing the configuration and making the relevant information accessible. Preserve existing instructions, information and permissions. Reuse existing records and native capabilities. Leave unneeded records, tools and infrastructure out of the setup.
+5. **Hand off to project startup.** Ask the human to open a fresh project conversation to verify activation and establish the collaboration arrangement through the installed startup instructions. Apply the framework's existing safeguards to unresolved context, permissions and consequential decisions during the subsequent collaboration.
+
+### Complete the configuration
+
+- **[Project Purpose](project-configuration.md#project-purpose).** Fill in the project name and intended outcome. Include scope already established. Use a separate native purpose field where available and ensure the AI can retrieve the purpose.
+- **[Project context](project-configuration.md#project-context)** in **Project Instructions**. Set **Framework** to the applicable source under the [revision policy](framework/core.md#framework-revision). Keep research and assignment pins with the work they govern. For **Authoritative information**, use known workspace and record locations. For **Authority and constraints**, retain established decision and update authority and applicable workspace, access and disclosure limits. Leave missing details for collaboration when they are not needed for setup. Include **Collaboration preferences** only within their explicitly established scope.
+- **Human-AI Collaboration Mode**, **Start a human-facing conversation** and **Preserve the arrangement** supply the activation and continuity instructions. Include them in the effective project instructions.
+- **[Reporting (optional)](project-configuration.md#reporting-optional)** adds a framework summary to responses. **[Interaction preferences (optional)](project-configuration.md#interaction-preferences-optional)** sets a format for questions. Include either paragraph only when you want that behaviour.
+
+Reuse existing authoritative records and establish information as the work needs it. If a needed record is missing, propose the smallest addition within the project's authority. Use an authorized connection or a permitted copy of the guidance. Agree on update authority separately from technical access. Where direct writes are unavailable, an authorized person can save the proposed update, then inspect and confirm the saved authoritative content under [CI6](framework/core.md#core-obligations).
+
+### Install in your environment
+
+Merge **Project Instructions** into the effective native entry point and preserve existing rules and permissions. Place **Project Purpose** and other project information in native fields or existing records where appropriate. Use supplementary materials only when the project needs the platform-specific capability.
+
+| Environment | Native entry point and supplementary material |
 | --- | --- |
-| Claude Code | On a compatible build, merge the project-default agent and Plan settings as described in the [installation guide](adoption/custom-collaboration-mode/README.md#claude-code). Keep the existing `@AGENTS.md` import where used. An adopting project also imports the shared procedure from `CLAUDE.md`. The human controls any native transition to execution. |
-| VS Code and GitHub Copilot | Select the [included custom agent](adoption/custom-collaboration-mode/README.md#vs-code-and-github-copilot) when opening a chat. Project-wide automatic selection is unverified. |
-| Codex | Add the [bootstrap to the effective project instructions](adoption/custom-collaboration-mode/README.md#codex). Built-in Plan mode can be selected on supported clients. Registration of an additional named native mode is unverified. |
-| ChatGPT Projects and Claude Projects | Add the [shared procedure to project instructions](adoption/custom-collaboration-mode/README.md#chatgpt-projects-and-claude-projects) and make the approved framework accessible. Activation relies on instruction loading and agent behaviour. |
+| ChatGPT Projects | Use the project name, **Project settings → Instructions** and authorized project sources. [Projects in ChatGPT](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) |
+| Claude Projects | Prepare separate content for the project name, description and instructions, and use project knowledge for authorized sources. In classic Projects, Claude cannot read the name or description in conversation, so include the purpose in the instructions or accessible project knowledge. [Claude project setup](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects) |
+| Claude CoCreate | Use native project configuration. A previously established standing Collaborate preference has [its own scoped instructions](adoption/claude-cocreate.md). |
+| Microsoft 365 Copilot | Use a Notebook's custom instructions and authorized references where available. For an applicable declarative agent, use its instructions and knowledge sources. With web access restricted, use supported files or an authorized OneDrive or SharePoint source where permitted. [Copilot Notebooks](https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-microsoft-365-copilot-notebooks) · [Agent Builder](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agent-builder-build-agents) |
+| Codex | Merge into the effective `AGENTS.md` or active project override. [Project instructions](https://learn.chatgpt.com/docs/agent-configuration/agents-md) |
+| Claude Code | Use the project's `CLAUDE.md` and preserve existing imports. Use the [startup adapter](adoption/claude-code/README.md) if the project needs the named agent and Plan default. |
+| GitHub Copilot | Use the repository instructions supported by the client, such as `AGENTS.md` or `.github/copilot-instructions.md`. Use the [VS Code custom agent](adoption/github-copilot/README.md) if the named profile is needed. [Support matrix](https://docs.github.com/en/copilot/reference/custom-instructions-support) |
 
-Verify discovery, startup behaviour and runtime permissions separately in the adopting environment. Native agent selection or Plan mode alone does not enforce the human choice in chat.
+### Verify configuration and application
 
-## Setup reference for the AI
+Open a fresh conversation in the intended client. Check that the AI can retrieve the project purpose and effective instructions, then check its framework retrieval report and startup choice. Use a representative task to see whether the AI applies a real project constraint. Where authorized and useful, test a reversible record update and read back the saved result.
 
-Use this section when work spans sessions, delegates development, involves decisions that must persist or more than one agent or environment, or when access, continuity or safeguards affect the work. Reconsider it when exploration turns into such work.
+Expand verification when reliance warrants it. For example, check a resumed conversation, an explicit switch, a worker handoff or recovery from missing essential guidance in a disposable project. Check native permissions separately wherever enforcement matters. Report what you observed, the client version, what remains unverified and any interventions. Recheck affected capabilities when the framework revision or environment changes.
 
-- **Inspect and reconcile.** Identify the agent, version, workspace, active instructions, scoped overrides and authoritative project records. Reuse existing instructions and records. Preserve managed policies and project constraints. Explain material conflicts, propose the smallest useful change, and obtain any missing authorization before editing. If a setting requires human action, give the human the exact change to make.
-- **Resolve the revision.** Use the approved pin recorded for the current experiment or assignment. If none is recorded, use the approved project pin if one exists. Otherwise use the authoritative repository's `main` branch. Retrieve [the core](framework/core.md) and relevant [practices](framework/practices.md) from the same revision. Apply the retrieved guidance without separate revision approval. Reuse an existing project entry point for any pin and links to intent, decisions and current state. If useful, supply a permitted local copy labelled with its source repository and SHA, and verify it against the applicable revision. Obtain approval before changing an explicit pin or the project's release policy. If no project entry point exists and the work is sustained, propose a short project record (intent, applicable framework revision, update authority, decisions, current work state and open actions) and follow the [record creation guidance](#optional-project-instruction).
-- **Verify access and use.** On first setup, when the revision changes or when asked, report the source, what you actually retrieved and its commit SHA if available. Disclose access or verification gaps. Verify discovery and behaviour separately in a fresh session where available. Use a representative task to check an existing project constraint and recovery from retrieval failure. Recheck when the revision or environment changes. A URL, search result or uploaded file alone establishes neither exact retrieval nor application.
+## Improve the framework
 
-### Native entry points
-
-Use `AGENTS.md` as the leading project instruction file for repository-based projects. The [root AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md) here govern work on the framework repository.
-
-| Environment | Where to put the essential instructions |
-| --- | --- |
-| ChatGPT Projects | Merge them into Project settings → Instructions. Retrieve the approved revision through an authorized connection or provide a permitted, revision-labelled copy. The standard GitHub app provides read access. For persistent project records, use an authorized writable location where available, as described below. Otherwise, send proposed updates to the human or an authorized writer. [Project instructions](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) · [GitHub access](https://help.openai.com/en/articles/11145903-connecting-github-to-chatgpt) |
-| Claude Projects | Use **Set project instructions** for the essentials and Project knowledge **+** for permitted copies of the approved core and relevant practices, labelled with the full SHA. The GitHub picker adds selected files from a branch. Verify the actual revision before relying on a sync, and use a permitted snapshot if exact retrieval cannot be established. Open a fresh project chat to verify retrieval and use. [Project setup](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects) · [GitHub integration](https://support.claude.com/en/articles/10167454-use-the-github-integration) |
-| Codex | Use root `AGENTS.md` and start from the intended checkout or task directory. Check global and scoped instructions. A nonempty `AGENTS.override.md` takes precedence at its level. [Codex discovery](https://learn.chatgpt.com/docs/agent-configuration/agents-md) |
-| Claude Code | Keep root `CLAUDE.md` to `@AGENTS.md`. Before replacing an existing file, preserve valid scoped or Claude-specific rules where they still apply. Leave it in place if the move would change unresolved behaviour. Check loaded instructions with `/memory` or the context view where available. [Claude imports and discovery](https://code.claude.com/docs/en/memory) |
-| GitHub Copilot | Use root `AGENTS.md` on supporting surfaces. Where the surface requires `.github/copilot-instructions.md`, merge the essentials there and direct the agent to read `AGENTS.md`. Check applicable scoped rules and the references or diagnostics for the surface in use. [Copilot support matrix](https://docs.github.com/en/copilot/reference/custom-instructions-support) · [VS Code discovery](https://code.visualstudio.com/docs/agents/reference/custom-instructions-reference) |
-
-### Persistent project information
-
-For sustained work, use an existing repository, document system or shared folder for authoritative project information. Reuse or agree on a project entry point that links to the records for intent, constraints, decisions and rationale, knowledge and evidence, current state, and open actions. Keep reusable framework guidance and project records in their respective authoritative locations.
-
-Agree which records the AI may create or update under standing authority. Verify retrieval and the write operations the project needs, using an authorized, reversible check where practical. Check the current revision before updating and read back the saved result. In a fresh session, confirm that the entry point and relevant records can be retrieved. When writes are unavailable, disclose the gap and give the proposed update to the human or an authorized writer. See [CI6 and CI8](framework/core.md) and [SP5](framework/practices.md#sp5-context-engineering-and-continuity).
-
-#### Optional project instruction
-
-Add this project-specific configuration alongside the [essential instructions](#essential-instructions-for-native-entry-points). Fill in the location and any entry point, then specify the writes you authorize.
-
-> **Authoritative project information**
->
-> Repository: [project folder or repository URL]
->
-> Entry point: [project entry point, if established]. If a needed entry point or authoritative record is missing, propose the smallest addition. Obtain approval if its creation falls outside established authority or materially changes the project's information structure.
->
-> You are authorized to create and update project records within this location under the following limits: [permitted records and exclusions].
->
-> Apply CI6, CI8 and SP5 to maintain authoritative project information proactively. Within the authorized scope, also record approved intent and findings that could affect future work, even if no decision or milestone has been reached.
->
-> Do not delete records, change sharing permissions, publish information, change approved intent, requirements or foundational decisions or write outside the designated location without explicit authorization.
->
-> Briefly report which records were created or updated, provide links where available, and disclose persistence or verification failures.
-
-#### Google Drive example
-
-Use a restricted project folder, put its URL in the project instructions, and link to an existing project record or a short index. Use native Google Docs for records the AI needs to edit where supported. Existing Markdown, PDFs and other files can remain supporting sources. Check access and enabled actions in the actual environment. [Google Drive setup in ChatGPT](https://help.openai.com/en/articles/10929079-google-drive-app-and-setup-in-chatgpt)
-
-In one reported adoption trial, updating a native Google Doc succeeded. The connector did not create a Doc directly in the target folder. Creation in My Drive followed by an authorized move succeeded. Raw Markdown updates were unverified. If your environment requires a temporary location or a move, get authorization before using it, verify appropriate access and disclosure safeguards, and confirm the final location and contents.
-
-### Essential instructions for native entry points
-
-Keep these essentials and project limits in the native entry point itself, with a pointer to the approved core. The core remains the shared authority.
-
-> Apply the retrieved framework throughout our collaboration. If essential guidance is unavailable, disclose the limitation, preserve existing intent and constraints, keep consequential decisions with me, act only within established authority and pause affected consequential work.
-
-If only an optional practice or resource is unavailable, use the approved core with context you can verify. If essential guidance, authority or project context is missing or contradictory, reconcile it by applicable authority before proceeding with affected consequential work.
-
-When resuming or switching environments, check the applicable framework revision separately from current project state and surface relevant unpublished work. Follow [SP5 for handoffs and revision-aware authorized updates](framework/practices.md#sp5-context-engineering-and-continuity).
-
-The framework supplies behavioural guidance. Verify application in the adopting environment and use technical controls where enforcement is required.
+Use the framework in real work. Record useful results and recurring friction with the applicable revision where available. Distinguish observed outcomes from expected benefits and protect confidential information. See [SP6](framework/practices.md#sp6-reflection-and-improvement) for evaluating improvements and [Contributing](CONTRIBUTING.md) to propose them.
 
 ## Copyright and license
 
@@ -131,5 +104,3 @@ Copyright © 2026 Robert Rongen.
 The original Human–AI Collaboration Framework documentation in this repository is licensed under [Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/). See [LICENSE](LICENSE) for the full terms. Referenced third-party materials remain subject to their own terms.
 
 You may use, share and adapt the framework, including commercially. When sharing it, credit Robert Rongen, link to the [canonical repository](https://github.com/robertrongen/human-ai-collaboration-framework) and the license, and indicate any changes. Share adaptations under CC BY-SA 4.0 or another license permitted by its ShareAlike terms. Independent adaptations do not imply endorsement by the original author.
-
-See [Contributing](CONTRIBUTING.md) to propose improvements.

@@ -75,15 +75,26 @@ Compare resource use at comparable accepted quality. Track human effort, exposed
 
 **Use when** context is costly to retrieve, someone needs to resume work, a milestone affects resumption, or work moves between environments.
 
-**Check you have:** the approved framework revision, authoritative project locations, current intent and work state, and access and disclosure limits.
+### Project Information Contract
+
+**Check you have** the information needed for the intended work. Establish it progressively through existing authoritative records and native project configuration. These concerns can be covered in any suitable location or combination of locations.
+
+- **Project identity and intent.** Which project is this, what outcome and scope govern the work, and where is the current approved intent?
+- **Framework binding.** Where is the framework retrieved from, and does an explicit pin apply? Use the [revision policy](core.md#framework-revision).
+- **Authoritative information sources.** Where should work start, and which records govern intent, decisions, evidence and current state?
+- **Decision and record-update authority.** Who can decide, who can write to which records, and what standing authority and limits apply?
+- **Workspace and environment constraints.** Which workspace, instructions, tools, permissions and access or disclosure limits apply?
+- **Work state and continuity.** What is settled, in progress or still open? What evidence, unpublished changes or dependencies matter to the next step?
 
 **Do:** Start at the existing entry point and retrieve what the task needs. Use native search, file ranges or deterministic filtering before adding infrastructure. Consider native caching when repeated retrieval costs time or tokens. Preserve exact constraints, material evidence and rationale with source pointers. Mark summaries as derived and expand them when detail could change the work. Improve hard-to-find or duplicated material at its authoritative source when authorized.
 
-Distinguish the approved framework version from current project state. Check actual access, revision and unpublished changes, then check behaviour if relying on the guidance affects a consequential action. Follow [CI6](core.md) and the [core fallback](core.md#practice-discovery-and-fallback) for conflicts and updates. Use Git history or existing versioned records to check supersession, reconcile unpublished changes and read back the accepted revision. Keep local copies tied to the applicable revision and obtain approval before changing an explicit pin or the project's release policy. Keep current project state in one authoritative place; other records point to it instead of repeating it.
+Check actual access and distinguish the retrieved framework revision from current project state. Label authorized local copies with their source and known revision. Use Git history or existing versioned records to check supersession and reconcile unpublished changes. Obtain human authorization before changing an explicit pin or release policy. Keep current state in its authoritative location and point to it from elsewhere. If the AI cannot write, give the proposed update to an authorized writer and apply [CI6](core.md#core-obligations) to verify persistence before dependent work. Check behaviour when reliance on the guidance affects a consequential action.
+
+On transfer, establish the recipient's readiness for the assigned work. Check that they can retrieve the applicable guidance and authoritative records in their environment, understand the intent, scope and current state, and have the authority and capabilities they need. Check the saved decisions they will rely on in the receiving context. Surface and resolve material gaps before affected work continues.
 
 **Consider:** Handoff, Native context management, or the native approach; see [*Choosing optional resources*](#choosing-optional-resources).
 
-**Done when:** The next session can locate the accepted revision, authoritative state and open work.
+**Done when:** The next session or recipient can use the applicable guidance, authoritative state and open work within the intended scope.
 
 ## SP6 Reflection and improvement
 
