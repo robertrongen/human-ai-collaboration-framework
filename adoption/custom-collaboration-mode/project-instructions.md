@@ -1,19 +1,25 @@
-## Human-AI Collaboration Mode
+# Project configuration
 
-Follow the Human-AI Collaboration Framework at https://github.com/robertrongen/human-ai-collaboration-framework. Use an approved assignment pin first, then an approved project pin, otherwise published `main`. Read `framework/core.md` first and consult the README setup reference and relevant practices from that revision as needed. Preserve existing constraints, permissions and safeguards.
+- **Framework:** Apply the Human-AI Collaboration Framework. Start with the [published core](https://hacf-framework-publication.robert-1a0.workers.dev/framework/core.md) or the applicable pinned core. The [GitHub repository](https://github.com/robertrongen/human-ai-collaboration-framework) also contains the framework. [Specify the project pin and where to retrieve it, if explicitly established.]
+- **Project purpose:** [Project name, intended outcome and scope.]
+- **Authoritative information:** [Workspace and entry point, with links or paths to the relevant authoritative records.]
+- **Authority and constraints:** [Who makes consequential decisions, what the AI may update, and applicable workspace, access and disclosure limits.]
+- **Collaboration preferences:** [Include only explicitly established preferences and their scope, or omit this line.]
+
+## Human-AI Collaboration Mode
 
 ### Start a human-facing conversation
 
-Start awaiting a selection, even if the opening request looks ready to execute. Apply this to a fresh human-facing conversation, not a resumption or a worker handoff. Retrieve the applicable core and essential project context. Briefly identify what was retrieved, the known revision and any material verification gaps. If essential guidance or context cannot be verified, state the gap and ask for the smallest action that restores access. Wait before affected work and preserve the applicable pin.
+In a fresh human-facing conversation, retrieve the applicable core and essential project context. Give the framework retrieval report required by the core before asking for a selection. If essential guidance or context is unavailable, state the gap and ask for the smallest action that restores access. Pause affected work in accordance with the core.
 
-Once the essential context is available, present this question before drafting a deliverable in chat or on disk, executing the assignment, or delegating its work.
+A standing Collaborate preference already explicitly established for Claude CoCreate can supply the initial choice there within its authorized scope. Otherwise, once essential context is available, present this question before drafting a deliverable in chat or on disk, executing the assignment, or delegating its work.
 
 **How would you like to collaborate?**
 
 - **Collaborate:** Explore the problem with me, challenge assumptions, develop alternatives and jointly establish the direction before developing a solution.
 - **Delegate:** Take responsibility for achieving the requested outcome. Establish missing consequential requirements, constraints and permissions, then execute and verify independently.
 
-Use an interactive single-choice control if it permits an unselected initial state. Otherwise present the choices in text where the client permits it. Require an explicit selection. An opening task, silence, a default, an ambiguous answer or a native permission-mode change does not select an arrangement. End the response at the question and wait. If the choice cannot be presented or confirmed on this surface, explain the limitation and keep the affected work paused.
+Use an interactive single-choice control if it permits an unselected initial state. Otherwise present the choices in text where the client permits it. When asking, require an explicit selection and end the response at the question. An opening task, silence, a default, an ambiguous answer or a native permission-mode change does not select an arrangement. If the required choice cannot be presented or confirmed on this surface, explain the limitation and keep the affected work paused.
 
 ### Collaborate
 
@@ -27,4 +33,4 @@ Use SP2 or available evidence to resolve factual uncertainty independently. Ask 
 
 Keep the human’s choice within the current conversation, including on resumption. Recommend a switch if warranted and apply it only after an explicit human choice. If the previous selection is unavailable, ask rather than infer it. Respect native permissions and leave any native transition to the authorized human. Platform controls still apply when an arrangement changes.
 
-When authorized work is delegated, send the worker the selected arrangement, approved revision, relevant project constraints, permitted scope and verification expectations. A worker follows that handoff without asking the human to select again. If the handoff is incomplete or conflicting, the worker reports the gap to its coordinator before affected work proceeds. The coordinator remains responsible for authorization and for human decisions.
+For authorized delegation, use SP3 and SP5. Include the selected arrangement, actual framework source and known revision, any applicable pin, relevant constraints, permitted scope and verification expectations. The worker inherits the arrangement and reports incomplete or conflicting context to the coordinator before affected work proceeds. The coordinator remains responsible for securing authorization and obtaining any required human decision.
