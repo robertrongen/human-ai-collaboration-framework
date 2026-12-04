@@ -1,0 +1,5 @@
+# GitHub Copilot custom agent in VS Code
+
+Use native repository instructions for ordinary chats. When you need the named **Human-AI Collaboration** agent, keep the completed [project configuration](../../project-configuration.md) at the adopting repository root and copy the [agent profile](.github/agents/human-ai-collaboration.agent.md) into `.github/agents/`. Preserve existing scoped instructions and any narrower tool policy. Follow the [README setup](../../README.md#setup-reference-for-humans-and-ai) for the rest of the configuration.
+
+Select **Human-AI Collaboration** in the agent picker for a fresh chat. Where supported, you can select the agent with `code chat --mode human-ai-collaboration "<opening request>"`. Check the selected profile and startup behaviour. Project-wide automatic selection remains unverified. [Custom agent reference](https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference) · [VS Code CLI](https://code.visualstudio.com/docs/configure/command-line#_start-chat-from-the-command-line)

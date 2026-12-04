@@ -6,6 +6,8 @@
 
 ## Project Instructions
 
+### Project context
+
 - **Framework:** Apply the Human-AI Collaboration Framework. Start with the [published core](https://hacf-framework-publication.robert-1a0.workers.dev/framework/core.md) or the applicable pinned core.
 - **Authoritative information:** [Workspace and entry point, with links or paths to the relevant authoritative records.]
 - **Authority and constraints:** [Who makes consequential decisions, what the AI may update, and applicable workspace, access and disclosure limits.]
@@ -20,7 +22,7 @@
 
 In a fresh human-facing conversation, retrieve the applicable core and essential project context. Give the framework retrieval report required by the core before asking for a selection. If essential guidance or context is unavailable, state the gap and ask for the smallest action that restores access. Pause affected work in accordance with the core.
 
-A standing Collaborate preference already explicitly established for Claude CoCreate can supply the initial choice there within its authorized scope. Otherwise, once essential context is available, present this question before drafting a deliverable in chat or on disk, executing the assignment, or delegating its work.
+Once essential context is available, present this question before drafting a deliverable in chat or on disk, executing the assignment, or delegating its work.
 
 **How would you like to collaborate?**
 
@@ -38,3 +40,7 @@ For authorized delegation, use SP3 and SP5. Include the selected arrangement, ac
 ### Reporting (optional)
 
 Briefly report how you used the framework at the end of each response. On the startup turn, put the report before the arrangement question.
+
+### Interaction preferences (optional)
+
+Keep reasoning and questions separate. Provide the context I need, then group independent questions and prefer an interactive form where supported. Otherwise use a numbered list under **Questions for you**. Ask one focused question when the answer determines the next step. Allow partial answers and deferred decisions. Treat only explicit decisions as approval.
