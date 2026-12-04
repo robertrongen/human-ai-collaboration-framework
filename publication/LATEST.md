@@ -2,14 +2,16 @@
 
 The canonical repository owner authorizes publication by manually dispatching
 `publish-latest.yml` on reviewed `main`. Only the first attempt can publish. The
-single job builds from the dispatch SHA, verifies the 13-file snapshot, and
+single job builds from the dispatch SHA, verifies the snapshot, and
 checks that the SHA is still current immediately before deploying that directory
 with pinned Wrangler. The read-only CI workflow runs tests and a Wrangler dry
 run without deployment credentials. The earlier approval, transfer and provider
 implementation remains in Git history.
 
-The 13-file snapshot contains README, LICENSE, the four framework documents,
-their five HTML derivatives, index.html and revision.json. The manifest and
+The snapshot contains README, LICENSE, the four framework documents,
+their five HTML derivatives, the README's five allowlisted PNG illustrations
+and stylesheet, index.html and revision.json. The images and stylesheet load
+from the publication origin and are checked against exact Git source bytes. The manifest and
 HTML identify the canonical source and its full SHA. The workflow adds the
 checked-in `sitemap.xml` as a separate support file after verifying the snapshot.
 After deployment, the job checks the root redirect to `/index.html`, every
