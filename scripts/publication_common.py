@@ -183,6 +183,7 @@ def artifact_specs(paths, sha):
 # remain unchanged. These constants carry no production authorization.
 CURRENT_REPOSITORY = "robertrongen/human-ai-collaboration-framework"
 CURRENT_ORIGIN = f"https://github.com/{CURRENT_REPOSITORY}"
+CURRENT_PUBLIC_ORIGIN = "https://hacf-framework-publication.robert-1a0.workers.dev"
 CURRENT_DOCUMENTS = tuple(sorted(("README.md", "LICENSE", "framework/core.md", "framework/practices.md",
                                   "framework/methodology.md", "framework/resources.md", "project-configuration.md")))
 CURRENT_IMAGES = (
@@ -193,7 +194,7 @@ CURRENT_IMAGES = (
     "assets/hacf.png",
 )
 CURRENT_README_STYLESHEET = "assets/readme.css"
-CURRENT_RENDERER = "publication-v2+markdown-it-py-4.3.0+mdurl-0.1.2+provenance-v1+latest-v2"
+CURRENT_RENDERER = "publication-v2+markdown-it-py-4.3.0+mdurl-0.1.2+provenance-v1+latest-v3"
 
 
 def require_current_origin(repo):

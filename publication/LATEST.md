@@ -13,8 +13,9 @@ framework documents, their six HTML derivatives, the README's five allowlisted
 PNG illustrations and stylesheet, index.html and revision.json. The images and
 stylesheet load from the publication origin and are checked against exact Git
 source bytes. The manifest and HTML identify the canonical source and its full
-SHA. The workflow adds the checked-in `sitemap.xml` as a separate support file
-listing the rendered pages after verifying the snapshot.
+SHA. Each rendered page has its own title, description and canonical URL. The
+workflow adds the checked-in `sitemap.xml` listing those URLs after verifying
+the snapshot.
 After deployment, the job checks the root redirect to `/index.html`, every
 public file, MIME/cache/security headers and missing paths. It
 tries at most three read-only verification passes. A failed or timed-out

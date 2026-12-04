@@ -53,7 +53,8 @@ def headings(text):
     return heading_ids(parser().parse(text))
 
 
-def page(body, title="Local framework retrieval candidate", *, images=False, stylesheet=None):
+def page(body, title="Local framework retrieval candidate", *, images=False, stylesheet=None,
+         search_metadata=None):
     policy = CSP
     head = ""
     if images:
@@ -62,6 +63,10 @@ def page(body, title="Local framework retrieval candidate", *, images=False, sty
         policy += "; style-src 'self'"
         head = ('<meta name="viewport" content="width=device-width, initial-scale=1">'
                 '<link rel="stylesheet" href="' + html.escape(stylesheet, quote=True) + '">')
+    if search_metadata is not None:
+        title, description, canonical = search_metadata
+        head += ('<meta name="description" content="' + html.escape(description, quote=True) + '">'
+                 '<link rel="canonical" href="' + html.escape(canonical, quote=True) + '">')
     return ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
             '<meta http-equiv="Content-Security-Policy" content="' + html.escape(policy, quote=True) +
             '">' + head + '<title>' + html.escape(title) + '</title></head><body>' + body + '</body></html>\n').encode()
@@ -131,7 +136,7 @@ class References:
 
 
 def render(raw, path, documents, read_source=None, repository=None, sha=None,
-           publication_type="local-candidate", *, inline_images=(), stylesheet=None):
+           publication_type="local-candidate", *, inline_images=(), stylesheet=None, search_metadata=None):
     require(publication_type in ("local-candidate", "synthetic-test", "production-candidate",
                                  "synthetic-production-candidate"), "Unknown candidate semantics")
     md = parser()
@@ -212,5 +217,6 @@ def render(raw, path, documents, read_source=None, repository=None, sha=None,
     else:
         body = '<p>LOCAL CANDIDATE — no public release approval.</p>\n'
     body += md.renderer.render(tokens, md.options, {})
-    return page(body, title, images=bool(inline_images), stylesheet=stylesheet), sorted(
+    return page(body, title, images=bool(inline_images), stylesheet=stylesheet,
+                search_metadata=search_metadata), sorted(
         refs.issues, key=lambda x: (x["document"], x["target"], x["reason"]))
