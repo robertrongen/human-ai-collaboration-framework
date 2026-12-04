@@ -6,7 +6,7 @@ import runpy
 import sys
 from urllib.parse import unquote, urlsplit
 
-from publication_common import (CURRENT_IMAGES, CURRENT_PUBLIC_ORIGIN, CURRENT_README_STYLESHEET, CURRENT_REPOSITORY,
+from publication_common import (CURRENT_IMAGES, CURRENT_PUBLIC_ORIGIN, CURRENT_REPOSITORY, CURRENT_STYLESHEET,
                                 current_artifact_specs, digest, git, inventory, read_json, require,
                                 require_current_origin, safe_path, source, validate_current_manifest)
 
@@ -36,9 +36,9 @@ class SnapshotHTML(SafeHTML):
                         "Unexpected canonical URL")
                 self.canonicals += 1
                 return
-            require(self.path == "README.html" and self.in_head and len(attrs) == 2 and
-                    values == {"rel": "stylesheet", "href": CURRENT_README_STYLESHEET},
-                    "Unexpected README stylesheet")
+            stylesheet = posixpath.relpath(CURRENT_STYLESHEET, posixpath.dirname(self.path) or ".")
+            require(self.path != "index.html" and self.in_head and len(attrs) == 2 and
+                    values == {"rel": "stylesheet", "href": stylesheet}, "Unexpected document stylesheet")
             self.stylesheets += 1
             return
         if tag == "img":
@@ -105,9 +105,9 @@ def verify_snapshot(repo, package, expected_source, expected_builder):
             checker.feed(data.decode("utf-8"))
             checker.close()
             checker.check_search_metadata()
+            require(checker.stylesheets == 1, "Document stylesheet inventory mismatch")
             if artifact["path"] == "README.html":
                 require(checker.images == set(CURRENT_IMAGES), "README image inventory mismatch")
-                require(checker.stylesheets == 1, "README stylesheet inventory mismatch")
     index = (root/"index.html").read_bytes()
     require(digest(index) == manifest["index_sha256"], "Latest index checksum mismatch")
     checker = SnapshotHTML("index.html", expected, expected_source)

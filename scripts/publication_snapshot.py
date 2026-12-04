@@ -5,12 +5,13 @@ The trusted caller selects authoritative main. No history or registry is consume
 """
 import html
 from pathlib import Path
+import posixpath
 import re
 import runpy
 import tempfile
 
-from publication_common import (CURRENT_DOCUMENTS, CURRENT_IMAGES, CURRENT_PUBLIC_ORIGIN, CURRENT_README_STYLESHEET,
-    CURRENT_RENDERER, CURRENT_REPOSITORY, current_artifact_specs, digest, encode, git, require,
+from publication_common import (CURRENT_DOCUMENTS, CURRENT_IMAGES, CURRENT_PUBLIC_ORIGIN, CURRENT_RENDERER,
+    CURRENT_REPOSITORY, CURRENT_STYLESHEET, current_artifact_specs, digest, encode, git, require,
     require_current_origin, source)
 from publication_render import page, render
 
@@ -74,7 +75,7 @@ def build_snapshot(repo, source_commit, builder_commit, output):
                 lambda p: source(repo, source_commit, p), CURRENT_REPOSITORY, source_commit,
                 publication_type="production-candidate",
                 inline_images=CURRENT_IMAGES if document == "README.md" else (),
-                stylesheet=CURRENT_README_STYLESHEET if document == "README.md" else None,
+                stylesheet=posixpath.relpath(CURRENT_STYLESHEET, posixpath.dirname(path) or "."),
                 search_metadata=search_metadata(path))
         blobs[path] = data
         manifest["artifacts"].append({"document": document, "path": path, "media_type": media,
