@@ -15,7 +15,7 @@ Use the relevant practice or resource link to retrieve the single entry with its
 
 ## Governance and evidence
 
-The reviewed [Pocock collection](https://github.com/mattpocock/skills/tree/42fac89eb3e81130fc33c611e7c4821b6cd7f52f) was inspected selectively. Identifying a skill in it does not establish licence, compatibility or activation. Evidence for SkillsBench addresses benchmark tasks and particular configurations. It does not establish human collaboration benefit or net savings.
+The [Pocock collection](https://github.com/mattpocock/skills) was inspected selectively at revision `42fac89eb3e81130fc33c611e7c4821b6cd7f52f`. Identifying a skill in it does not establish licence, compatibility or activation. Evidence for SkillsBench addresses benchmark tasks and particular configurations. It does not establish human collaboration benefit or net savings.
 
 ### SP1 Exploration and alignment
 
@@ -35,7 +35,7 @@ Question-led skill. **Candidate.**
 
 - **Use:** Prerequisite answer needed. Ask dependency-ordered questions.
 - **Fallback:** One consequential question at a time and elicit independent judgement first.
-- **Source/version:** [Author description](https://www.aihero.dev/skills-grill-me), v3 also records collection snapshot above
+- **Source/version:** [Author description](https://www.aihero.dev/skills-grill-me), [current grilling skill](https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md), v3 also records collection snapshot above
 - **Licence:** Unknown
 - **Evidence:** Practitioner guidance on asking prerequisite questions first. Dependency ordering can help; full rounds, preset recommendations and exhaustive questioning can overload or anchor. SP1 adapts that idea to the value of the next answer.
 
