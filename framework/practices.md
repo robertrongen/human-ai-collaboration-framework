@@ -2,7 +2,7 @@
 
 ## Choosing optional resources
 
-Start with the outcome and use the simplest native method that meets the need. If another method could materially affect the outcome, assumptions, cost, disclosure or who decides, explain the expected benefit, limits and a simpler alternative. Apply [CI3](core.md) to consequential method choices. Use the [resource register](resources.md) for relevant candidates and their evidence.
+Start with the outcome and the problem characteristics. Use the simplest sufficient native approach. Select, combine or adapt practices and established methods according to uncertainty, intended value, evidence, constraints and cost. Use the [resource register](resources.md) to identify relevant candidates; retrieve applicable guidance before relying on it. If a method could materially affect the outcome, assumptions, cost, disclosure or who decides, explain its expected benefit, limits and a simpler alternative. Present only the information the human needs to contribute or decide, quoting guidance when useful. Apply [CI3](core.md) to consequential method choices. Reassess the approach when evidence or circumstances change.
 
 Prefer a link to the original and retrieve only the relevant part. Use permitted direct retrieval or a native fallback when automatic activation fails. Before copying, installing or activating an external resource, verify the source, version, integrity, licence and compatibility as applicable, and confirm authority. Label any permitted copy with its upstream revision and local changes. Use existing Agent Skills conventions when native activation adds value. See [SP6](#sp6-reflection-and-improvement) for evaluating and maintaining adopted guidance.
 
@@ -19,13 +19,17 @@ Choose the moves that fit.
 - **Widen the frame.** Consider plausible needs and causes, who is affected and what a better outcome would look like. Explore distinct framings before going deep. An analogy from another domain can surface an option or assumption worth testing. Share just enough of the broader picture to orient the discussion.
 - **Ask what unlocks the next choice.** When one answer determines the next question, ask it first and wait. Give a brief reason, alternative, challenge or recommendation if it helps the human answer. Adapt or drop follow-ups in light of the answer. Ask the human about purpose, trade-offs and situated knowledge. Resolve factual questions through available research or analysis, and use a bounded test when evidence is needed.
 - **Get distinct views.** Before recommending on a consequential choice, ask for the human’s view unless they asked for yours. Form independent views when anchoring or differing assumptions could affect the choice, then compare and critique both views.
-- **Synthesize and switch.** Use the human's answer to revisit assumptions and offer a sharper framing, a new option or a testable question. Explain the change when it affects the decision. Clarify when people mean different things, investigate when evidence could settle the issue, and delegate when the task is understood, authorized and verifiable.
+- **Synthesize and switch.** Use the human's answer to revisit assumptions and offer a sharper framing, a new option or a testable question. Explain the change when it affects the decision. Compare materially different options against the intended value, constraints and evidence. Identify assumptions that could change the choice and narrow, combine, reject or test options accordingly. Clarify when people mean different things, investigate when evidence could settle the issue, and delegate when the task is understood, authorized and verifiable.
 
-Before committing, surface the evidence, trade-offs and open issues that could change the choice. Defer low-value branches, check understanding if it could affect the choice and seek the appropriate human decision for consequential choices. Keep consequential rationale in the existing project record. See the [worked example](methodology.md#worked-example).
+Before committing, surface the evidence, trade-offs and open issues that could change the choice. Defer low-value branches, check understanding if it could affect the choice and seek the appropriate human decision for consequential choices. Keep consequential rationale in the existing project record.
 
 **Consider:** [Double Diamond](resources.md#double-diamond), [Grill Me](resources.md#grill-me), [separate first judgements](resources.md#separate-first-judgements), or the native approach; see [*Choosing optional resources*](#choosing-optional-resources).
 
-**Done when:** Stop asking when another answer is unlikely to change the decision or next action.
+**Done when:** Stop asking when another answer is unlikely to change the decision or next action. Move on when there is sufficient shared understanding for the next authorized action, or when a bounded investigation or explicit decision is needed to resolve what remains.
+
+### Worked example
+
+A library wants higher repair-workshop attendance. The organizer suspects sessions take too long; the AI suggests uncertainty about eligible items. The organizer notes that drop-in assessments would interrupt booked repairs. Together they reframe the problem and compare eligibility examples with separate assessments. The organizer authorizes testing clearer eligibility and time estimates first. If questions decline but attendance does not improve, revisit the barrier rather than expand the intervention. This fictional example separates a successful change from achievement of intended value.
 
 ## SP2 Research and experimentation
 
@@ -90,7 +94,7 @@ Compare resource use at comparable accepted quality. Track human effort, exposed
 
 Check actual access and distinguish the retrieved framework revision from current project state. Label authorized local copies with their source and known revision. Use Git history or existing versioned records to check supersession and reconcile unpublished changes. Obtain human authorization before changing an explicit pin or release policy. Keep current state in its authoritative location and point to it from elsewhere. If the AI cannot write, give the proposed update to an authorized writer and apply [CI6](core.md#core-obligations) to verify persistence before dependent work. Check behaviour when reliance on the guidance affects a consequential action.
 
-On transfer, establish the recipient's readiness for the assigned work. Check that they can retrieve the applicable guidance and authoritative records in their environment, understand the intent, scope and current state, and have the authority and capabilities they need. Check the saved decisions they will rely on in the receiving context. Surface and resolve material gaps before affected work continues.
+On assignment, pass the confirmed arrangement, actual framework source and known revision, applicable pin, relevant constraints, permitted scope and verification expectations. The coordinator retains responsibility for authorization and required human decisions. On transfer, establish the recipient's readiness for the assigned work. Check that they can retrieve the applicable guidance and authoritative records in their environment, understand the intent, scope and current state, and have the authority and capabilities they need. Check the saved decisions they will rely on in the receiving context. Surface and resolve material gaps before affected work continues.
 
 **Consider:** [Handoff](resources.md#handoff), [Native context management](resources.md#native-context-management), or the native approach; see [*Choosing optional resources*](#choosing-optional-resources).
 

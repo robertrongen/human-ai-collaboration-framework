@@ -25,7 +25,7 @@ GOOGLE_SITE_VERIFICATION_TAG = (
 SEARCH_DESCRIPTIONS = {
     "index.html": ("Published documents",
                    "Browse the current Human-AI Collaboration Framework publication, including the user guide, "
-                   "project configuration, core instructions, practices, methodology and resources."),
+                   "project configuration, core instructions, practices and resources."),
     "README.html": ("User guide and setup",
                     "Learn how to collaborate with AI using HACF and set up a project in your AI environment "
                     "while preserving human decision authority."),
@@ -35,9 +35,9 @@ SEARCH_DESCRIPTIONS = {
     "framework/core.html": ("Core instructions",
                             "Read the nine HACF obligations for human-AI collaboration, including decision "
                             "authority, revision selection, information governance and assurance."),
-    "framework/methodology.html": ("Collaboration methodology",
-                                   "Learn when to explore together or delegate bounded work, with examples of "
-                                   "human-AI reasoning and decisions in practice."),
+    "framework/methodology.html": ("Collaboration methodology reference",
+                                   "Find the canonical HACF collaboration methodology in the core instructions "
+                                   "and selective practices."),
     "framework/practices.html": ("Selective practices",
                                  "Use HACF practices for exploration, experimentation, delegation, evaluation, "
                                  "project continuity and continuous improvement."),
