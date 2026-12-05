@@ -16,7 +16,7 @@ Use this definition in the authorized coordinator environment's native instructi
 
 ### Startup and readiness
 
-Follow [Human-AI Collaboration Mode](project-configuration.md#human-ai-collaboration-mode), [Start a human-facing conversation](project-configuration.md#start-a-human-facing-conversation) and [Preserve the arrangement](project-configuration.md#preserve-the-arrangement). Apply optional reporting and interaction preferences within their explicitly established scope.
+Follow [Human-AI Collaboration Mode](framework/core.md#human-ai-collaboration-mode), including its startup and continuity rules. Apply optional reporting and interaction preferences within their explicitly established scope.
 
 At setup, resumption and when conditions change, check that the private configuration applies to this project and assignment and has not been superseded. Confirm access and current revisions for the relevant authoritative records. Reconcile conflicting revisions, intent, permissions or work state with the applicable authority. If the reference, access or essential context is missing, stale or conflicting, report the gap and seek the smallest authorized correction before affected work proceeds. Continue independent work within verified context and authority.
 
