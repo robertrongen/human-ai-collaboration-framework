@@ -23,7 +23,7 @@ Choose the moves that fit.
 
 Before committing, surface the evidence, trade-offs and open issues that could change the choice. Defer low-value branches, check understanding if it could affect the choice and seek the appropriate human decision for consequential choices. Keep consequential rationale in the existing project record. See the [worked example](methodology.md#worked-example).
 
-**Consider:** Double Diamond, Grill Me, separate first judgements, or the native approach; see [*Choosing optional resources*](#choosing-optional-resources).
+**Consider:** [Double Diamond](resources.md#double-diamond), [Grill Me](resources.md#grill-me), [separate first judgements](resources.md#separate-first-judgements), or the native approach; see [*Choosing optional resources*](#choosing-optional-resources).
 
 **Done when:** Stop asking when another answer is unlikely to change the decision or next action.
 
@@ -37,7 +37,7 @@ Before committing, surface the evidence, trade-offs and open issues that could c
 
 Keep source pointers and distinguish observations from interpretations. Preserve negative findings and disclose weak, conflicting or inaccessible evidence.
 
-**Consider:** Research skill, Alpha prototypes, or the native approach; see [*Choosing optional resources*](#choosing-optional-resources).
+**Consider:** [Research skill](resources.md#research-skill), [Alpha prototypes](resources.md#alpha-prototypes), or the native approach; see [*Choosing optional resources*](#choosing-optional-resources).
 
 **Done when:** Decision-relevant evidence, source pointers and limits are recorded, or the agreed stopping point is reached.
 
@@ -53,7 +53,7 @@ When effort, complexity or recurring friction becomes disproportionate to the in
 
 Use native permissions or enforced isolation when the risk warrants them. A branch or worktree can separate parallel changes. A security boundary requires an enforceable control. Verify at the level of the claim, using tests, integration checks or observed runtime behaviour as appropriate. Report what was checked and what remains uncertain. [Git worktrees](https://git-scm.com/docs/git-worktree)
 
-**Consider:** To Spec, Spec Kit, or the native approach; see [*Choosing optional resources*](#choosing-optional-resources).
+**Consider:** [To Spec](resources.md#to-spec), [Spec Kit](resources.md#spec-kit), or the native approach; see [*Choosing optional resources*](#choosing-optional-resources).
 
 **Done when:** The result is checked within scope, or a blocker and remaining uncertainty are reported.
 
@@ -67,7 +67,7 @@ Use native permissions or enforced isolation when the risk warrants them. A bran
 
 Compare resource use at comparable accepted quality. Track human effort, exposed AI use, process time and rework, and solution complexity or maintenance separately when they could change the trade-off. Include failed work. Label measurements, estimates and unknowns. Preserve contrary evidence and limitations, and take consequential trade-offs to the decision owner.
 
-**Consider:** Outcome checks, walkthroughs, or the native approach; see [*Choosing optional resources*](#choosing-optional-resources).
+**Consider:** [Outcome checks, user observation and walkthroughs](resources.md#outcome-checks-user-observation-and-walkthroughs), or the native approach; see [*Choosing optional resources*](#choosing-optional-resources).
 
 **Done when:** The claim, evidence, limitations and decision-relevant trade-offs are clear to the owner.
 
@@ -92,7 +92,7 @@ Check actual access and distinguish the retrieved framework revision from curren
 
 On transfer, establish the recipient's readiness for the assigned work. Check that they can retrieve the applicable guidance and authoritative records in their environment, understand the intent, scope and current state, and have the authority and capabilities they need. Check the saved decisions they will rely on in the receiving context. Surface and resolve material gaps before affected work continues.
 
-**Consider:** Handoff, Native context management, or the native approach; see [*Choosing optional resources*](#choosing-optional-resources).
+**Consider:** [Handoff](resources.md#handoff), [Native context management](resources.md#native-context-management), or the native approach; see [*Choosing optional resources*](#choosing-optional-resources).
 
 **Done when:** The next session or recipient can use the applicable guidance, authoritative state and open work within the intended scope.
 
@@ -106,6 +106,6 @@ On transfer, establish the recipient's readiness for the assigned work. Check th
 
 For a material guidance change, protect the evaluator and keep criteria stable. Compare with current or simpler native practice on representative work. Use independent or held-out cases if prior exposure or self-assessment could bias results. Check discovery, application, outcome and total cost separately. Adopt guidance when the evidence justifies its upkeep. Version authorized changes, monitor recurrence or regressions, and retire or revert changes that lose their value. Transfer lessons only when the evidence and receiving context support them and disclosure is permitted. Reuse existing retrospectives and Git history. After adopting a lesson, check it on the next comparable case. For reusable guidance, compare behaviour before and after with a proportionate test.
 
-**Consider:** Retro, Blameless postmortems, or the native approach; see [*Choosing optional resources*](#choosing-optional-resources).
+**Consider:** [Retro](resources.md#retro), [Blameless postmortems](resources.md#blameless-postmortems-and-version-control), or the native approach; see [*Choosing optional resources*](#choosing-optional-resources).
 
 **Done when:** The owner has evidence to retain, revise or retire the change.
