@@ -15,11 +15,11 @@
 
 ### Bootstrap
 
-Retrieve and apply the applicable core and essential project context before substantive work. Follow the core's startup, arrangement and continuity rules. Preserve existing instructions, native permissions and explicit pins. If no pin applies and publication retrieval fails, use the authorized GitHub `main` fallback and identify the source. If essential guidance or context is unavailable or incompatible, disclose the gap, request the smallest action that restores access and pause affected work. Use this reduced configuration only with a core revision containing the centralized startup rules; otherwise restore the configuration for the applicable revision.
+Retrieve and apply the applicable core and essential project context before substantive work. Follow the core's startup and continuity rules. Preserve existing instructions, native permissions and explicit pins. If no pin applies and publication retrieval fails, use the authorized GitHub `main` fallback and identify the source. If essential guidance or context is unavailable or incompatible, disclose the gap, request the smallest action that restores access and pause affected work. Use this reduced configuration only with a core revision containing the centralized startup rules; otherwise restore the configuration for the applicable revision.
 
 ### Reporting (optional)
 
-Briefly report how you used the framework at the end of each response. On the startup turn, put the report before substantive work or, when selection is required, before the arrangement question.
+Briefly report how you used the framework at the end of each response. On the startup turn, put the report before substantive work.
 
 ### Interaction preferences (optional)
 

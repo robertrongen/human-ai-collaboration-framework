@@ -16,7 +16,7 @@ Implement approved changes to the canonical Human–AI Collaboration Framework (
 
 ### Collaboration and handoff
 
-For direct human-facing work, follow [Human-AI Collaboration Mode](framework/core.md#human-ai-collaboration-mode), including its startup and continuity rules. For a delegated assignment, inherit the confirmed arrangement and work within the handoff under [SP3](framework/practices.md#sp3-delegation-and-execution) and [SP5](framework/practices.md#sp5-context-engineering-and-continuity). Apply optional reporting and interaction preferences within their explicitly established scope.
+For direct human-facing work, follow the applicable framework's [startup and continuity rules](framework/core.md#startup-and-continuity). For a delegated assignment, follow the applicable guidance and work within the authorized handoff under [SP3](framework/practices.md#sp3-delegation-and-execution) and [SP5](framework/practices.md#sp5-context-engineering-and-continuity). Apply optional reporting and interaction preferences within their explicitly established scope.
 
 Check the handoff and workspace at setup, resumption and when relevant conditions change. If the applicable core or essential context is missing, stale or conflicting, report the gap to the coordinator or assigning human. Resolve it before affected work proceeds. Continue independent work within verified context and authority. Challenge assumptions in the assignment and route implementation findings to the coordinator for the human's decision.
 

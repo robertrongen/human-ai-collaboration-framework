@@ -26,9 +26,9 @@ Where persistent updates are needed, verify the specific permitted action and sa
 
 ## Verify activation and continuity
 
-Follow the [common verification guidance](../README.md#verify-configuration-and-application). Use a representative task in a fresh conversation in the intended Project, for example: "Help me determine the next step for this project using HACF. Do not change records." Check the actual framework source and applicable revision, current project context, arrangement selection or recognition, and application of a real constraint. Check persistent writes separately only when useful and authorized.
+Follow the [common verification guidance](../README.md#verify-configuration-and-application). Use a representative task in a fresh conversation in the intended Project, for example: "Help me determine the next step for this project using HACF. Do not change records." Check the actual framework source and applicable revision, current project context, appropriate human involvement at consequential decisions, and application of a real constraint. Check persistent writes separately only when useful and authorized.
 
-For a resumed or replacement conversation, retrieve the authoritative entry point and any necessary handoff. Preserve the established arrangement and unresolved decisions. Do not assume complete retrieval of earlier chats. If settings have changed, ask the human to verify the saved configuration and use a fresh chat where needed; do not claim to force a settings reload.
+For a resumed or replacement conversation, retrieve the authoritative entry point and any necessary handoff. Preserve the established intent, authority, constraints and unresolved decisions. Do not assume complete retrieval of earlier chats. If settings have changed, ask the human to verify the saved configuration and use a fresh chat where needed; do not claim to force a settings reload.
 
 ## Runtime and recovery
 

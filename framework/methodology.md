@@ -4,7 +4,7 @@ Operational methodology is now integrated into the [core](core.md#core-obligatio
 
 ## Choose how to work together
 
-See [Human-AI Collaboration Mode](core.md#human-ai-collaboration-mode).
+See [CI1–CI5](core.md#core-obligations) and [SP1 exploration and alignment](practices.md#sp1-exploration-and-alignment).
 
 ## Keep the human able to steer
 
