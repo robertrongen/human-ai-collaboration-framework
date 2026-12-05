@@ -20,7 +20,7 @@ If web access is restricted, provide the applicable core, this README and [proje
 
 ## How to collaborate
 
-Choose **Collaborate** when you want to explore a problem, challenge assumptions and establish direction together. Choose **Delegate** when the outcome and constraints are clear enough for the AI to execute and verify bounded work. You can explicitly switch arrangements as the work changes. Your authority over consequential decisions and project records applies in either arrangement. The [methodology](framework/methodology.md) shows how the arrangements work in practice.
+Choose **Collaborate** when you want to explore a problem, challenge assumptions and establish direction together. Choose **Delegate** when the outcome and constraints are clear enough for the AI to execute and verify bounded work. You can explicitly choose an arrangement in your opening message or establish a standing preference with a defined scope. Otherwise the AI asks you to choose. You can explicitly switch arrangements as the work changes. Your authority over consequential decisions and project records applies in either arrangement. The [methodology](framework/methodology.md) explains how to select adaptive techniques within either arrangement.
 
 ![Collaborate uses dialogue to explore ideas and compare trade-offs. Delegate assigns a defined outcome and lets the AI work independently within agreed boundaries and report the result. Switch arrangements explicitly when needed.](assets/collaboration-arrangements.png)
 
@@ -89,7 +89,7 @@ Merge **Project Instructions** into the effective native entry point and preserv
 
 ### Verify configuration and application
 
-Open a fresh conversation in the intended client. Check that the AI can retrieve the project purpose and effective instructions, then check its framework retrieval report and startup choice. Use a representative task to see whether the AI applies a real project constraint. Where authorized and useful, test a reversible record update and read back the saved result.
+Open a fresh conversation in the intended client. Check that the AI can retrieve the project purpose and effective instructions, then check its framework retrieval report and that it recognizes an applicable explicit arrangement choice or asks for one when needed. Use a representative task to see whether the AI applies a real project constraint. Where authorized and useful, test a reversible record update and read back the saved result.
 
 Expand verification when reliance warrants it. For example, check a resumed conversation, an explicit switch, a worker handoff or recovery from missing essential guidance in a disposable project. Check native permissions separately wherever enforcement matters. Report what you observed, the client version, what remains unverified and any interventions. Recheck affected capabilities when the framework revision or environment changes.
 
