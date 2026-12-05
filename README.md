@@ -6,17 +6,17 @@ The Human–AI Collaboration Framework (HACF) combines human experience and judg
 
 ## Quick start
 
-Paste this prompt into your AI environment to set up a project.
+Paste this prompt into the AI environment in which you want to establish or configure your project.
 
 > Help me establish a project using the Human-AI Collaboration Framework (HACF).
 >
 > Start with the published core at <https://hacf-framework-publication.robert-1a0.workers.dev/framework/core.md>.
 >
-> Retrieve the [framework README](https://hacf-framework-publication.robert-1a0.workers.dev/README.html) and follow its project initialization procedure.
+> Retrieve the [framework README](https://hacf-framework-publication.robert-1a0.workers.dev/README.html) and project configuration template. Identify your current collaboration environment and retrieve the applicable platform-specific adoption guidance linked from the README.
 >
-> Help me configure the project using the native capabilities of my AI environment before starting substantive project work.
+> Follow the project initialization procedure using the native capabilities of this environment. Preserve existing project information, instructions and permissions. Ask only for essential missing information and complete essential setup before starting substantive project work.
 
-If web access is restricted, provide the applicable core, this README and [project-configuration.md](project-configuration.md) through an authorized existing source or as supplied files.
+If web access is restricted, provide the applicable core, this README, [project-configuration.md](project-configuration.md) and any needed platform-specific adoption guidance through an authorized existing source or as supplied files.
 
 ## How to collaborate
 
@@ -51,7 +51,7 @@ Start by identifying the client and version, workspace, effective instructions a
 
 When asked to establish a project using HACF:
 
-1. **Retrieve the setup material.** Get the applicable core, this README and [project-configuration.md](project-configuration.md). Follow the [revision policy](framework/core.md#framework-revision) and identify the environment and its available native configuration features. If web retrieval is unavailable, use an authorized existing source, such as a synchronized workspace copy, or ask for the necessary files. Report the retrieved source, known revision and any gaps briefly.
+1. **Retrieve the setup material.** Get the applicable core, this README and [project-configuration.md](project-configuration.md). Follow the [revision policy](framework/core.md#framework-revision). Identify the actual environment and available capabilities, then retrieve relevant adoption guidance linked in [Install in your environment](#install-in-your-environment) from the applicable revision. Distinguish general platform setup from optional adapters. Where no supplement covers the environment, use this common procedure and relevant native documentation; do not assume unavailable capabilities. If web retrieval is unavailable, use an authorized existing source or ask for the necessary files. Report the retrieved source, known revision and any gaps briefly.
 2. **Collect the setup inputs.** Reuse known information and gather the remaining inputs in one compact interactive form where supported, or one short set of questions otherwise.
 
    - Project name and a short description of its purpose.
@@ -61,7 +61,7 @@ When asked to establish a project using HACF:
 
    Leave optional inputs blank when unspecified. Defer detailed requirements, scope, arrangement selection and update permissions unless essential to setup. A storage preference grants no authority to create or update records.
 3. **Prepare the configuration.** Produce ready-to-copy content from [project-configuration.md](project-configuration.md). Preserve its bootstrap instructions, adapt the project-specific and optional sections, and map the output to the [native fields](#install-in-your-environment). Make the purpose available to the AI through instructions or accessible project knowledge when a native description is outside its context.
-4. **Guide installation.** Give concise steps for creating or reusing the project, installing the configuration and making the relevant information accessible. Preserve existing instructions, information and permissions. Reuse existing records and native capabilities. Leave unneeded records, tools and infrastructure out of the setup.
+4. **Install or guide installation.** Carry out native setup actions only where capabilities and authorization are established; otherwise give the human exact steps. Preserve existing instructions, information and permissions. Reuse existing records and native capabilities. Keep setup guidance separate from the installed runtime configuration unless needed by a runtime adapter or for recovery. Leave unneeded records, tools and infrastructure out of the setup.
 5. **Hand off to project startup.** Ask the human to open a fresh project conversation to verify activation and establish the collaboration arrangement through the applicable core's startup instructions. Apply the framework's existing safeguards to unresolved context, permissions and consequential decisions during the subsequent collaboration.
 
 ### Complete the configuration
@@ -79,7 +79,7 @@ Merge **Project Instructions** into the effective native entry point and preserv
 
 | Environment | Native entry point and supplementary material |
 | --- | --- |
-| ChatGPT Projects | Use the project name, **Project settings → Instructions** and authorized project sources. [Projects in ChatGPT](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) |
+| ChatGPT Projects | Use the project name, **Project settings → Instructions** and authorized project sources. [ChatGPT Projects adoption guide](adoption/chatgpt-projects.md) · [Projects in ChatGPT](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) |
 | Claude Projects | Prepare separate content for the project name, description and instructions, and use project knowledge for authorized sources. In classic Projects, Claude cannot read the name or description in conversation, so include the purpose in the instructions or accessible project knowledge. [Claude project setup](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects) |
 | Claude CoCreate | Use native project configuration. A previously established standing Collaborate preference has [its own scoped instructions](adoption/claude-cocreate.md). |
 | Microsoft 365 Copilot | Use a Notebook's custom instructions and authorized references where available. For an applicable declarative agent, use its instructions and knowledge sources. With web access restricted, use supported files or an authorized OneDrive or SharePoint source where permitted. [Copilot Notebooks](https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-microsoft-365-copilot-notebooks) · [Agent Builder](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agent-builder-build-agents) |
