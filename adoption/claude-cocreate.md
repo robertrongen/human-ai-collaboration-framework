@@ -1,5 +1,3 @@
-# Claude CoCreate standing Collaborate preference
+# Claude CoCreate configuration
 
-Use the general [startup instructions](../framework/core.md#start-a-human-facing-conversation). The following scoped configuration is available for a Claude CoCreate project where the human has already explicitly established a standing Collaborate preference. Include it in the installed project instructions; it does not broaden the scope of any existing preference or override the general startup safeguards.
-
-> In this Claude CoCreate project, recognize the explicitly established standing Collaborate preference within its authorized scope, unless the human explicitly chooses another arrangement in the opening message. Retrieve and report the applicable framework and essential project context as usual. Ask for an explicit selection when no unambiguous choice applies. An arrangement switch still requires the human's explicit choice, and all authorization and native permission rules still apply.
+Use the [common setup guidance](../README.md#install-in-your-environment) for current framework revisions. No separate collaboration-mode preference is needed. When reconciling existing project instructions, preserve project-specific preferences, authority and native permissions. For an explicitly pinned older framework revision, use its matching adoption guidance and retain any applicable approved preferences.

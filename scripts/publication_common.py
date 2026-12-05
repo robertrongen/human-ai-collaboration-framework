@@ -187,10 +187,7 @@ CURRENT_PUBLIC_ORIGIN = "https://hacf-framework-publication.robert-1a0.workers.d
 CURRENT_DOCUMENTS = tuple(sorted(("README.md", "LICENSE", "framework/core.md", "framework/practices.md",
                                   "framework/methodology.md", "framework/resources.md", "project-configuration.md")))
 CURRENT_IMAGES = (
-    "assets/collaboration-arrangements.png",
     "assets/document-structure.png",
-    "assets/framework-implementation.png",
-    "assets/getting-started-with-hacf.png",
     "assets/hacf.png",
 )
 CURRENT_STYLESHEET = "assets/readme.css"

@@ -12,7 +12,7 @@ implementation remains in Git history.
 
 The snapshot contains README, LICENSE, the project configuration, the four
 framework documents, their six styled HTML derivatives, a shared stylesheet,
-the README's five allowlisted PNG illustrations, index.html and revision.json.
+the README's two allowlisted PNG illustrations, index.html and revision.json.
 The images and stylesheet load from the publication origin and are checked against exact Git
 source bytes. The manifest and HTML identify the canonical source and its full
 SHA. Each rendered page has its own title, description and canonical URL. The
