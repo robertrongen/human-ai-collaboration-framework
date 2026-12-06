@@ -1,6 +1,6 @@
 # Claude Code adoption
 
-Use the [common initialization procedure](../../README.md#ai-assisted-project-initialization) and [project configuration template](../../project-configuration.md). The applicable core governs collaboration. This supplement focuses on interactive local Claude Code sessions; check the actual client and execution environment for cloud, headless and other sessions.
+This optional setup and recovery supplement can be consulted when the [Quick Start](../../README.md#quick-start) needs platform-specific support. The [common setup reference](../../README.md#ai-assisted-project-initialization) and [project configuration template](../../project-configuration.md) are optional aids. The applicable core governs collaboration. This supplement focuses on interactive local Claude Code sessions; check the actual client and execution environment for cloud, headless and other sessions.
 
 ## Identify and configure the environment
 

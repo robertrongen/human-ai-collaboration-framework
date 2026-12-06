@@ -1,6 +1,6 @@
 # Claude Projects adoption
 
-Use the [common initialization procedure](../README.md#ai-assisted-project-initialization) and [project configuration template](../project-configuration.md). The applicable core governs collaboration. This supplement covers classic Claude Projects and newer coordinator-based project experiences when available.
+This optional setup and recovery supplement can be consulted when the [Quick Start](../README.md#quick-start) needs platform-specific support. The [common setup reference](../README.md#ai-assisted-project-initialization) and [project configuration template](../project-configuration.md) are optional aids. The applicable core governs collaboration. This supplement covers classic Claude Projects and newer coordinator-based project experiences when available.
 
 ## Identify the environment
 

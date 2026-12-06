@@ -1,6 +1,6 @@
 # Codex adoption
 
-Use the [common initialization procedure](../README.md#ai-assisted-project-initialization) and [project configuration template](../project-configuration.md). The applicable core governs collaboration. This supplement focuses on Codex in a local repository, including the CLI and IDE extension; check the actual execution environment for other clients.
+This optional setup and recovery supplement can be consulted when the [Quick Start](../README.md#quick-start) needs platform-specific support. The [common setup reference](../README.md#ai-assisted-project-initialization) and [project configuration template](../project-configuration.md) are optional aids. The applicable core governs collaboration. This supplement focuses on Codex in a local repository, including the CLI and IDE extension; check the actual execution environment for other clients.
 
 ## Identify and configure the environment
 

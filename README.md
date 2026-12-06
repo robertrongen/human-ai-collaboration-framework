@@ -8,15 +8,17 @@ The Human–AI Collaboration Framework (HACF) combines human experience and judg
 
 Paste this prompt into the AI environment in which you want to establish or configure your project.
 
-> Help me establish a project using the Human-AI Collaboration Framework (HACF).
+> Help me establish or reuse a persistent project configuration using the Human-AI Collaboration Framework (HACF).
 >
-> Start with the published core at <https://hacf-framework-publication.robert-1a0.workers.dev/framework/core.md>.
+> Retrieve and apply the applicable framework core, starting with <https://hacf-framework-publication.robert-1a0.workers.dev/framework/core.md> unless a compatible core has already been supplied. Preserve explicit revision pins.
 >
-> Retrieve the [framework README](https://hacf-framework-publication.robert-1a0.workers.dev/README.html) and project configuration template. Identify your current collaboration environment and retrieve the applicable platform-specific adoption guidance linked from the README.
+> If no pin applies and the publication cannot provide applicable guidance, use the authorized GitHub main fallback: <https://github.com/robertrongen/human-ai-collaboration-framework/blob/main/framework/core.md>. Report the source, known revision and material gaps. Do not silently mix incompatible revisions. If essential guidance remains unavailable, identify the smallest action needed to restore access and pause affected work.
 >
-> Follow the project initialization procedure using the native capabilities of this environment. Preserve existing project information, instructions and permissions. Ask only for essential missing information and complete essential setup before starting substantive project work.
+> Identify the current collaboration environment and establish essential project context with me. Use native capabilities to persist the instructions needed to apply HACF and recover project context in subsequent conversations or assignments. Preserve existing project information, instructions, responsibilities and permissions; reconcile incompatible instructions with me.
+>
+> Install the configuration where authorized, or provide ready-to-copy instructions for manual installation. Verify activation before substantive project work. Consult additional framework and platform guidance only when needed. Optional setup references are available at <https://github.com/robertrongen/human-ai-collaboration-framework>.
 
-If web access is restricted, provide the applicable core, this README, [project-configuration.md](project-configuration.md) and any needed platform-specific adoption guidance through an authorized existing source or as supplied files.
+If web access is restricted, supply the applicable core through an authorized source or as a revision-labelled file and provide additional guidance only as needed. Do not bypass native access restrictions.
 
 ## How to collaborate
 
@@ -25,7 +27,7 @@ Work together to establish intent, explore alternatives and make consequential d
 ## Getting started
 
 1. **Understand.** Read the purpose and collaboration guidance above, then choose a real project.
-2. **Configure.** Complete [project-configuration.md](project-configuration.md) using the [setup reference](#setup-reference-for-humans-and-ai) and the project's existing records.
+2. **Configure.** Establish the essential project context and persistent instructions with the AI. Consult the optional [project configuration template](project-configuration.md) and [setup reference](#setup-reference-for-humans-and-ai) when helpful.
 3. **Apply.** Install the configuration in the platform and make the applicable framework guidance and project records accessible under the project's permissions.
 4. **Collaborate.** Open a fresh conversation, [check startup readiness](#verify-configuration-and-application), and begin working together within the established intent and authority.
 
@@ -33,7 +35,7 @@ Use [Quick start](#quick-start) for AI-assisted setup.
 
 ## Documentation structure
 
-This README is the general user guide. Use [project-configuration.md](project-configuration.md) for your project instructions, [the core](framework/core.md) and [practices](framework/practices.md) for canonical guidance, and the [platform supplements](#install-in-your-environment) for platform-specific setup. The [Project Information Contract](framework/practices.md#project-information-contract) describes the information to establish progressively using existing authoritative records.
+This README is the general user guide. The core and the universal Quick Start are sufficient starting material for AI-assisted initialization when accessible; the AI establishes project-specific information with the human. The [core](framework/core.md) governs collaboration, and [practices](framework/practices.md) are retrieved as applicable. The [project configuration template](project-configuration.md), setup reference below and [platform supplements](#install-in-your-environment) are optional setup and recovery aids, not required initialization inputs. The [Project Information Contract](framework/practices.md#project-information-contract) describes the information to establish progressively using existing authoritative records.
 
 ![Documentation structure: the README explains adoption and use, project-configuration.md is the copy-ready configuration, framework contains canonical guidance, and adoption contains platform supplements.](assets/document-structure.png)
 
@@ -43,33 +45,28 @@ Start by identifying the client and version, workspace, effective instructions a
 
 ### AI-assisted project initialization
 
-When asked to establish a project using HACF:
+Use this reference when the Quick Start needs additional setup guidance. Follow the [revision policy](framework/core.md#framework-revision). Start with the applicable core and essential project context; do not require this README, a template, platform guide or adapter as an additional input by default.
 
-1. **Retrieve the setup material.** Get the applicable core, this README and [project-configuration.md](project-configuration.md). Follow the [revision policy](framework/core.md#framework-revision). Identify the actual environment and available capabilities, then retrieve relevant adoption guidance linked in [Install in your environment](#install-in-your-environment) from the applicable revision. Distinguish general platform setup from optional adapters. Where no supplement covers the environment, use this common procedure and relevant native documentation; do not assume unavailable capabilities. If web retrieval is unavailable, use an authorized existing source or ask for the necessary files. Report the retrieved source, known revision and any gaps briefly.
-2. **Collect the setup inputs.** Reuse known information and gather the remaining inputs in one compact interactive form where supported, or one short set of questions otherwise.
-
-   - Project name and a short description of its purpose.
-   - Preferred location for authoritative project records and an existing workspace reference, if applicable.
-   - Whether to include optional framework reporting.
-   - Standard or customized interaction preferences.
-
-   Leave optional inputs blank when unspecified. Defer detailed requirements, scope and update permissions unless essential to setup. A storage preference grants no authority to create or update records.
-3. **Prepare the configuration.** Produce ready-to-copy content from [project-configuration.md](project-configuration.md). Preserve its bootstrap instructions, adapt the project-specific and optional sections, and map the output to the [native fields](#install-in-your-environment). Make the purpose available to the AI through instructions or accessible project knowledge when a native description is outside its context.
-4. **Install or guide installation.** Carry out native setup actions only where capabilities and authorization are established; otherwise give the human exact steps. Preserve existing instructions, information and permissions. Reuse existing records and native capabilities. Keep setup guidance separate from the installed runtime configuration unless needed by a runtime adapter or for recovery. Leave unneeded records, tools and infrastructure out of the setup.
-5. **Hand off to project startup.** Ask the human to open a fresh project conversation to verify activation and begin collaboration through the applicable core's startup instructions. Apply the framework's existing safeguards to unresolved context, permissions and consequential decisions during the subsequent collaboration.
+1. **Identify the environment.** Establish the actual client, effective instructions, native capabilities and applicable permissions. Consult relevant setup references, official platform documentation or adapters selectively if needed. Reconcile stale or incompatible guidance before relying on it; missing revision metadata alone is not a blocker for unpinned compatible guidance. Report the retrieved source, known revision and material gaps.
+2. **Establish essential information.** Reuse existing project purpose, records, authority and constraints. Ask only for missing information necessary for the next step. Establish scope, record locations, update authority and work state progressively under [CI6](framework/core.md#core-obligations) and the [Project Information Contract](framework/practices.md#project-information-contract). Establish the necessary authority before acting; a storage preference grants no write permission. Reporting and interaction preferences are optional.
+3. **Prepare the persistent configuration.** Include a retrievable applicable core source or authorized revision-labelled copy, applicable pin or release policy and fallback, and enough project-specific instructions or references to recover essential context and authority. Reconcile existing instructions, role boundaries and native permissions. Use the optional [project configuration template](project-configuration.md) only if helpful. Keep configuration concise; do not introduce a separate file if native fields or existing files suffice.
+4. **Install or guide installation.** Carry out native setup actions only where capabilities and authorization are established; otherwise give the human exact steps and ready-to-copy content. Keep setup guidance separate from runtime instructions. Preserve private information within its authorized location.
+5. **Verify activation.** Check saved configuration and effective instructions in a fresh conversation or session when needed. Apply the core's startup rules and [verification guidance below](#verify-configuration-and-application). If essential guidance, context or native controls cannot be established, disclose the gap and pause affected work.
 
 ### Complete the configuration
 
+The optional template below is one way to express the necessary information; native fields, existing instruction files and authorized record references can suffice. Adapt it rather than requiring a separate file or repeating authoritative information.
+
 - **[Project Purpose](project-configuration.md#project-purpose).** Fill in the project name and intended outcome. Include scope already established. Use a separate native purpose field where available and ensure the AI can retrieve the purpose.
 - **[Project context](project-configuration.md#project-context)** in **Project Instructions**. Set **Framework** to the applicable source under the [revision policy](framework/core.md#framework-revision). Keep research and assignment pins with the work they govern. For **Authoritative information**, use known workspace and record locations. For **Authority and constraints**, retain established decision and update authority and applicable workspace, access and disclosure limits. Leave missing details for collaboration when they are not needed for setup. Include **Collaboration preferences** only within their explicitly established scope.
-- **Bootstrap** retrieves and applies the applicable core, including its [startup and continuity rules](framework/core.md#startup-and-continuity). Use the reduced configuration only with a revision containing those rules. For older explicit pins, retain the matching configuration. Reconcile existing installed instructions with the applicable revision and preserve permissions and project-specific constraints; do not migrate pins or replace installed instructions automatically.
+- **Bootstrap** retrieves and applies the applicable core, including its [startup and continuity rules](framework/core.md#startup-and-continuity). Use the current template with the continuous-collaboration startup rules, which do not require an initial arrangement choice. For older explicit pins, retain the matching configuration. If retrieved guidance is known stale or incompatible, reconcile the source under the revision policy rather than silently mixing revisions. Reconcile existing installed instructions with the applicable revision and preserve permissions and project-specific constraints; do not migrate pins or replace installed instructions automatically.
 - **[Reporting (optional)](project-configuration.md#reporting-optional)** adds a framework summary to responses. **[Interaction preferences (optional)](project-configuration.md#interaction-preferences-optional)** sets a format for questions. Include either paragraph only when you want that behaviour.
 
 Reuse existing authoritative records and establish information as the work needs it. If a needed record is missing, propose the smallest addition within the project's authority. Use an authorized connection or a permitted copy of the guidance. Agree on update authority separately from technical access. Where direct writes are unavailable, an authorized person can save the proposed update, then inspect and confirm the saved authoritative content under [CI6](framework/core.md#core-obligations).
 
 ### Install in your environment
 
-Merge **Project Instructions** into the effective native entry point and preserve existing rules and permissions. Place **Project Purpose** and other project information in native fields or existing records where appropriate. Use supplementary materials only when the project needs the platform-specific capability.
+Install the necessary project instructions in the effective native entry point and preserve existing rules, role boundaries and permissions. Place project purpose and other information in native fields or existing records where appropriate. The table and supplements below are optional references; select only what the actual environment needs.
 
 | Environment | Native entry point and supplementary material |
 | --- | --- |
@@ -83,7 +80,7 @@ Merge **Project Instructions** into the effective native entry point and preserv
 
 ### Verify configuration and application
 
-Open a fresh conversation in the intended client. Check that the AI can retrieve the project purpose and effective instructions and report framework retrieval. Use a representative task to check that it applies a real project constraint, seeks human input before dependent work on unresolved consequential choices, and executes understood, authorized work without redundant confirmation. Where authorized and useful, test a reversible record update and read back the saved result.
+Open a fresh conversation in the intended client. Confirm that the saved configuration makes the applicable core, project purpose, effective instructions and essential context accessible. Distinguish source retrieval and instruction inclusion from observed application; check for incompatible or superseded guidance and conflicting roles. Use real work that actually exercises an unresolved consequential choice and a separate understood, authorized task to observe focused human input before dependent work and independent execution without redundant confirmation. Check required native controls and record access separately; where authorized and useful, test a reversible record update and read back the saved result.
 
 Expand verification when reliance warrants it. For example, check a resumed conversation, a worker handoff or recovery from missing essential guidance in a disposable project. Check native permissions separately wherever enforcement matters. Report what you observed, the client version, what remains unverified and any interventions. Recheck affected capabilities when the framework revision or environment changes.
 

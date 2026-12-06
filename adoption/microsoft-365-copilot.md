@@ -1,6 +1,6 @@
 # Microsoft 365 Copilot adoption
 
-Use the [common initialization procedure](../README.md#ai-assisted-project-initialization) and [project configuration template](../project-configuration.md). The applicable core governs collaboration. This supplement covers Microsoft 365 Copilot Notebooks and, where needed, declarative agents in Agent Builder. It does not require Copilot Studio or a new integration.
+This optional setup and recovery supplement can be consulted when the [Quick Start](../README.md#quick-start) needs platform-specific support. The [common setup reference](../README.md#ai-assisted-project-initialization) and [project configuration template](../project-configuration.md) are optional aids. The applicable core governs collaboration. This supplement covers Microsoft 365 Copilot Notebooks and, where needed, declarative agents in Agent Builder. It does not require Copilot Studio or a new integration.
 
 ## Identify and configure the environment
 
