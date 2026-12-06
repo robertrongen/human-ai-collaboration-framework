@@ -1,6 +1,6 @@
 # ChatGPT Projects adoption
 
-Use the [common initialization procedure](../README.md#ai-assisted-project-initialization) and [project configuration template](../project-configuration.md). This supplement describes native implementation in ChatGPT Projects; the applicable core governs collaboration.
+This optional setup and recovery supplement can be consulted when the [Quick Start](../README.md#quick-start) needs platform-specific support. The [common setup reference](../README.md#ai-assisted-project-initialization) and [project configuration template](../project-configuration.md) are optional aids. This supplement describes native implementation in ChatGPT Projects; the applicable core governs collaboration.
 
 ## Identify the environment
 
