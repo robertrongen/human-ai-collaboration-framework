@@ -79,7 +79,7 @@ Merge **Project Instructions** into the effective native entry point and preserv
 | Microsoft 365 Copilot | Use a Notebook's custom instructions and authorized references where available. For an applicable declarative agent, use its instructions and knowledge sources. With web access restricted, use supported files or an authorized OneDrive or SharePoint source where permitted. [Copilot Notebooks](https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-microsoft-365-copilot-notebooks) · [Agent Builder](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agent-builder-build-agents) |
 | Codex | Merge into the effective `AGENTS.md` or active project override. [Codex adoption guide](adoption/codex.md) · [Project instructions](https://learn.chatgpt.com/docs/agent-configuration/agents-md) |
 | Claude Code | Use the project's `CLAUDE.md` and preserve existing imports. Use the [startup adapter](adoption/claude-code/README.md) if the project needs the named agent and Plan default. |
-| GitHub Copilot | Use the repository instructions supported by the client, such as `AGENTS.md` or `.github/copilot-instructions.md`. Use the [VS Code custom agent](adoption/github-copilot/README.md) if the named profile is needed. [Support matrix](https://docs.github.com/en/copilot/reference/custom-instructions-support) |
+| GitHub Copilot | Use the repository instructions supported by the client, such as `AGENTS.md` or `.github/copilot-instructions.md`. See the [GitHub Copilot / VS Code adoption guide](adoption/github-copilot/README.md), including the optional named agent profile. [Support matrix](https://docs.github.com/en/copilot/reference/custom-instructions-support) |
 
 ### Verify configuration and application
 
