@@ -1,14 +1,6 @@
-# Claude Code adoption
+# Claude Code optional startup adapter
 
-This optional setup and recovery supplement can be consulted when the [Quick Start](../../README.md#quick-start) needs platform-specific support. The [common setup reference](../../README.md#ai-assisted-project-initialization) and [project configuration template](../../project-configuration.md) are optional aids. The applicable core governs collaboration. This supplement focuses on interactive local Claude Code sessions; check the actual client and execution environment for cloud, headless and other sessions.
-
-## Identify and configure the environment
-
-Check the client, version, account, working directory, repository, effective instructions, settings sources and permitted tools. Merge the completed HACF configuration into existing project instructions. Preserve managed, user-level, local and scoped rules; do not install project-specific guidance globally.
-
-Use `CLAUDE.md` and its supported imports or shared repository instructions where available. Recent Claude Code versions can read `AGENTS.md` directly under certain configurations; check the actual version, Project instructions setting and effective files. By default in supported versions, a project-level `CLAUDE.md` or `CLAUDE.local.md` can prevent automatic `AGENTS.md` discovery. An explicit `@AGENTS.md` import remains an option when appropriate. Avoid duplicating instructions and reconcile role conflicts when using shared files. See [instruction discovery and memory](https://code.claude.com/docs/en/memory).
-
-Retrieve the applicable framework under the [revision policy](../../framework/core.md#framework-revision). Use authorized retrieval or a compatible revision-labelled local copy when needed. Distinguish published, checked-out and candidate revisions. Reuse existing authoritative records; auto memory and session history do not replace them.
+Ordinary HACF adoption uses native instructions and the [Quick Start](../../README.md#quick-start). This adapter is optional; use it only when a named startup agent and Plan default are useful in the actual environment.
 
 ## Optional startup adapter
 
@@ -26,16 +18,6 @@ In a fresh session, confirm `@human-ai-collaboration`, the effective permission 
 
 The named agent and Plan default are optional startup aids, not required for ordinary HACF use. Check actual agent and settings discovery; `/status` and `/memory` can help where supported. Preserve managed policies and review local, user and command-line overrides. Do not equate Plan mode or a prompt requesting read-only work with an enforceable security boundary; check applicable tool, sandbox, connector and hook controls separately. See [permissions](https://code.claude.com/docs/en/permissions).
 
-## Connect authoritative information
+## Verify activation
 
-Reuse authorized local or remote sources. Verify the connected account, available MCP tools and specific read or write actions, not merely the server name. Connector availability can differ by client, login method, configuration and organization policy. See [MCP configuration](https://code.claude.com/docs/en/mcp).
-
-For Google Drive or other remote records, distinguish retrieval, creating new files and editing existing authoritative documents. Do not assume a Drive connector can edit an existing document. Where direct updates are unavailable, use an authorized human writer and verify saved content under [CI6](../../framework/core.md#core-obligations). Keep credentials and private record references out of shared repositories unless disclosure is authorized.
-
-## Execution, continuity and verification
-
-Establish bounded outcomes, applicable instructions, permitted actions, verification, retry limit and stopping point under [SP3](../../framework/practices.md#sp3-delegation-and-execution). Check repository state before editing. Preserve existing work and separate implementation, commit, push, merge and release authority. Use subagents or other sessions only when useful and authorized; verify their actual context, scope and permissions.
-
-On resumption or transfer, retrieve the authoritative entry point and any necessary handoff under [SP5](../../framework/practices.md#sp5-context-engineering-and-continuity). Preserve decisions, applicable revision, repository state and open checks. Inspect actual workspace state after interruption rather than resetting or blindly retrying.
-
-Follow the [common verification guidance](../../README.md#verify-configuration-and-application). In a fresh session, verify the loaded instructions and framework revision, and use a representative read-only planning request with a real project constraint. Check focused human input before consequential dependent work and bounded execution when authorized. Verify the adapter and permission mode separately if used. Report observed behaviour and gaps; keep this supplement as setup and recovery material.
+Follow the [common verification guidance](../../README.md#verify-configuration-and-application). Check the selected agent, loaded instructions, applicable framework revision and effective native permission mode in a fresh session. The adapter does not establish enforceable access restrictions or sustained application.
