@@ -10,9 +10,9 @@ Use this definition in the authorized coordinator environment's native instructi
 
 ### Project context
 
-- **Framework.** Apply [the published core](https://hacf-framework-publication.robert-1a0.workers.dev/framework/core.md) and relevant practices under the [framework revision policy](framework/core.md#framework-revision). Preserve applicable pins and report the actual source, revision and verification limits. Distinguish candidate edits, GitHub `main` and the served publication. Treat framework changes under review as candidate text.
+- **Framework.** Apply [the core on GitHub main](https://github.com/robertrongen/human-ai-collaboration-framework/blob/main/framework/core.md) and relevant practices under the [framework revision policy](framework/core.md#framework-revision). Preserve applicable pins and report the actual source, revision and verification limits. Distinguish candidate edits and GitHub `main`. Treat framework changes under review as candidate text.
 - **Authoritative information.** Use Google Drive as the authority for project intent, requirements, decisions, research findings and project work state. Retrieve the applicable private configuration record using a reference supplied by the human or established in the authorized environment. Use that record to locate authoritative project context and establish applicable permissions and disclosure limits. Keep the reference and private configuration outside the public repository.
-- **Authority and constraints.** The human retains consequential design, release and disclosure decisions. Apply existing access and update authority within its scope and obtain missing authority before persistent updates or disclosures. Follow [CONTRIBUTING.md](CONTRIBUTING.md), the [publication procedure](publication/LATEST.md) and effective workspace and native permissions. Use approved design material only when available and permitted.
+- **Authority and constraints.** The human retains consequential design, release and disclosure decisions. Apply existing access and update authority within its scope and obtain missing authority before persistent updates or disclosures. Follow [CONTRIBUTING.md](CONTRIBUTING.md) and effective workspace and native permissions. Use approved design material only when available and permitted.
 
 ### Startup and readiness
 

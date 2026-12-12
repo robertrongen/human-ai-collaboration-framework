@@ -4,9 +4,9 @@ Apply these obligations throughout the work, including when optional practice gu
 
 ## Framework revision
 
-Use the [framework publication](https://hacf-framework-publication.robert-1a0.workers.dev/) sourced from `main` unless the human explicitly specifies a revision. A research or assignment pin applies within its recorded scope and takes precedence over a project pin. Preserve explicit pins and surface conflicts before relying on a different revision. Retrieve the core and relevant practices from the same revision where possible.
+Use the [canonical GitHub repository’s `main` branch](https://github.com/robertrongen/human-ai-collaboration-framework/tree/main) unless the human explicitly specifies a revision. A research or assignment pin applies within its recorded scope and takes precedence over a project pin. Preserve explicit pins and surface conflicts before relying on a different revision. Retrieve the core and relevant practices from the same revision where possible.
 
-Report the source actually retrieved, the revision if available and any verification limits. If the publication service is unavailable and no pin applies, use the [GitHub repository's `main`](https://github.com/robertrongen/human-ai-collaboration-framework/tree/main) and identify it as the source. Distinguish GitHub `main` from the served publication revision. Revision verification supports traceability, and missing metadata alone does not prevent applying retrieved guidance. Follow the [fallback](#framework-guidance-discovery-and-fallback) if the retrieved guidance cannot be tied to an applicable explicit pin or essential guidance is unavailable. See the [README quick start](../README.md#quick-start) for setup.
+Report the source actually retrieved, the revision if available and any verification limits. Revision verification supports traceability, and missing metadata alone does not prevent applying retrieved guidance. Follow the [fallback](#framework-guidance-discovery-and-fallback) if the retrieved guidance cannot be tied to an applicable explicit pin or essential guidance is unavailable. See the [README quick start](../README.md#quick-start) for setup.
 
 ## Core obligations
 

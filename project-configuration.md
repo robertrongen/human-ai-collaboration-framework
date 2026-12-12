@@ -10,7 +10,7 @@ Optional reference for persistent project instructions. Adapt to the native envi
 
 ### Project context
 
-- **Framework:** Apply the Human-AI Collaboration Framework. Start with the [published core](https://hacf-framework-publication.robert-1a0.workers.dev/framework/core.md) or the applicable pinned core. If no pin applies and the publication cannot provide applicable guidance, use the authorized [GitHub main fallback](https://github.com/robertrongen/human-ai-collaboration-framework/blob/main/framework/core.md).
+- **Framework:** Apply the Human-AI Collaboration Framework. Start with the applicable pinned core or, for unpinned work, the [core on GitHub main](https://github.com/robertrongen/human-ai-collaboration-framework/blob/main/framework/core.md). If essential guidance is inaccessible, use the recovery guidance in the [core](framework/core.md#framework-guidance-discovery-and-fallback).
 - **Authoritative information:** [Workspace and entry point, with links or paths to the relevant authoritative records.]
 - **Authority and constraints:** [Who makes consequential decisions, what the AI may update, and applicable workspace, access and disclosure limits.]
 - **Collaboration preferences:** [Include only explicitly established preferences and their scope, or omit this line.]

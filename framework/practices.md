@@ -57,7 +57,7 @@ When effort, complexity or recurring friction becomes disproportionate to the in
 
 Use native permissions or enforced isolation when the risk warrants them. A branch or worktree can separate parallel changes. A security boundary requires an enforceable control. Verify at the level of the claim, using tests, integration checks or observed runtime behaviour as appropriate. Report what was checked and what remains uncertain. [Git worktrees](https://git-scm.com/docs/git-worktree)
 
-**Consider:** [To Spec](resources.md#to-spec), [Spec Kit](resources.md#spec-kit), or the native approach; see [*Choosing optional resources*](#choosing-optional-resources).
+**Consider:** [Assignment roles](roles.md), [To Spec](resources.md#to-spec), [Spec Kit](resources.md#spec-kit), or the native approach; see [*Choosing optional resources*](#choosing-optional-resources).
 
 **Done when:** The result is checked within scope, or a blocker and remaining uncertainty are reported.
 

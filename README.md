@@ -10,9 +10,9 @@ Paste this prompt into the AI environment in which you want to establish or conf
 
 > Help me establish or reuse a persistent project configuration using the Human-AI Collaboration Framework (HACF).
 >
-> Retrieve and apply the applicable framework core, starting with <https://hacf-framework-publication.robert-1a0.workers.dev/framework/core.md> unless a compatible core has already been supplied. Preserve explicit revision pins.
+> Retrieve and apply the applicable framework core, starting with <https://github.com/robertrongen/human-ai-collaboration-framework/blob/main/framework/core.md> unless a compatible core has already been supplied. Preserve explicit revision pins.
 >
-> If no pin applies and the publication cannot provide applicable guidance, use the authorized GitHub main fallback: <https://github.com/robertrongen/human-ai-collaboration-framework/blob/main/framework/core.md>. Report the source, known revision and material gaps. Do not silently mix incompatible revisions. If essential guidance remains unavailable, ask me to download the specific files from the applicable source, provide exact links and explain how to make them accessible in this environment. Record their known source revision and freshness limits, request updated copies when needed, and preserve the revision policy. A supplied copy does not establish a pin. Pause affected work while essential guidance remains unavailable.
+> Report the source, known revision and material gaps. Do not silently mix incompatible revisions. If essential guidance remains unavailable, ask me to download the specific files from the applicable source, provide exact links and explain how to make them accessible in this environment. Record their known source revision and freshness limits, request updated copies when needed, and preserve the revision policy. A supplied copy does not establish a pin. Pause affected work while essential guidance remains unavailable.
 >
 > Identify the current collaboration environment and establish essential project context with me. Use native capabilities to persist the instructions needed to apply HACF and recover project context in subsequent conversations or assignments. Preserve existing project information, instructions, responsibilities and permissions; reconcile incompatible instructions with me.
 >
