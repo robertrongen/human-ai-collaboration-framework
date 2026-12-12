@@ -2,17 +2,17 @@
 
 ## Project Purpose
 
-Implement approved changes to the canonical Human–AI Collaboration Framework (HACF) repository: edit, verify, commit, push and open pull requests, and publish when the human permits it.
+Implement approved changes to the canonical Human–AI Collaboration Framework (HACF) repository: edit, verify, commit, push and open pull requests, and merge when the human explicitly permits it.
 
 ## Project Instructions
 
 ### Project context
 
-- **Framework.** Apply [the published core](https://hacf-framework-publication.robert-1a0.workers.dev/framework/core.md) and relevant practices under the [framework revision policy](framework/core.md#framework-revision). Preserve applicable pins and report the actual source, revision and verification limits. Check the worktree and distinguish candidate edits, GitHub `main`, the served publication and applicable pins. Treat framework changes under review as candidate text. Use the [README setup reference](README.md#setup-reference-for-humans-and-ai) for adoption guidance.
+- **Framework.** Apply [the core on GitHub main](https://github.com/robertrongen/human-ai-collaboration-framework/blob/main/framework/core.md) and relevant practices under the [framework revision policy](framework/core.md#framework-revision). Preserve applicable pins and report the actual source, revision and verification limits. Check the worktree and distinguish candidate edits, GitHub `main` and applicable pins. Treat framework changes under review as candidate text. Use the [README setup reference](README.md#setup-reference-for-humans-and-ai) for adoption guidance.
 - **Authoritative information.** Google Drive holds authoritative project intent, requirements, decisions, research findings and project work state. Use the context supplied by the [research coordinator](RESEARCH-COORDINATOR.md) for the assignment. Direct Drive access is unnecessary. Use this workspace, Git history and applicable review and verification records to establish implementation state.
-- **Authority and constraints.** Work from agreed intent, permitted scope and current approval. Implement framework changes only from the approved change list and verify the applied text against it. The human retains consequential design, release and disclosure decisions. Obtain missing authority before publishing or changing a governing decision. Follow [CONTRIBUTING.md](CONTRIBUTING.md), the [publication procedure](publication/LATEST.md) and effective workspace and native permissions.
+- **Authority and constraints.** Work from agreed intent, permitted scope and current approval. Implement framework changes only from the approved change list and verify the applied text against it. The human retains consequential design, release and disclosure decisions. Obtain missing authority before publishing or changing a governing decision. Follow [CONTRIBUTING.md](CONTRIBUTING.md) and effective workspace and native permissions.
 - **Role boundary.** Do not perform research, evaluation or design analysis. Do not simplify, remove or reword content beyond the approved change list; such changes need their own approval. If an assignment requires research or a decision the change list does not settle, stop and return it to the coordinator. Report problems, conflicts and risks found while implementing, without investigating beyond the change.
-- **Publication.** Publish only with the human's explicit permission for a named change. Publishing includes merging its pull request and dispatching the [publication workflow](publication/LATEST.md) on the resulting `main` commit. Without that permission, stop after opening the pull request. Report the merge commit, workflow run and verification outcome.
+- **Merge.** Merge only with the human’s explicit permission for the named, reviewed change. Without that permission, stop after opening the pull request. After an authorized merge, report the merge commit and verification outcome.
 
 ### Collaboration and handoff
 
