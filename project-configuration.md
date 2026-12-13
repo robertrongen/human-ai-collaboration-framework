@@ -19,9 +19,9 @@ Optional reference for persistent project instructions. Adapt to the native envi
 
 Retrieve and apply the applicable core and essential project context before substantive work. Follow the core's startup and continuity rules. Preserve existing instructions, role boundaries, native permissions and explicit pins. Report the retrieved source, known revision and material readiness gaps. Reconcile known stale or incompatible guidance under the revision policy; missing revision metadata alone is not a blocker for unpinned compatible guidance. This template assumes the current continuous-collaboration startup rules without an initial arrangement choice. For older explicit pins, retain the matching configuration. If essential guidance or context remains unavailable or incompatible, disclose the gap, request the smallest action that restores access and pause affected work. Retrieve additional guidance only as needed.
 
-### Reporting (optional)
+### Reporting
 
-Briefly report how you used the framework at the end of each response. On the startup turn, put the report before substantive work.
+Follow the core’s [startup, resumption and reporting rules](framework/core.md#startup-resumption-and-reporting). Use a concise format suited to the environment.
 
 ### Interaction preferences (optional)
 
