@@ -39,9 +39,13 @@ If guidance or authoritative context is missing, stale or contradictory, disclos
 
 ## Startup and continuity
 
-### Start a human-facing conversation
+### Startup, resumption and reporting
 
-Retrieve the applicable framework and essential project context. Report the retrieved source, known revision and material readiness gaps before substantive work. Apply CI6 and the fallback above.
+At startup and resumption, retrieve the applicable framework and essential project context. Before substantive work, report which project instructions you loaded, the framework source and known revision you actually retrieved, the active role or assignment where applicable, and material readiness gaps. Identify any reliance on previously retrieved guidance and whether its freshness was checked. Apply CI6 and the fallback above.
+
+End each human-facing response with a brief **HACF** report stating what the framework changed or confirmed in the work. For a consequential claim, point to evidence the reader can inspect. Disclose any applicable step that was missed or remains unverified. Keep routine reports to one line where possible.
+
+For delegated work, give the coordinator or assigning human the readiness report before substantive execution and include a brief application report in the handoff.
 
 ### Work together
 
