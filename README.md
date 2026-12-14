@@ -6,19 +6,26 @@ The Human–AI Collaboration Framework (HACF) combines human experience and judg
 
 ## Quick start
 
-Paste this prompt into the AI environment in which you want to establish or configure your project.
+### Choose how to provide the framework
+
+- **Direct retrieval.** Let the AI use available authorized GitHub, web, Git or local repository access. The GitHub connector is optional.
+- **Manual recovery.** Once the release asset is available, [download HACF.md from GitHub Releases](https://github.com/robertrongen/human-ai-collaboration-framework/releases/latest/download/HACF.md). Attach it to the conversation, add it to persistent project sources, or place it in an authorized coding workspace. Verify retrieval in the receiving environment. Until the download is available, or when an explicit pin requires a different revision, provide the individual files from the applicable source. Start with the core and provide further guidance as needed.
+
+### Initialization prompt
+
+Paste the following prompt into the AI environment in which you want to establish or configure your project.
 
 > Help me establish or reuse a persistent project configuration using the Human-AI Collaboration Framework (HACF).
 >
-> Retrieve and apply the applicable framework core, starting with <https://github.com/robertrongen/human-ai-collaboration-framework/blob/main/framework/core.md> unless a compatible core has already been supplied. Preserve explicit revision pins.
+> Retrieve and apply the applicable framework core using available authorized access. Start with <https://github.com/robertrongen/human-ai-collaboration-framework/blob/main/framework/core.md> unless a compatible core has already been supplied. Preserve explicit revision pins.
 >
-> Report the source, known revision and material gaps. Do not silently mix incompatible revisions. If essential guidance remains unavailable, ask me to download the specific files from the applicable source, provide exact links and explain how to make them accessible in this environment. Record their known source revision and freshness limits, request updated copies when needed, and preserve the revision policy. A supplied copy does not establish a pin. Pause affected work while essential guidance remains unavailable.
+> Report the source, known revision and material gaps. Do not silently mix incompatible revisions. If essential guidance remains unavailable, ask me for the consolidated HACF.md when the release asset is available and its revision is applicable, or for the specific files from the applicable source. Provide exact links and explain how to make the guidance accessible in this environment. Record the known source revision and freshness limits, request updated copies when needed, and preserve the revision policy. A supplied copy does not establish a pin.
+>
+> Pause work that depends on missing essential guidance. Continue unaffected work when optional guidance is unavailable. When I provide the requested guidance, verify that you can retrieve it and resume this initialization task without asking me to repeat it.
 >
 > Identify the current collaboration environment and establish essential project context with me. Use native capabilities to persist the instructions needed to apply HACF and recover project context in subsequent conversations or assignments. Preserve existing project information, instructions, responsibilities and permissions; reconcile incompatible instructions with me.
 >
 > Install the configuration where authorized, or provide ready-to-copy instructions for manual installation. Verify activation before substantive project work. Consult additional framework and official platform guidance only when needed. The optional setup reference and existing technical adapters are available at <https://github.com/robertrongen/human-ai-collaboration-framework>.
-
-If direct AI retrieval is restricted, the human can download the requested framework files using permitted browser access and make them accessible through the native project environment. Start with the applicable core; provide further guidance only as needed. Use files from the same applicable source revision where possible, record their provenance and freshness limits, and use persistent project references when future sessions need them. Verify actual retrieval, not merely upload or attachment. Do not bypass native access restrictions.
 
 ## How to collaborate
 
