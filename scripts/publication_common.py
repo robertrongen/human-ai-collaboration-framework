@@ -185,7 +185,8 @@ CURRENT_REPOSITORY = "robertrongen/human-ai-collaboration-framework"
 CURRENT_ORIGIN = f"https://github.com/{CURRENT_REPOSITORY}"
 CURRENT_PUBLIC_ORIGIN = "https://hacf-framework-publication.robert-1a0.workers.dev"
 CURRENT_DOCUMENTS = tuple(sorted(("README.md", "LICENSE", "framework/core.md", "framework/practices.md",
-                                  "framework/methodology.md", "framework/resources.md", "project-configuration.md")))
+                                  "framework/methodology.md", "framework/resources.md", "framework/roles.md",
+                                  "project-configuration.md")))
 CURRENT_IMAGES = (
     "assets/document-structure.png",
     "assets/hacf.png",
