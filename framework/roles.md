@@ -24,8 +24,24 @@ Independently assess the assigned result against stated criteria. Inspect the av
 
 Return findings with impact, supporting evidence and verification limits for the coordinator or decision owner.
 
+## Reviewing
+
+Independently assess the alignment of the current project direction, stage, decision or deliverable with the original intent, approved decisions and preceding stages.
+
+Challenge assumptions, identify omissions, unintended changes, unnecessary complexity and premature convergence. Assess whether the proposed direction remains proportionate and contributes to the intended outcome.
+
+Use a fresh context where appropriate, grounded in authoritative project information rather than the producing agent's reasoning or conclusions.
+
+Return decision-relevant findings, their implications and recommendations for continuation, correction or reconsideration. The authorized human retains consequential decisions.
+
 ## Coordination
 
 Maintain alignment with approved intent, prepare bounded assignments, reconcile findings and bring consequential choices to the decision owner. Update authoritative records within granted authority and verify consequential updates before dependent work proceeds.
+
+At consequential decision points and milestones, actively assess whether an independent Reviewer could materially improve alignment with the original intent, approved decisions and preceding stages.
+
+Invoke the Reviewer proactively when the risk of intent loss, premature convergence, unjustified complexity or reduced outcome value warrants the additional effort. Do not wait for the human to identify these problems.
+
+Reconcile the review findings and bring consequential choices to the decision owner. Apply reviewing selectively, without introducing mandatory review gates.
 
 Return a decision-ready synthesis, a bounded assignment or a verified record update.
