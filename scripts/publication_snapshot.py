@@ -44,6 +44,8 @@ SEARCH_DESCRIPTIONS = {
     "framework/resources.html": ("Resource register",
                                  "Find optional methods and resources for HACF practices, with selection cues, "
                                  "fallbacks and evidence limits."),
+    "framework/roles.html": ("Assignment roles",
+                             "Explore HACF responsibilities for research, coding, auditing, reviewing and coordination."),
 }
 
 

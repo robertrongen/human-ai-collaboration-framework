@@ -71,7 +71,9 @@ class SnapshotTests(unittest.TestCase):
     def test_exact_flat_inventory_and_no_history_contract(self):
         expected = {"index.html", "revision.json"} | {spec[1] for spec in current_artifact_specs()}
         self.assertEqual(inventory(self.output), expected)
-        self.assertEqual(len(expected), 18)
+        self.assertEqual(len(expected), 20)
+        self.assertIn("framework/roles.md", expected)
+        self.assertIn("framework/roles.html", expected)
         self.assertIn("project-configuration.md", expected)
         self.assertIn("project-configuration.html", expected)
         manifest = self.verify()

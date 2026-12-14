@@ -10,8 +10,8 @@ with pinned Wrangler. The read-only CI workflow runs tests and a Wrangler dry
 run without deployment credentials. The earlier approval, transfer and provider
 implementation remains in Git history.
 
-The snapshot contains README, LICENSE, the project configuration, the four
-framework documents, their six styled HTML derivatives, a shared stylesheet,
+The snapshot contains README, LICENSE, the project configuration, the five
+framework documents, their seven styled HTML derivatives, a shared stylesheet,
 the README's two allowlisted PNG illustrations, index.html and revision.json.
 The images and stylesheet load from the publication origin and are checked against exact Git
 source bytes. The manifest and HTML identify the canonical source and its full
