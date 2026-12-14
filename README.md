@@ -17,11 +17,15 @@ Paste the following prompt into the AI environment in which you want to establis
 
 > Help me establish or reuse a persistent project configuration using the Human-AI Collaboration Framework (HACF).
 >
-> Retrieve and apply the applicable framework core using available authorized access. Start with <https://github.com/robertrongen/human-ai-collaboration-framework/blob/main/framework/core.md> unless a compatible core has already been supplied. Preserve explicit revision pins.
+> Retrieve and apply the applicable HACF core using available authorized access. Start with [https://github.com/robertrongen/human-ai-collaboration-framework/blob/main/framework/core.md](https://github.com/robertrongen/human-ai-collaboration-framework/blob/main/framework/core.md) unless compatible guidance has already been supplied.
 >
-> Report the source, known revision and material gaps. Do not silently mix incompatible revisions. If essential guidance remains unavailable, ask me for the consolidated HACF.md when the release asset is available and its revision is applicable, or for the specific files from the applicable source. Provide exact links and explain how to make the guidance accessible in this environment. Record the known source revision and freshness limits, request updated copies when needed, and preserve the revision policy. A supplied copy does not establish a pin.
+> If essential guidance is inaccessible, ask me to download the consolidated framework from [https://github.com/robertrongen/human-ai-collaboration-framework/releases/latest/download/HACF.md](https://github.com/robertrongen/human-ai-collaboration-framework/releases/latest/download/HACF.md) and attach it or make it accessible through the native project environment.
 >
-> Pause work that depends on missing essential guidance. Continue unaffected work when optional guidance is unavailable. When I provide the requested guidance, verify that you can retrieve it and resume this initialization task without asking me to repeat it.
+> Preserve explicit revision pins, avoid mixing incompatible revisions and request revision-specific files where necessary. Record provenance and freshness limits, and request updated copies when needed. A supplied copy does not establish a pin.
+>
+> Briefly report the actual source, known revision and material limitations. Normally, one or two sentences suffice. Avoid detailed retrieval reports, status tables and repeated information unless needed to resolve a material problem.
+>
+> When I supply the requested guidance, verify retrieval and resume the original initialization task without asking me to repeat it. Pause only work that depends on missing essential guidance. Continue unaffected work when optional guidance is unavailable.
 >
 > Identify the current collaboration environment and establish essential project context with me. Use native capabilities to persist the instructions needed to apply HACF and recover project context in subsequent conversations or assignments. Preserve existing project information, instructions, responsibilities and permissions; reconcile incompatible instructions with me.
 >
