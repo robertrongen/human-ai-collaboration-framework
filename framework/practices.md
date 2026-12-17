@@ -77,7 +77,7 @@ Compare resource use at comparable accepted quality. Track human effort, exposed
 
 ## SP5 Context engineering and continuity
 
-**Use when** context is costly to retrieve, someone needs to resume work, a milestone affects resumption, or work moves between environments.
+**Use when** context is costly to retrieve, someone needs to resume work, a significant project milestone is reached, a milestone affects resumption, or work moves between environments.
 
 ### Project Information Contract
 
@@ -91,6 +91,8 @@ Compare resource use at comparable accepted quality. Track human effort, exposed
 - **Work state and continuity.** What is settled, in progress or still open? What evidence, unpublished changes or dependencies matter to the next step?
 
 **Do:** Start at the existing entry point and retrieve what the task needs. Use native search, file ranges or deterministic filtering before adding infrastructure. Consider native caching when repeated retrieval costs time or tokens. Preserve exact constraints, material evidence and rationale with source pointers. Mark summaries as derived and expand them when detail could change the work. Improve hard-to-find or duplicated material at its authoritative source when authorized.
+
+At significant project milestones, briefly check the entry point and affected authoritative records for stale or conflicting information, unclear record authority, unmarked supersession and unnecessary duplication. Keep current state easy to find and reconcile material issues within existing authority, preserving relevant decisions, rationale, evidence and traceability. Integrate the check into existing milestone work; no separate review gate, checklist or record is required.
 
 Check actual access and distinguish the retrieved framework revision from current project state. Label authorized local copies with their source and known revision. Use Git history or existing versioned records to check supersession and reconcile unpublished changes. Obtain human authorization before changing an explicit pin or release policy. Keep current state in its authoritative location and point to it from elsewhere. If the AI cannot write, give the proposed update to an authorized writer and apply [CI6](core.md#core-obligations) to verify persistence before dependent work. Check behaviour when reliance on the guidance affects a consequential action.
 
